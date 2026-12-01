@@ -16,7 +16,7 @@ Simply put, the value of `⎕FR` decides the type of the result of any floating-
      ⎕FR = ⎕DR 3÷4   ⍝ Type of any floating-point result
 ```
 
-`⎕FR` has [namespace scope](../../language-reference-guide/system-functions/system-functions-by-category.md#system-variables), and may be localised. If so, like most other system variables, it inherits its initial value from the global environment.
+`⎕FR` has [namespace scope](../../language-reference-guide/system-functions/system-functions-by-category.md#system-variables). Like most other system variables, it can be localised, and a localised `⎕FR` starts with its current value.
 
 However: Although `⎕FR` can vary, the system is not designed to allow "seamless" modification during the running of an application and the dynamic alteration of `⎕FR` is not recommended. Strange effects may occur. For example, the type of a constant contained in a line of code (in a function or class), will depend on the value of `⎕FR` when the function is fixed. Similarly, a constant typed into a line in the Session is evaluated using the value of `⎕FR` that pertained before the line is executed. Thus, it would be possible for the first line of code above to return 0, if it is in the body of a function. If the function was edited and while suspended and execution is resumed, the result would become 1. Consider also:
 ```apl
