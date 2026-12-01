@@ -5,7 +5,7 @@ search:
 
 # <span>Decimal Comparison Tolerance</span> `⎕DCT`
 
-`⎕DCT` is the relative tolerance within which two numbers are judged to be equal when [`⎕FR`](fr.md) is `1287`. `⎕DCT` is used in the [same way](ct.md#tolerant-equality) as [`⎕CT`](ct.md), which is the tolerance when `⎕FR` is `645`.
+`⎕DCT` is the relative tolerance within which two numbers are judged to be equal when [`⎕FR`](fr.md) is `1287`.
 
 `⎕DCT` is an [implicit argument](../primitive-functions/notes.md#implicit-arguments) of:
 
@@ -15,6 +15,25 @@ search:
 - system functions: [`⎕FMT`](format-dyadic.md)
 
 <h2 class="example">Example</h2>
+
+As a decimal floating-point number, `÷3` is not exactly one third. Therefore, `3×÷3` is not exactly `1`, but it is within the tolerance:
+
+```apl
+      ⎕FR←1287
+      1=3×÷3
+1
+      ⎕DCT←0
+      1=3×÷3
+0
+```
+
+## Tolerant Equality
+
+Two numbers `X` and `Y` are judged to be equal if `(|X-Y)≤⎕DCT×(|X)⌈|Y`, where `≤` is applied without tolerance. The tolerance is, therefore, relative to the larger magnitude of the two numbers, and a number is only equal to `0` if it is exactly `0`.
+
+If `⎕FR` is `645`, the tolerance is [`⎕CT`](ct.md) instead.
+
+<h3 class="example">Example</h3>
 
 The constants are decimal numbers, because `⎕FR` is `1287` when the line that contains them is entered:
 
