@@ -27,7 +27,7 @@ search:
 
 `⎕PP` is an integer from `1` to `34`. Any other value signals `DOMAIN ERROR`. The configuration parameter [**DEFAULT_PP**](../../windows-installation-and-configuration-guide/configuration-parameters/default-pp.md) sets the value in a clear workspace, and its default is `10`.
 
-`⎕PP` does not apply to integers, unless they are stored as floating-point numbers. That is the case for an integer in an array that also holds non-integers, and for an integer that is too large for an integer [data representation](dr.md). A floating-point number whose integer part has more digits than `⎕PP` is displayed in scaled form.
+`⎕PP` does not apply to integers, unless they are stored as floating-point numbers. That is the case for an integer in a simple numeric array that also holds non-integers, and for an integer that is too large for an integer [data representation](dr.md). A floating-point number whose integer part has more digits than `⎕PP` is displayed in scaled form.
 
 <h3 class="example">Example</h3>
 
