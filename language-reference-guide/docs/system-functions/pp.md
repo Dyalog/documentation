@@ -41,7 +41,7 @@ search:
 
 ## Exact Conversion
 
-If `⎕PP` is `17` or more when [`⎕FR`](fr.md) is `645`, or `34` when `⎕FR` is `1287`, a floating-point number can be converted to its character representation and back without losing precision. With exact comparison (`⎕CT` is `0`), `N=⍎⍕N` is then true for any floating-point number `N`.
+If `⎕PP` is `17` or more when [`⎕FR`](fr.md) is `645`, or `34` when `⎕FR` is `1287`, a floating-point number can be converted to its character representation and back without losing precision. With exact comparison ([`⎕CT`](ct.md) is `0`), `N=⍎⍕N` is then true for any floating-point number `N`.
 
 ## Exceptions
 
@@ -57,7 +57,7 @@ If `⎕PP` is `17` or more when [`⎕FR`](fr.md) is `645`, or `34` when `⎕FR` 
 
 ## See Also
 
-- [Display of Arrays](../../programming-reference-guide/introduction/arrays/display-of-arrays.md) – how arrays appear in the session
+- [Display of Arrays](../../programming-reference-guide/introduction/arrays/display-of-arrays.md) – how arrays appear in the Session
 
 <!-- Hidden search keywords -->
 <div style="display: none;">

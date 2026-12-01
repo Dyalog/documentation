@@ -154,7 +154,7 @@ Table: Implicit Arguments { #Implicit_Arguments }
 
 [^5]: that is, some extended error messages take `⎕IO` into account
 
-Tolerant comparisons depend on `⎕FR` to select which of `⎕CT` and `⎕DCT` is used. Even  intolerant comparison depends on `⎕FR` in the case of comparing DECFs: If two DECFs are different but correspond to the same double, then they will be treated as unequal when `⎕FR` is `1287` but equal when it is `645`.
+Tolerant comparisons depend on `⎕FR` to select which of `⎕CT` and `⎕DCT` is used. Even intolerant comparison depends on `⎕FR` in the case of comparing DECFs: If two DECFs are different but correspond to the same double, then they will be treated as unequal when `⎕FR` is `1287` but equal when it is `645`.
 
 ## System Constants
 
@@ -265,7 +265,7 @@ These create and manipulate files of any type as well as directories.
 |[`⎕NCREATE`](ncreate.md) |Create a File                                                |Dyadic function|
 |[`⎕NDELETE`](ndelete.md) |Delete a File or Directory                                   |Ambivalent function|
 |[`⎕NERASE`](nerase.md)  |Erase a File                                                 |Dyadic function|
-|[`⎕NEXISTS`](nexists.md) |Discover whether or not a file or directory exists           |Monadic function|
+|[`⎕NEXISTS`](nexists.md) |Discover whether a file or directory exists                  |Monadic function|
 |[`⎕NGET`](nget.md)    |Read Text File                                               |Ambivalent function|
 |[`⎕NINFO`](ninfo.md)   |Query or set information about one or more files and/or directories|Ambivalent function|
 |[`⎕NLOCK`](nlock.md)   |Lock a region of a file                                      |Dyadic function|

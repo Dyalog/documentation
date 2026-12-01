@@ -96,7 +96,7 @@ search:
 |[`⎕NDELETE`](../ndelete.md) |Delete a File or Directory                                   |Ambivalent function|
 |[`⎕NERASE`](../nerase.md)  |Erase a File                                                 |Dyadic function|
 |[`⎕NEW`](../new.md)      |New Instance  |Monadic function|
-|[`⎕NEXISTS`](../nexists.md) |Discover whether or not a file or directory exists           |Monadic function|
+|[`⎕NEXISTS`](../nexists.md) |Discover whether a file or directory exists                  |Monadic function|
 |[`⎕NGET`](../nget.md)    |Read Text File                                               |Ambivalent function|
 |[`⎕NINFO`](../ninfo.md)   |Query or set information about one or more files and/or directories|Ambivalent function|
 |[`⎕NL`](../nl.md)    |Name List                |Monadic function|

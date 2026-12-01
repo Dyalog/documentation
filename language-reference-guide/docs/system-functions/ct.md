@@ -28,7 +28,7 @@ search:
 
 ## Tolerant Equality
 
-Two numbers `X` and `Y` are judged to be equal if `(|X-Y)≤⎕CT×(|X)⌈|Y`, where `≤` is applied without tolerance. The tolerance is therefore relative to the larger magnitude of the two numbers, and a number is only equal to `0` if it is exactly `0`.
+Two numbers `X` and `Y` are judged to be equal if `(|X-Y)≤⎕CT×(|X)⌈|Y`, where `≤` is applied without tolerance. The tolerance is, therefore, relative to the larger magnitude of the two numbers, and a number is only equal to `0` if it is exactly `0`.
 
 If [`⎕FR`](fr.md) is `1287`, the tolerance is [`⎕DCT`](dct.md) instead.
 

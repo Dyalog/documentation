@@ -5,7 +5,7 @@ search:
 
 # <span>Floating-Point Representation</span> `⎕FR`
 
-`⎕FR` determines how floating-point numbers are represented, and therefore how floating-point arithmetic is done.
+`⎕FR` determines how floating-point numbers are represented and, therefore, how floating-point arithmetic is done.
 
 `⎕FR` is an [implicit argument](../primitive-functions/notes.md#implicit-arguments) of:
 
@@ -39,7 +39,7 @@ Any other value signals `DOMAIN ERROR`. The configuration parameter [**DEFAULT_F
 
 ## Changing the Representation
 
-Changing `⎕FR` affects only the floating-point numbers that are computed afterwards. Existing arrays keep their representation, so a workspace can hold numbers in both representations. A function that only rearranges an array, such as _take_ (`↑`), keeps its representation, while the result of a computation has the representation that `⎕FR` gives when it is computed, whatever the representation of its arguments:
+Changing `⎕FR` affects only the floating-point numbers that are computed afterwards. Existing arrays keep their representation. This means that a workspace can hold numbers in both representations. A function that only rearranges an array, such as _take_ ([`↑`](../primitive-functions/take/index.md)), keeps its representation, while the result of a computation has the representation that `⎕FR` gives when it is computed, whatever the representation of its arguments:
 
 ```apl
       ⎕FR←1287
@@ -65,7 +65,7 @@ DOMAIN ERROR: ⎕FR=645 limits arithmetic to the range +/-1.79E308 (approx)
        ∧
 ```
 
-Comparisons use the tolerance for the current `⎕FR`, [`⎕CT`](ct.md) for `645` and [`⎕DCT`](dct.md) for `1287`. A decimal `1÷3` is equal to a binary one within `⎕CT`, but not within the much smaller `⎕DCT`:
+Comparisons use the tolerance for the current `⎕FR`, [`⎕CT`](ct.md) for `645` and [`⎕DCT`](dct.md) for `1287`. A decimal `1÷3` is equal to a binary `1÷3` within `⎕CT`, but not within the much smaller `⎕DCT`:
 
 ```apl
       ⎕FR←1287
@@ -81,7 +81,7 @@ Comparisons use the tolerance for the current `⎕FR`, [`⎕CT`](ct.md) for `645
 
 ## Constants
 
-A numeric constant gets its representation from the value of `⎕FR` when the constant is read: for a Session line, before any of the line runs, and for a function, when the function is fixed. Changing `⎕FR` while an application runs is therefore not recommended.
+A numeric constant gets its representation from the value of `⎕FR` when the constant is read. A constant in a Session line is read before any of the line runs, and a constant in a function is read when the function is fixed. Changing `⎕FR` while an application runs is, therefore, not recommended.
 
 <h3 class="example">Examples</h3>
 
@@ -95,7 +95,7 @@ The constant `0.1` is read before `⎕FR←1287` runs:
 1287
 ```
 
-`Tenth` is fixed while `⎕FR` is `645`, so its constant stays binary:
+`Tenth` is fixed while `⎕FR` is `645`. Therefore, its constant stays binary:
 
 ```apl
       ⎕FR←645
@@ -110,7 +110,7 @@ The constant `0.1` is read before `⎕FR←1287` runs:
 !!! Warning "Warning"
     Complex numbers are not recommended when `⎕FR` is `1287`:
 
-    - Complex numbers are always binary, so inserting a complex number into a decimal array, or appending one to it, converts the whole array to binary complex numbers, which can lose precision.
+    - Complex numbers are always binary. This means that inserting a complex number into a decimal array, or appending a complex number to it, converts the whole array to binary complex numbers, which can lose precision.
     - Comparisons use `⎕DCT`, whose default of `1E¯28` is in effect `0` for complex numbers.
 
 ## Scope

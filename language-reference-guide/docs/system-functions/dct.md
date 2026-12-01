@@ -5,7 +5,7 @@ search:
 
 # <span>Decimal Comparison Tolerance</span> `⎕DCT`
 
-`⎕DCT` is the relative tolerance within which two numbers are judged to be equal when [`⎕FR`](fr.md) is `1287`, in the [same way](ct.md#tolerant-equality) that [`⎕CT`](ct.md) is when `⎕FR` is `645`.
+`⎕DCT` is the relative tolerance within which two numbers are judged to be equal when [`⎕FR`](fr.md) is `1287`. `⎕DCT` is used in the [same way](ct.md#tolerant-equality) as [`⎕CT`](ct.md), which is the tolerance when `⎕FR` is `645`.
 
 `⎕DCT` is an [implicit argument](../primitive-functions/notes.md#implicit-arguments) of:
 

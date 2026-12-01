@@ -106,7 +106,7 @@ A _singleton_ is an array with exactly one element, of any rank: a scalar, a one
 9 10 11
 ```
 
-If both arguments are singletons, the result takes the shape of the one with the higher rank.
+If both arguments are singletons, the result takes the shape of the argument with the higher rank.
 ```apl
       ⍴ (1 1⍴5) + ,2
 1 1
@@ -175,7 +175,7 @@ DE
     │Anna│Bob│    │    │
     └────┴───┴────┴────┘
     ```
-    There is only one prototype for each array, so a zero-row matrix does not remember the types of its columns:
+    There is only one prototype for each array. This means that a zero-row matrix does not remember the types of its columns:
     ```apl
           1↑0 3⍴(1 2 3) 42 'ABC'
     ┌─────┬─────┬─────┐
@@ -253,4 +253,4 @@ The system variable [`⎕ML`](../system-functions/ml.md) (_migration level_) mig
 | Monadic `≡` | 1 | [_depth_](depth.md) with indication of non-uniformity | 2 | deepest [_depth_](depth.md) |
 | Dyadic `⊂`  | 2 | [_partitioned enclose_](partitioned-enclose.md) | 3 | [_partition_](partition.md) |
 
-The default is `1`. See [`⎕ML`](../system-functions/ml.md) for the exact effects at each level.
+The default is `1`, and the [`⎕ML`](../system-functions/ml.md) page describes the exact effects at each level.

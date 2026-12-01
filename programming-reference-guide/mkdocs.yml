@@ -76,7 +76,7 @@ nav:
           - Idiom List: introduction/idiom-recogition/idiom-list.md
       - Parallel Execution: introduction/parallel-execution.md
       - Complex Numbers: introduction/complex-numbers.md
-      - 128 Bit Decimal Floating-Point Support: introduction/128-bit-decimal-floating-point.md
+      - 128-Bit Decimal Floating-Point Support: introduction/128-bit-decimal-floating-point.md
       - Namespaces:
           - Overview: introduction/namespaces/namespaces.md
           - Namespace Syntax: introduction/namespaces/namespace-syntax.md
