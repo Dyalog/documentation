@@ -5,7 +5,7 @@ search:
 
 # <span>Copy Definitions from Workspace</span> `{R}←⎕CY Y`{{key}}
 
-This function copies all the definitions in a saved workspace into the active workspace. [Dyadic `⎕CY`](cy-dyadic.md) copies only the objects that it names.
+This function copies all the definitions in a saved workspace into the active workspace. [Dyadic `⎕CY`](cy-dyadic.md) copies only selected objects.
 
 <h2 class="example">Example</h2>
 

@@ -19,7 +19,7 @@ search:
 
 ## Copy Objects from Workspace
 
-[Dyadic `⎕CY`](cy-dyadic.md) copies the objects that its left argument names:
+[Dyadic `⎕CY`](cy-dyadic.md) copies selected objects:
 
 ```apl
       'DISPLAY'⎕CY'util'
