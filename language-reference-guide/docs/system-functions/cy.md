@@ -3,78 +3,181 @@ search:
   boost: 2
 ---
 
-# <span>Copy Workspace</span> `{R}←{X}⎕CY Y`{{key}}
+# <span>Copy Objects from Workspace</span> `{R}←{X}⎕CY Y`{{key}}
 
-`Y` must be a simple character scalar or vector identifying a saved workspace (or Session file).  `X` is optional.  If present, it must be a simple character scalar, vector or matrix or a vector of character vectors that specifies one or more APL names.
-
-Each name in `X` is taken to be the name of an active object in the workspace identified by `Y`.  If `X` is omitted, the names of all defined active objects in that workspace are implied (defined functions and operators, variables, labels and namespaces).
-
-Each object named in `X` (or implied) is copied from the workspace identified by `Y` to become the active object referenced by that name in the active workspace if the object can be copied.  A copied label is re-defined to be a variable of numeric type.  If the name of the copied object has an active referent in the active workspace, the name is disassociated from its value and the copied object becomes the active referent to that name.  In particular, a function in the state indicator which is disassociated may be executed whilst it remains in the state indicator, but it ceases to exist for other purposes, such as editing.
-
-The [shy](../../programming-reference-guide/introduction/results.md#shy-results) result `R` is `0⍴⊂''`.
-
-You may copy an object from a namespace by specifying its full pathname.  The object will be copied to the current namespace in the active workspace, losing its original parent and gaining a new one in the process.  You may only copy a GUI object into a namespace that is a suitable parent for that object.  For example, you could only copy a Group object from a saved workspace if the current namespace in the active workspace is itself a Form, SubForm or Group.
-
-See [Copy Workspace](../system-commands/copy.md) for further information and, in particular, the manner in which dependent and referenced objects are copied, and copying objects from Session (.dse) files.
-
-A `DOMAIN ERROR` is reported in any of the following cases:
-
-- `Y` is ill-formed, or is not the name of a workspace with access authorised for the active user account.
-- Any name in `X` is ill-formed.
-- An object named in `X` does not exist as an active object in workspace named in `Y`.
-
-An object being copied has the same name as an active label.
-
-When copying data between Classic and Unicode Editions, `⎕CY` will fail and a `TRANSLATION ERROR` will be reported if *any* object in workspace `Y` fails conversion between Unicode and `⎕AV` indices, whether or not that object is specified by `X`. See [Character Representation](avu.md#character-representation) for further details.
-
-A `WS FULL` is reported if the active workspace becomes full during the copying process.
+`⎕CY` copies objects from a saved workspace into the active workspace, as the system command [`)COPY`](../system-commands/copy.md) does.
 
 <h2 class="example">Example</h2>
+
+The examples on this page copy from the workspace `lib`, which is saved here:
+
 ```apl
-      ⎕VR'FOO'
-     ∇ R←FOO
-[1]    R←10
-     ∇
-      'FOO' ⎕CY 'BACKUP'
-      ⎕VR'FOO'
-     ∇ R←FOO X
-[1]    R←10×X
-     ∇
+      ∇ R←Ten
+        R←10
+      ∇
+      Avg←{(+/⍵)÷≢⍵}
+      X←1 2 3
+      ns←(v:'inner')
+      r←ns
+      ⎕IO←0
+      )SAVE lib
+lib.dws ⍝ saved Wed Dec  2 07:32:38 2026
+      )CLEAR
+clear ws
+      'Avg'⎕CY'lib'
+      Avg 1 2 3 4
+2.5
 ```
 
-System variables are copied if explicitly included in the left argument, but not if the left argument is omitted.
+## Right Argument
 
-<h2 class="example">Example</h2>
+`Y` is the name of a saved workspace, as a character scalar or vector, following the [rules for workspace names](../../programming-reference-guide/introduction/workspaces.md). If the name has no extension, the extension given by the [**WSEXT**](../../windows-installation-and-configuration-guide/configuration-parameters/wsext.md) configuration parameter is implied. If the name has no directory, the [**WSPATH**](../../windows-installation-and-configuration-guide/configuration-parameters/wspath.md) configuration parameter determines where the workspace is searched for.
+
+`Y` can also name a session file, from which objects can be copied with [some restrictions](../system-commands/copy.md#copying-objects-from-session-files).
+
+If `Y` does not identify a workspace that can be read, `⎕CY` signals `DOMAIN ERROR: Workspace not found`. If it identifies a file that is not a workspace, `⎕CY` signals `DOMAIN ERROR: Not a workspace`. Any other value of `Y` signals `DOMAIN ERROR`.
+
+## Left Argument
+
+`X` is optional, and is the names of the objects to copy, as a character scalar or vector containing one name, a character matrix with one name in each row, or a vector of character vectors. A simple character vector is always one name. This means that `'Avg X'` names a single object, `Avg X`, which cannot exist.
+
+If `X` is omitted, `⎕CY` copies every object in the workspace: functions, operators, variables, namespaces, classes, and instances. System variables are copied only if they are named in `X`.
+
+If any name in `X` does not identify an object in the workspace, `⎕CY` signals `DOMAIN ERROR: Name not found` and copies nothing.
+
+<h3 class="example">Examples</h3>
+
+`⎕IO` is `0` in `lib`, but `⎕CY` without `X` leaves `⎕IO` unchanged:
+
 ```apl
-      ⎕LX
- 
-      ('⎕LX' 'X')⎕CY'WS/CRASH'
-      ⎕LX
-→RESTART
+      ⎕CY'lib'
+      ⎕NL ⍳9
+Avg
+Ten
+X  
+ns 
+r  
+      ⎕IO
+1
+      '⎕IO'⎕CY'lib'
+      ⎕IO
+0
 ```
 
-A copied object may have the same name as an object being executed.  If so, the name is disassociated from the existing object, but the existing object remains defined in the workspace until its execution is completed.
+Several names need a nested vector or a matrix:
 
-<h2 class="example">Example</h2>
 ```apl
-      )SI
-#.FOO[1]*
- 
-      ⎕VR'FOO'
-     ∇ R←FOO
-[1]    R←10
-     ∇
- 
-      'FOO'⎕CY'WS/MYWORK'
- 
-      FOO
+      'Avg' 'X'⎕CY'lib'
+      'Avg X'⎕CY'lib'
+DOMAIN ERROR: Name not found
+      'Avg X'⎕CY'lib'
+             ∧
+```
+
+### Names in Namespaces
+
+A name in `X` can be the path to an object in a namespace, such as `'ns.v'` or `'#.ns.v'`. The object is copied under its own name, `v`, into the namespace in which `⎕CY` runs, as described under [Destination](#destination).
+
+<h4 class="example">Example</h4>
+
+```apl
+      'ns.v'⎕CY'lib'
+      v
+inner
+```
+
+## Result
+
+The [shy](../../programming-reference-guide/introduction/results.md#shy-results) result `R` is an empty vector, `0⍴⊂''`.
+
+## Destination
+
+`⎕CY` copies the objects into the namespace in which it runs. Each copied object replaces any object of the same name there, whatever its kind. If a function on the stack localises the name, the copy is assigned to the local name, and the global object of that name is unchanged.
+
+If a name to be copied is a label of a suspended function, `⎕CY` signals `DOMAIN ERROR: Name not copied`.
+
+<h3 class="example">Examples</h3>
+
+```apl
+      a←()
+      'X'a.⎕CY'lib'
+      a.X
 1 2 3
-      )SI
-#.FOO[1]*
-      →⎕LC
-10
- 
 ```
+
+`Local` localises `X`:
+
+```apl
+      X←'global'
+      ∇ Local;X
+        'X'⎕CY'lib'
+        ⎕←X
+      ∇
+      Local
+1 2 3
+      X
+global
+```
+
+### Functions on the Stack
+
+If a copied function replaces a function that is running or suspended, the name refers to the copied function, while the replaced function stays on the stack until it completes.
+
+<h4 class="example">Example</h4>
+
+The suspended `Ten` runs to completion after `Ten` has been copied from `lib`:
+
+```apl
+      ∇ R←Ten
+        R←Y
+      ∇
+      Ten
+VALUE ERROR: Undefined name: Y
+Ten[1] R←Y
+         ∧
+      'Ten'⎕CY'lib'
+      Ten
+10
+      )SI
+#.Ten[1]*
+      Y←5
+      →⎕LC
+5
+```
+
+### Suspended Functions in the Saved Workspace
+
+If a function is suspended in the saved workspace, `⎕CY` copies the object that each name refers to there. A name that the function localises refers to its local value, and a label of the function is copied as a variable whose value is the label's line number.
+
+## Dependent Objects
+
+If a copied object refers to an object that is not copied, `⎕CY` also copies the object that it refers to, unnamed and hidden. This applies to:
+
+- an instance of a class that is not copied
+- a class whose base class is not copied
+- an array or namespace that contains a reference to a namespace that is not copied
+
+Unlike `)COPY`, `⎕CY` does not report the hidden copy. A hidden copy has the same consequences as after `)COPY`, which are described under [Dependent Objects](../system-commands/copy.md#dependent-objects). Similarly, a class that uses a copied class as its base class, or includes it with `:Include`, keeps using the original definition until it is fixed again, as described under [Referenced Objects](../system-commands/copy.md#referenced-objects).
+
+<h3 class="example">Example</h3>
+
+`r` refers to `ns`, which is copied unnamed:
+
+```apl
+      'r'⎕CY'lib'
+      ⎕NL ⍳9
+r
+      r.v
+inner
+```
+
+## Restrictions
+
+A GUI object can be copied only into a namespace that is a suitable parent for it. For example, a Group object can be copied only if the current namespace is a Form, SubForm, or Group.
+
+When copying between the Classic and Unicode editions, `⎕CY` signals `TRANSLATION ERROR` if any object in the workspace fails the conversion between Unicode and [`⎕AV`](av.md) indices described under [Character Representation](avu.md#character-representation), whether that object is named in `X` or not.
+
+If the active workspace becomes full during copying, `⎕CY` signals `WS FULL`.
 
 <!-- Hidden search keywords -->
 <div style="display: none;">

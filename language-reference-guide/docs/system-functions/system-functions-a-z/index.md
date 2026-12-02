@@ -28,7 +28,7 @@ search:
 |[`⎕CS`](../cs.md)       |Change Space   |Monadic function|
 |[`⎕CSV`](../csv.md)  |Comma Separated Values                               |Ambivalent function|
 |[`⎕CT`](../ct.md) |Comparison Tolerance         |Variable|
-|[`⎕CY`](../cy.md)      |Copy objects into active WS|Function|
+|[`⎕CY`](../cy.md)      |Copy Objects from Workspace|Ambivalent function|
 |[`⎕D`](../d.md)   |Digits                          |Variable|
 |[`⎕DCT`](../dct.md)|Decimal Comp Tolerance      |Variable|
 |[`⎕DF`](../df.md)       |Display Format |Monadic function|
