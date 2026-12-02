@@ -19,7 +19,8 @@ These provide information on, or control, the execution environment.
 |[`⎕AI`](ai.md)         |Account Information        |Constant|
 |[`⎕AN`](an.md)         |Account Name               |Constant|
 |[`⎕CLEAR`](clear.md)   |Clear workspace (WS)       |Constant|
-|[`⎕CY`](cy.md)         |Copy Objects from Workspace|Ambivalent function|
+|[`⎕CY`](cy-monadic.md)         |Copy Definitions from Workspace|Monadic function|
+|[`⎕CY`](cy-dyadic.md)         |Copy Objects from Workspace|Dyadic function|
 |[`⎕LOAD`](load.md)     |Load a saved WS            |Function|
 |[`⎕OFF`](off.md)       |End the session            |Constant|
 |[`⎕SAVE`](save.md)     |Save the active WS         |Function|
