@@ -7,14 +7,14 @@ Usually the command line is specified in the **Target:** field of the APL short
 ## Command Line
 
 ```nonAPL
-dyalog [ options ] [ debug ] [ ws ] [param] [param] [param]...
+dyalog [options] [debug] [ws] [param] [param] [param]...
 ```
 
 where:
 
 **[dyalog]**
 
-Is the location of the Dyalog executable. Usually this is the full pathname, surrounded by double quotes.
+The location of the Dyalog executable. Usually this is the full pathname, surrounded by double quotes.
 
 **[options]**
 
@@ -41,7 +41,7 @@ Is the location of the Dyalog executable. Usually this is the full pathname, sur
 
 The name of a Dyalog APL workspace to be loaded. Unless specified, on Microsoft Windows the file extension **.dws** is assumed.
 
-Instead of loading a workspace specified by the **ws** option, APL can be instructed to load a program from a script file. For further information, see [Load](configuration-parameters/load.md).
+Instead of loading a workspace specified by the **ws** option, APL can be instructed to load a program from a script file. For more information, see [Load](configuration-parameters/load.md).
 
 **[param]**
 
