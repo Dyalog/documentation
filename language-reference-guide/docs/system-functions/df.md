@@ -43,7 +43,7 @@ Config
 
 ## Formatting
 
-_Format_ returns the display format unchanged, while `⎕FMT` returns it as a matrix. An item of a nested array that is a reference to the namespace is displayed and formatted with the display format.
+_Format_ (`⍕`) returns the display format unchanged, while `⎕FMT` returns it as a matrix. An item of a nested array that is a reference to the namespace is displayed and formatted with the display format.
 
 <h3 class="example">Example</h3>
 
@@ -63,20 +63,6 @@ PQRST
       cfg.⎕DF 'Settings'
       cfg 1 2
  Settings  1 2
-```
-
-## Static Display Format
-
-The display format is the value of `Y` when `⎕DF` runs, and does not change when the array that `Y` was taken from changes.
-
-<h3 class="example">Example</h3>
-
-```apl
-      user←(Name:'Pete')
-      user.(⎕DF Name)
-      user.Name←'Bob'
-      user
-Pete
 ```
 
 ## Scope
@@ -114,15 +100,13 @@ A class and each of its instances have separate display formats. An instance doe
 <h3 class="example">Example</h3>
 
 ```apl
-      ⎕FIX(
-          ':Class Person'
-          '    ∇ Make name'
-          '      :Access Public'
-          '      :Implements Constructor'
-          '      ⎕DF name'
-          '    ∇'
-          ':EndClass'
-      )
+      :Class Person
+          ∇ Make name
+            :Access Public
+            :Implements Constructor
+            ⎕DF name
+          ∇
+      :EndClass
       Person.⎕DF 'The Person class'
       Person
 The Person class
