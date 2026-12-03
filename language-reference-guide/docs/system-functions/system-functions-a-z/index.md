@@ -29,7 +29,7 @@ search:
 |[`⎕CSV`](../csv.md)  |Comma Separated Values                               |Ambivalent function|
 |[`⎕CT`](../ct.md) |Comparison Tolerance         |Variable|
 |[`⎕CY`](../cy.md)      |Copy objects into active WS|Function|
-|[`⎕D`](../d.md)   |Digits                          |Variable|
+|[`⎕D`](../d.md)   |Digits                          |Constant|
 |[`⎕DCT`](../dct.md)|Decimal Comp Tolerance      |Variable|
 |[`⎕DF`](../df.md)       |Display Format |Monadic function|
 |[`⎕DIV`](../div.md)|Division Method             |Variable|
