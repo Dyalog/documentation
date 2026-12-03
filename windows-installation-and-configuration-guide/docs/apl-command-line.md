@@ -25,7 +25,7 @@ The location of the Dyalog executable. Usually this is the full pathname, surrou
 |-s|Disable the Session. This option is ignored in Windows versions.|
 |+s|Force the display of the Session when it would otherwise not be shown.|
 |-q|Do not quit APL on error (used when piping input into APL).|
-|+q|Quit APL on error. In earlier versions of Dyalog, quitting on error saved a workspace with the reserved name CONTINUE; this behaviour can be re-enabled using [`2704⌶`]((../language-reference-guide/primitive-operators/i-beam/continue-autosave.md).|
+|+q|Quit APL on error. In earlier versions of Dyalog, quitting on error saved a workspace with the reserved name CONTINUE; this behaviour can be re-enabled using [`2704⌶`](../language-reference-guide/primitive-operators/i-beam/continue-autosave.md).|
 |-c|Signifies a command-line comment. All characters to the right are ignored.|
 |-cef<br>&#8209cef_all|Instructs Dyalog to ignore the parameter or parameters that immediately follows. These options are intended to isolate parameters intended for the built-in Chromium Embedded Framework (CEF); see [HTMLRenderer](../object-reference/objects/htmlrenderer.md).|
 
