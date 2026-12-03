@@ -3,133 +3,132 @@ search:
   boost: 2
 ---
 
-# <span>Display Form</span> `{R}←⎕DF Y`{{key}}
+# <span>Display Format</span> `{R}←⎕DF Y`{{key}}
 
-`⎕DF` sets the *Display Form* of a namespace, a GUI object, a Class, or an Instance of a Class.
-
-`Y` must be `⎕NULL` or a simple character array that specifies the display form of a namespace. If defined, this array will be returned by the *format* functions and `⎕FMT` instead of the default for the object in question. This also applies to the string that is displayed when the name is referenced but not assigned (the *default display*). If `Y` is  `⎕NULL`, `⎕DF` resets the Display Form to the default.
-
-The result `R` is the previous value of the Display Form which initially is `⎕NULL`.
+This function sets the display format of the namespace in which it runs. The display format is the array that represents the namespace when it is displayed, or formatted with _format_ ([`⍕`](../primitive-functions/format.md)) or [`⎕FMT`](format-monadic.md). The namespace can also be a class, an instance, a GUI object, the root (`#`), or `⎕SE`.
 
 <h2 class="example">Example</h2>
+
 ```apl
-
-      'F'⎕WC'Form'
-      ⍕F
-#.F
-      ⍴⍕F
-3
-      ⎕FMT F
-#.F
-      ⍴⎕FMT F
-1 3
-      F ⍝ default display uses ⍕
-#.F
-
-      F.⎕DF 'Pete''s Form'
-      ⍕F
-Pete's Form
-      ⍴⍕F
-11
-      ⎕FMT F
-Pete's Form
-      ⍴⎕FMT F
-1 11
+      cfg←()
+      cfg
+#.[Namespace]
+      cfg.⎕DF 'Settings'
+      cfg
+Settings
 ```
 
-`⎕DF` accepts any character array, but `⎕FMT` always returns a matrix.
-```apl
+## Right Argument
 
-      F.⎕DF 2 2 5⍴⎕A
-      F
+`Y` is a simple character array of any rank, or [`⎕NULL`](null.md), which restores the default display format. Any other value signals `DOMAIN ERROR`.
+
+## Result
+
+The [shy](../../programming-reference-guide/introduction/results.md#shy-results) result `R` is the previous display format, which is `⎕NULL` if the namespace had the default display format.
+
+<h3 class="example">Example</h3>
+
+This continues the opening example:
+
+```apl
+      ⎕←cfg.⎕DF 'Config'
+Settings
+      ⎕←cfg.⎕DF ⎕NULL
+Config
+      cfg
+#.[Namespace]
+      ⎕←cfg.⎕DF 'Settings'
+[Null]
+```
+
+## Formatting
+
+_Format_ returns the display format unchanged, while `⎕FMT` returns it as a matrix. An item of a nested array that is a reference to the namespace is displayed and formatted with the display format.
+
+<h3 class="example">Example</h3>
+
+```apl
+      cfg←()
+      cfg.⎕DF 2 2 5⍴⎕A
+      cfg
 ABCDE
 FGHIJ
- 
+
 KLMNO
 PQRST
-      ⍴⍕F
+      ⍴⍕cfg
 2 2 5
-
-```
-
-```apl
-
-      ⍴⎕←⎕FMT F
-ABCDE
-FGHIJ
- 
-KLMNO
-PQRST
+      ⍴⎕FMT cfg
 5 5
+      cfg.⎕DF 'Settings'
+      cfg 1 2
+ Settings  1 2
 ```
 
-`⎕DF` defines the Display Form statically rather than dynamically.
+## Static Display Format
+
+The display format is the value of `Y` when `⎕DF` runs, and does not change when the array that `Y` was taken from changes.
+
+<h3 class="example">Example</h3>
+
 ```apl
-
-      'F'⎕WC'Form' 'This is the Caption'
-      F
-#.F
-
-      F.(⎕DF Caption)⍝ set display form to current caption
-      F
-This is the Caption
-
-      F.Caption←'New Caption' ⍝ changing caption does not
-                              ⍝ change the display form
-      F
-This is the Caption
-```
-
-You may use the Constructor function to assign the Display Form to an Instance of a Class. For example:
-```apl
-
-:Class MyClass
-    ∇ Make arg
-      :Access Public
-      :Implements Constructor
-      ⎕DF arg
-    ∇
-:EndClass ⍝ MyClass
-
-      PD←⎕NEW MyClass 'Pete'
-      PD
+      user←(Name:'Pete')
+      user.(⎕DF Name)
+      user.Name←'Bob'
+      user
 Pete
 ```
 
-It is possible to set the Display Form for the Root and for `⎕SE`
-```apl
+## Scope
 
+`⎕DF` sets the display format of the namespace in which it runs only, not of the namespaces that it contains.
+
+<h3 class="example">Examples</h3>
+
+```apl
+      'X.Y'⎕NS ''
+      X.⎕DF 'This is X'
+      X
+This is X
+      X.Y
+#.X.Y
+```
+
+The root and `⎕SE` have display formats too. Here the display format of the root is the [workspace identification](wsid.md) of a clear workspace:
+
+```apl
       )CLEAR
 clear ws
-      #
-#
       ⎕DF ⎕WSID
       #
 CLEAR WS
-
-      ⎕SE
-⎕SE
       ⎕SE.⎕DF 'Session'
       ⎕SE
 Session
 ```
 
-`⎕DF` applies directly to the object in question and is not automatically applied in a hierarchical fashion.
+## Classes and Instances
+
+A class and each of its instances have separate display formats. An instance does not take the display format of its class. A constructor can set the display format of each new instance.
+
+<h3 class="example">Example</h3>
+
 ```apl
-
-      'X'⎕NS ''
-      X
-#.X
-
-      'Y'X.⎕NS ''
-      X.Y
-#.X.Y
-      X.⎕DF 'This is X'
-      X
-This is X
-
-      X.Y
-#.X.Y
+      ⎕FIX(
+          ':Class Person'
+          '    ∇ Make name'
+          '      :Access Public'
+          '      :Implements Constructor'
+          '      ⎕DF name'
+          '    ∇'
+          ':EndClass'
+      )
+      Person.⎕DF 'The Person class'
+      Person
+The Person class
+      p←⎕NEW Person 'Pete'
+      p
+Pete
 ```
 
 <!-- Hidden search keywords -->
