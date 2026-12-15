@@ -44,13 +44,13 @@ Each of these threads, started with _spawn_ ([`&`](../primitive-operators/spawn.
 3 1 2
 ```
 
-This thread asks for a pause of 1 second, but the Session then evaluates an expression that takes several seconds and contains no switch point:
+This thread asks for a pause of two seconds, but the Session then evaluates an expression that takes several seconds and contains no switch point:
 
 ```apl
-      {⎕←⎕DL ⍵}&1
+      {⎕←⎕DL ⍵}&2
       -⍣1e9⊢1
 1
-8.9382067
+10.245274
 ```
 
 <!-- Hidden search keywords -->
