@@ -20,7 +20,7 @@ This function pauses the thread that calls it for approximately `Y` seconds.
 
 ## Result
 
-The [shy](../../programming-reference-guide/introduction/results.md#shy-results) result `R` is the length of the pause in seconds, as a numeric scalar. `R` can be slightly less than `Y`, and can be much more if all threads are paused, as described under [Threads](#threads).
+The [shy](../../programming-reference-guide/introduction/results.md#shy-results) result `R` is the length of the pause in seconds, as a numeric scalar. `R` can be slightly less than `Y`, and can be much more, as described under [Threads](#threads).
 
 ## Interrupts
 
@@ -30,7 +30,7 @@ A weak or strong interrupt ends the pause early, and `R` is then the length of t
 
 `⎕DL` pauses only the thread that calls it, and other threads run in the meantime.
 
-Some activities pause all threads, and a paused thread cannot resume until they end, however long that takes. For example, all threads are paused while the Session waits for input to [`⎕`](evaluated-input-output.md) or [`⍞`](character-input-output.md), and while you interact with some parts of the IDE, such as the menu bar.
+The pause can end only at a [thread switch point](../../programming-reference-guide/threads/thread-switching.md). If there is none around the requested end time, the pause lasts until the next one, and `R` reports the longer time. This happens, for example, while another thread runs a long computation that contains no switch point, while the Session waits for input to [`⎕`](evaluated-input-output.md) or [`⍞`](character-input-output.md), during a high-priority callback, and while you interact with some parts of the IDE, such as the menu bar.
 
 <h3 class="example">Examples</h3>
 
@@ -44,15 +44,13 @@ Each of these threads, started with _spawn_ ([`&`](../primitive-operators/spawn.
 3 1 2
 ```
 
-This thread asks for a pause of 5 seconds, but the Session then waits for input to `⎕` for longer, and the thread cannot resume until the input has been entered:
+This thread asks for a pause of 1 second, but the Session then evaluates an expression that takes several seconds and contains no switch point:
 
 ```apl
-      {⎕←⎕DL ⍵}&5
-      ⎕
-⎕:
-      'waited for a while before entering this'
-waited for a while before entering this
-21.5067155
+      {⎕←⎕DL ⍵}&1
+      -⍣1e9⊢1
+1
+8.9382067
 ```
 
 <!-- Hidden search keywords -->
