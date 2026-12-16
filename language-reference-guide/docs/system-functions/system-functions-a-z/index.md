@@ -44,7 +44,7 @@ search:
 |[`⎕EM`](../em.md)       |Event Messages                                  |Monadic function|
 |[`⎕EN`](../en.md)       |Event Number          |Constant|
 |[`⎕EX`](../ex.md)     |Expunge objects         |Monadic function|
-|[`⎕EXCEPTION`](../exception.md)|Reports the most recent Microsoft .NET Exception|Reference|
+|[`⎕EXCEPTION`](../exception.md)|.NET Exception|Reference|
 |[`⎕EXPORT`](../export.md)|Export objects       |Ambivalent function|
 |[`⎕FAPPEND`](../fappend.md) |Append a component to File |Dyadic function|
 |[`⎕FAVAIL`](../favail.md)  |File system Availability   |Constant|

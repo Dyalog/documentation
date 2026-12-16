@@ -3,44 +3,49 @@ search:
   boost: 2
 ---
 
-# <span>Exception</span> `R←⎕EXCEPTION`{{key}}
+# <span>.NET Exception</span> `R←⎕EXCEPTION`{{key}}
 
-This is a system object that identifies the most recent *Exception* thrown by a Microsoft .NET object.
+This is a system constant that refers to the most recent exception thrown by a Microsoft .NET object. The exception is an instance of the .NET class `System.Exception`, or of a class derived from it.
 
-`⎕EXCEPTION` derives from the Microsoft .NET class System.Exception. Among its properties are the following, all of which are strings:
-
-|------------|-------------------------------------------------------------------|
-|`Source`    |The name of the .NET namespace in which the exception was generated|
-|`StackTrace`|The calling stack                                                  |
-|`Message`   |The error message                                                  |
+<h2 class="example">Example</h2>
 
 ```apl
-      ⎕USING←'System'
+      ⎕USING←'System'
       DT←⎕NEW DateTime (100000 0 0)
 EXCEPTION: Year, Month, and Day parameters describe an un-representable DateTime.
       DT←⎕NEW DateTime(100000 0 0)
-     ∧
-      ⎕EN
-90
-```
-```apl
+         ∧
       ⎕EXCEPTION.Message
 Year, Month, and Day parameters describe an un-representable DateTime.
-
-      ⎕EXCEPTION.Source
-mscorlib
-
-      ⎕EXCEPTION.StackTrace
-   at System.DateTime.DateToTicks(Int32 year,
-                                  Int32 month, Int32 day)
-
-   at System.DateTime..ctor(Int32 year,
-                            Int32 month, Int32 day)
+      ⎕EXCEPTION.GetType
+System.ArgumentOutOfRangeException
 ```
 
-Similarly to GUI objects, `⎕EXCEPTION` is not preserved across a save/load cycle if the workspace is loaded in a different interpreter.
+## Result
 
-The value of this system constant can be reset using [`⎕SIGNAL`](signal-reset.md).
+`R` is a reference to the exception object. Its properties include these character vectors:
+
+|Name|Value|
+|----|-----|
+|`Message`|The error message|
+|`Source`|The name of the .NET assembly or namespace in which the exception was thrown|
+|`StackTrace`|The .NET call stack at the point where the exception was thrown|
+
+When a .NET exception is thrown, [`⎕EN`](en.md) is `90`, and [`⎕DMX.Message`](dmx.md#members) refers to `⎕EXCEPTION`:
+
+```apl
+      ⎕EN
+90
+      ⎕DMX
+ EM       EXCEPTION
+ Message  A .NET exception has occurred. Check ⎕EXCEPTION for details
+```
+
+Before any exception, and after [`⎕SIGNAL 0`](signal-reset.md) or [`)RESET`](../system-commands/reset.md), `R` refers to no object, which is displayed as `(NULL)` and has no members. `R` is then not [`⎕NULL`](null.md).
+
+[`⎕SIGNAL`](signal-default.md#net-exceptions) with event number `90` and an exception object as its left argument throws that exception, which `⎕EXCEPTION` then refers to.
+
+`⎕EXCEPTION` is not preserved when a workspace is saved and then loaded in another interpreter session.
 
 <!-- Hidden search keywords -->
 <div style="display: none;">

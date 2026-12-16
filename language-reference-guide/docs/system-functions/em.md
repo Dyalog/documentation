@@ -3,18 +3,36 @@ search:
   boost: 2
 ---
 
-# <span>Event Message</span> `R←⎕EM Y`{{key}}
+# <span>Event Messages</span> `R←⎕EM Y`{{key}}
 
-`Y` must be a simple non-negative integer scalar or vector of event codes.  If `Y` is a scalar, `R` is a simple character vector containing the associated event message.  If `Y` is a vector, `R` is a vector of character vectors containing the corresponding event messages.
+This function returns the event messages for event numbers.
 
-If `Y` refers to an undefined error code "`n`", the event message returned is "`ERROR NUMBER n`".
+<h2 class="example">Examples</h2>
 
-See [APL Error Messages](../../programming-reference-guide/error-messages/apl-errors.md).
-
-<h2 class="example">Example</h2>
 ```apl
-      ⎕EM 11
+      ⎕EM 11
 DOMAIN ERROR
+      ⎕EM 11 5 2
+┌────────────┬────────────┬────────────┐
+│DOMAIN ERROR│LENGTH ERROR│SYNTAX ERROR│
+└────────────┴────────────┴────────────┘
+```
+
+## Right Argument
+
+`Y` is an event number, or a vector of event numbers, from `0` to `32767`. The event numbers are listed under [`⎕TRAP`](trap.md). Any other value signals `DOMAIN ERROR`, and an array of higher rank signals `RANK ERROR`.
+
+## Result
+
+If `Y` is a scalar, `R` is the event message for it, as a character vector. If `Y` is a vector, `R` is a vector of the event messages for its items.
+
+An event number that has no message of its own gives the message `ERROR n`, where `n` is the number. The message for event `1002`, a weak interrupt, is empty. The messages for errors are described under [APL Error Messages](../../programming-reference-guide/error-messages/apl-errors.md).
+
+<h3 class="example">Example</h3>
+
+```apl
+      ⎕EM 500
+ERROR 500
 ```
 
 <!-- Hidden search keywords -->
