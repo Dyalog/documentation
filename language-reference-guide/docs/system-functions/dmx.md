@@ -21,7 +21,7 @@ DOMAIN ERROR: Divide by zero
 
 ## Members
 
-The members of `⎕DMX` are properties (name class `2.6`), and assigning to one of them signals `DOMAIN ERROR`. `⎕DMX` itself cannot be assigned or localised. Dyalog Ltd might add members in a future release.
+The members of `R` are properties (name class `2.6`), and assigning to one of them signals `DOMAIN ERROR`. `⎕DMX` itself cannot be assigned or localised. Dyalog Ltd might add members in a future release.
 
 Before any error, and after [`⎕SIGNAL 0`](signal-reset.md) or [`)RESET`](../system-commands/reset.md), each member has the clean-state value that its section gives. The examples in these sections continue the opening example.
 
@@ -42,9 +42,9 @@ General
 
 |Element|Contents|
 |----|--------|
-|`1⊃⎕DMX.DM`|The event message, as [`EM`](#em) gives it|
-|`2⊃⎕DMX.DM`|The statement in which the error occurred, preceded by the name of the function and the line number, or by six spaces for a statement in the Session|
-|`3⊃⎕DMX.DM`|A caret (`∧`), preceded by spaces, that marks where in the statement the error occurred|
+|`1⊃R.DM`|The event message, as [`EM`](#em) gives it|
+|`2⊃R.DM`|The statement in which the error occurred, preceded by the name of the function and the line number, or by six spaces for a statement in the Session|
+|`3⊃R.DM`|A caret (`∧`), preceded by spaces, that marks where in the statement the error occurred|
 
 Its clean-state value is an empty numeric vector.
 
@@ -131,9 +131,9 @@ Divide by zero
 
 |Element|Contents|
 |----|--------|
-|`1⊃⎕DMX.OSError`|How the error was obtained: `0` – from the C library's `errno`, `1` – from the Microsoft Windows `GetLastError()` function, or `2` – as the exit status of a child process|
-|`2⊃⎕DMX.OSError`|The error number|
-|`3⊃⎕DMX.OSError`|The description of the error that the operating system gives, as a character vector|
+|`1⊃R.OSError`|How the error was obtained: `0` – from the C library's `errno`, `1` – from the Microsoft Windows `GetLastError()` function, or `2` – as the exit status of a child process|
+|`2⊃R.OSError`|The error number|
+|`3⊃R.OSError`|The description of the error that the operating system gives, as a character vector|
 
 When the interpreter detects an error that the operating system reported, the Session reports the error with the third element of `OSError`, in double quotes and parentheses, after [`Message`](#message), and the [display form](#display-form) of `⎕DMX` includes `OSError`. This is not the case for an event that [`⎕SIGNAL`](signal-extended.md) generates. The clean-state value of `OSError` is `0 0 ''`, and it is also `0 0 ''` for an error that the operating system did not report.
 
