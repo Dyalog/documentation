@@ -23,37 +23,111 @@ DOMAIN ERROR: Divide by zero
 
 The members of `⎕DMX` are properties (name class `2.6`), and assigning to one of them signals `DOMAIN ERROR`. `⎕DMX` itself cannot be assigned or localised. Dyalog Ltd might add members in a future release, and change how `⎕DMX` is displayed.
 
-|Name|Value|
-|----|-----|
-|`Category`|The category of the error, as a character vector, such as `'General'` or `'Component file system'`|
-|`DM`|The three lines that report the error, as [`⎕DM`](dm.md) gives them|
-|`EM`|The [event message](em.md) for `EN`, as a character vector|
-|`EN`|The event number, as an integer, as [`⎕EN`](en.md) gives it|
-|`ENX`|The sub-error number, as an integer, which identifies `Message` within `Category`|
-|`HelpURL`|The address of a web page that describes the error, as a character vector|
-|`InternalLocation`|The file name and line number of the interpreter source code that detected the error, as a two-item vector, which can help Dyalog Ltd to investigate an issue|
-|`Message`|Further information about the error, as a character vector, which the Session displays after the event message|
-|`OSError`|The error that the operating system or a child process reported, if any, as a three-item vector described under [Operating System Errors](#operating-system-errors)|
-|`Vendor`|`'Dyalog'` for an error that the interpreter detected, as a character vector. [`⎕SIGNAL`](signal-extended.md) can set another value|
+Before any error, and after [`⎕SIGNAL 0`](signal-reset.md) or [`)RESET`](../system-commands/reset.md), each member has the clean-state value that its section gives. The examples in these sections continue the opening example.
 
-Before any error, and after [`⎕SIGNAL 0`](signal-reset.md) or [`)RESET`](../system-commands/reset.md), `EN` and `ENX` are `0`, `OSError` is `0 0 ''`, and the other members are empty.
+### `Category`
 
-<h3 class="example">Example</h3>
+`Category` is the category of the error, as a character vector, such as `'General'` or `'Component file system'`. Its clean-state value is `''`, and it is also empty for an error that has no category, such as `WS FULL` or an event that [`⎕SIGNAL`](signal.md) generates.
 
-This continues the opening example:
+<h4 class="example">Example</h4>
 
 ```apl
-      ⎕DMX.(EN ENX Category)
-┌──┬─┬───────┐
-│11│1│General│
-└──┴─┴───────┘
+      ⎕DMX.Category
+General
+```
+
+### `DM`
+
+`DM` is the three lines that report the error, as a three-item vector of character vectors:
+
+|Item|Contents|
+|----|--------|
+|`1⊃⎕DMX.DM`|The event message, as [`EM`](#em) gives it|
+|`2⊃⎕DMX.DM`|The statement in which the error occurred, preceded by the name of the function and the line number, or by six spaces for a statement in the Session|
+|`3⊃⎕DMX.DM`|A caret (`∧`), preceded by spaces, that marks where in the statement the error occurred|
+
+Its clean-state value is an empty numeric vector.
+
+<h4 class="example">Example</h4>
+
+```apl
+      ⎕DMX.DM
+┌────────────┬────────┬───────┐
+│DOMAIN ERROR│      ÷0│      ∧│
+└────────────┴────────┴───────┘
+```
+
+### `EM`
+
+`EM` is the event message, such as `'DOMAIN ERROR'`, as a character vector. This is the message that [`⎕EM`](em.md) gives for [`EN`](#en). The Session reports the error with `EM`, followed by a colon and [`Message`](#message) if `Message` is not empty. Its clean-state value is `''`.
+
+<h4 class="example">Example</h4>
+
+```apl
+      ⎕DMX.EM
+DOMAIN ERROR
+```
+
+### `EN`
+
+`EN` is the event number, as an integer. The event numbers are listed under [`⎕TRAP`](trap.md). Its clean-state value is `0`.
+
+<h4 class="example">Example</h4>
+
+```apl
+      ⎕DMX.EN
+11
+```
+
+### `ENX`
+
+`ENX` is the sub-error number, as an integer, which identifies [`Message`](#message) within [`Category`](#category). Its clean-state value is `0`, and it is also `0` for an error that has no category.
+
+<h4 class="example">Example</h4>
+
+```apl
+      ⎕DMX.ENX
+1
+```
+
+### `HelpURL`
+
+`HelpURL` is the address of a web page that describes the error, as a character vector, which depends on [`Category`](#category) and [`ENX`](#enx). Its clean-state value is `''`, and it is also empty for an error that has no category.
+
+<h4 class="example">Example</h4>
+
+```apl
       ⎕DMX.HelpURL
 https://docs.dyalog.com/dmx/21.0/General/1
 ```
 
-### Operating System Errors
+### `InternalLocation`
 
-`OSError` is a three-item vector:
+`InternalLocation` is the location in the interpreter's source code where the error was detected, as a two-item vector of the file name and the line number. This location can help Dyalog Ltd to investigate an issue, and depends on the version of the interpreter. Its clean-state value is `'' 0`.
+
+<h4 class="example">Example</h4>
+
+```apl
+      ⎕DMX.InternalLocation
+┌─────────┬───┐
+│scalm.cpp│356│
+└─────────┴───┘
+```
+
+### `Message`
+
+`Message` is further information about the error, as a character vector. Its clean-state value is `''`, and it is also empty for an error that has no further information, such as `WS FULL`.
+
+<h4 class="example">Example</h4>
+
+```apl
+      ⎕DMX.Message
+Divide by zero
+```
+
+### `OSError`
+
+`OSError` is the error that the operating system or a child process reported, as a three-item vector:
 
 |Item|Contents|
 |----|--------|
@@ -61,9 +135,9 @@ https://docs.dyalog.com/dmx/21.0/General/1
 |`2⊃⎕DMX.OSError`|The error number|
 |`3⊃⎕DMX.OSError`|The description of the error that the operating system gives, as a character vector|
 
-If no such error was reported, `OSError` is `0 0 ''`, and the display of `⎕DMX` omits it.
+Its clean-state value is `0 0 ''`, and it is also `0 0 ''` for an error that the operating system did not report. The display of `⎕DMX` then omits it.
 
-<h4 class="example">Example</h4>
+<h4 class="example">Examples</h4>
 
 Under Unix, tying a file that does not exist gives:
 
@@ -76,6 +150,36 @@ FILE NAME ERROR: nonexistent: Unable to open file ("No such file or directory")
  EM       FILE NAME ERROR
  Message  nonexistent: Unable to open file
  OSError  0 2  No such file or directory
+```
+
+Under Microsoft Windows, it gives:
+
+```apl
+      'nonexistent'⎕FTIE 0
+FILE NAME ERROR: nonexistent: Unable to open file ("The system cannot find the file specified.")
+      'nonexistent'⎕FTIE 0
+                   ∧
+      ⎕DMX
+ EM       FILE NAME ERROR
+ Message  nonexistent: Unable to open file
+ OSError  1 2  The system cannot find the file specified.
+```
+
+### `Vendor`
+
+`Vendor` is `'Dyalog'` for an error that the interpreter detected, as a character vector. For an event that [`⎕SIGNAL`](signal-extended.md) generates, it can be another value. Its clean-state value is `''`.
+
+<h4 class="example">Example</h4>
+
+```apl
+      ⎕DMX.Vendor
+Dyalog
+      ⎕SIGNAL⊂('EN' 500)('Vendor' 'Acme')('Message' 'Widget not found')
+ERROR 500: Widget not found
+      ⎕SIGNAL⊂('EN' 500)('Vendor' 'Acme')('Message' 'Widget not found')
+      ∧
+      ⎕DMX.Vendor
+Acme
 ```
 
 ## Thread Scope

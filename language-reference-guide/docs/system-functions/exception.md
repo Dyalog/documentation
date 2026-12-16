@@ -31,7 +31,7 @@ System.ArgumentOutOfRangeException
 |`Source`|The name of the .NET assembly or namespace in which the exception was thrown|
 |`StackTrace`|The .NET call stack at the point where the exception was thrown|
 
-When a .NET exception is thrown, [`⎕EN`](en.md) is `90`, and [`⎕DMX.Message`](dmx.md#members) refers to `⎕EXCEPTION`:
+When a .NET exception is thrown, [`⎕EN`](en.md) is `90`, and [`⎕DMX.Message`](dmx.md#message) refers to `⎕EXCEPTION`:
 
 ```apl
       ⎕EN
