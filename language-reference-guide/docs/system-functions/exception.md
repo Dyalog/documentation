@@ -23,7 +23,7 @@ System.ArgumentOutOfRangeException
 
 ## Members
 
-The members of `R` are the properties and methods of its class. The properties that every exception has are described in these sections, and a derived class can add others, such as `ParamName` for `System.ArgumentOutOfRangeException`. Before any exception, and after [`⎕SIGNAL 0`](signal-reset.md) or [`)RESET`](../system-commands/reset.md), `R` has no members. The examples in these sections continue the opening example.
+The members of `R` are the properties and methods of its class. The properties that every exception has are described in these sections, and a derived class can add others, such as `ParamName` for `System.ArgumentOutOfRangeException`. Before any exception, and after [`⎕SIGNAL 0`](signal-reset.md) or [`)RESET`](../system-commands/reset.md), `R` is a .NET null, which has no members. The examples in these sections continue the opening example.
 
 ### `Data`
 
@@ -98,8 +98,10 @@ System.Private.CoreLib
 <h4 class="example">Example</h4>
 
 ```apl
-      1⊃(⎕UCS 10)(≠⊆⊢)⎕EXCEPTION.StackTrace
+      ⎕EXCEPTION.StackTrace
    at System.DateTime..ctor(Int32 year, Int32 month, Int32 day)
+   at System.Reflection.MethodBaseInvoker.InterpretedInvoke_Constructor(Object obj, IntPtr* args)
+   at System.Reflection.MethodBaseInvoker.InvokeDirectByRefWithFewArgs(Object obj, Span`1 copyOfArgs, BindingFlags invokeAttr)
 ```
 
 ### `TargetSite`
@@ -115,10 +117,10 @@ ThrowArgumentOutOfRange_BadYearMonthDay
 
 ## Exceptions as Events
 
-A .NET exception is event `90`. When one is thrown, [`⎕EN`](en.md) is `90`, and [`⎕DMX.Message`](dmx.md#message) refers to `⎕EXCEPTION`:
+A .NET exception is event `90`. When one is thrown, [`⎕DMX.EN`](dmx.md#en) is `90`, and [`⎕DMX.Message`](dmx.md#message) refers to `⎕EXCEPTION`:
 
 ```apl
-      ⎕EN
+      ⎕DMX.EN
 90
       ⎕DMX
  EM       EXCEPTION
@@ -131,13 +133,16 @@ A .NET exception is event `90`. When one is thrown, [`⎕EN`](en.md) is `90`, an
 
 ## Display Form
 
-`⎕EXCEPTION` is displayed as the result of its `ToString` method, which gives the name of its class and its [`Message`](#message), followed by its [`StackTrace`](#stacktrace). Before any exception, `⎕EXCEPTION` is displayed as `(NULL)`, but it is not `⎕NULL`.
+`⎕EXCEPTION` is displayed as the result of its `ToString` method, which gives the name of its class and its [`Message`](#message), followed by its [`StackTrace`](#stacktrace). Before any exception, `⎕EXCEPTION` is a .NET null, which is displayed as `(NULL)`.
 
 <h3 class="example">Example</h3>
 
 ```apl
-      1⊃(⎕UCS 10)(≠⊆⊢)⍕⎕EXCEPTION
+      ⎕EXCEPTION
 System.ArgumentOutOfRangeException: Year, Month, and Day parameters describe an un-representable DateTime.
+   at System.DateTime..ctor(Int32 year, Int32 month, Int32 day)
+   at System.Reflection.MethodBaseInvoker.InterpretedInvoke_Constructor(Object obj, IntPtr* args)
+   at System.Reflection.MethodBaseInvoker.InvokeDirectByRefWithFewArgs(Object obj, Span`1 copyOfArgs, BindingFlags invokeAttr)
       ⎕SIGNAL 0
       ⎕EXCEPTION
 (NULL)
