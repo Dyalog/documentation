@@ -27,10 +27,10 @@ Recip[1] R←÷X
 
 ## Result
 
-`R` is a three-item vector of character vectors:
+`R` is a three-element vector of character vectors:
 
-|Item |Contents|
-|-----|--------|
+|Element|Contents|
+|-------|--------|
 |`1⊃R`|The [event message](em.md) of the error, such as `'DOMAIN ERROR'`, without the further information that the Session displays after it, which [`⎕DMX.Message`](dmx.md#message) reports|
 |`2⊃R`|The statement in which the error occurred, preceded by the name of the function and the line number, or by six spaces for a statement in the Session|
 |`3⊃R`|A caret (`∧`), preceded by spaces, that marks where in the statement the error occurred|
