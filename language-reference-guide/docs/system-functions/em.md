@@ -26,7 +26,7 @@ DOMAIN ERROR
 
 If `Y` is a scalar, `R` is the event message for it, as a character vector. If `Y` is a vector, `R` is a vector of the event messages for its items.
 
-An event number that has no message of its own gives the message `ERROR n`, where `n` is the number. The message for event `1002`, a weak interrupt, is empty. The messages for errors are described under [APL Error Messages](../../programming-reference-guide/error-messages/apl-errors.md).
+An event number that has no message of its own gives the message `ERROR n`, where `n` is the number. The messages for events `1001` (a stop vector) and `1002` (a weak interrupt) are empty. The messages for errors are described under [APL Error Messages](../../programming-reference-guide/error-messages/apl-errors.md).
 
 <h3 class="example">Example</h3>
 
@@ -34,6 +34,17 @@ An event number that has no message of its own gives the message `ERROR n`, wher
       ⎕EM 500
 ERROR 500
 ```
+
+!!! Hint "Hints and Recommendations"
+    To find the event number for an event message, look the message up in the messages of all the event numbers:
+
+    ```apl
+          EventNumber←(⎕EM⍳1010)⍳⊆
+          EventNumber 'DOMAIN ERROR'
+    11
+          EventNumber 'LENGTH ERROR' 'SYNTAX ERROR'
+    5 2
+    ```
 
 <!-- Hidden search keywords -->
 <div style="display: none;">
