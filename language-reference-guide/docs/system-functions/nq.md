@@ -30,7 +30,7 @@ Event `1001` of `T` has the action `1`, which ends `⎕DQ` with the event messag
 |-------|--------|
 |`1⊃Y`|The object, as its name or a reference to it|
 |`2⊃Y`|The event, as its name or number, or the name of a method|
-|`3⊃Y` onwards|The parameters of the event or method|
+|`2↓Y`|The parameters of the event or method|
 
 If `1⊃Y` does not identify an existing object, `⎕NQ` signals `VALUE ERROR`. An event or method that the object does not have signals `DOMAIN ERROR`.
 
@@ -38,21 +38,21 @@ For a standard event, the parameters must have the structure that the _Object Re
 
 ## Left Argument
 
-`X` is optional, and determines how the event is processed:
+`X` is optional, and selects one of the kinds of processing in the following sections. Its default is `0`. The result `R` is [shy](../../programming-reference-guide/introduction/results.md#shy-results), and depends on `X`, as the sections describe.
 
-|`X`|Processing|Result `R`|
-|---|----------|----------|
-|`0` <small>(default)</small>|The event is added to the end of the event queue, and `⎕DQ` processes it when it reaches the front.|An empty character vector|
-|`1`|The event is processed immediately, as `⎕DQ` would process it. For example, a callback function attached to the event is called. Any events that it generates, such as a `GotFocus` event that a `KeyPress` event causes, are added to the event queue. A thread cannot use `1∘⎕NQ` to send an event to another thread.|The event message, as the callback function returned it|
-|`2`|For an event, the standard processing is performed immediately, but no callback function is called. For a method, the method is invoked.|A value that depends on the event, or the result of the method|
-|`3`|A method of an OLE control is invoked.|The result of the method|
-|`4`|An `ActiveXControl` object signals an event to its host application.|The result that the host application returns, which depends on the event|
+### Queued Event
 
-The result `R` is [shy](../../programming-reference-guide/introduction/results.md#shy-results).
+With `X` of `0`, the event is added to the end of the event queue, and `⎕DQ` processes it when it reaches the front of the queue. `R` is an empty character vector. The opening example queues an event in this way.
 
-<h3 class="example">Examples</h3>
+### Immediate Processing
 
-`Extra` adds an element to the event message, and `1∘⎕NQ` returns the event message that `Extra` returns:
+With `X` of `1`, the event is processed immediately, as `⎕DQ` would process it. For example, a callback function attached to the event is called. Any events that the processing generates, such as a `GotFocus` event that a `KeyPress` event causes, are added to the event queue. A thread cannot use `1∘⎕NQ` to send an event to another thread.
+
+`R` is the event message, as the callback function returned it.
+
+<h4 class="example">Example</h4>
+
+`Extra` adds an element to the event message:
 
 ```apl
       ∇ R←Extra msg
@@ -65,12 +65,26 @@ The result `R` is [shy](../../programming-reference-guide/introduction/results.m
 └───┴─────┴─────┘
 ```
 
+### Standard Processing or Method Invocation
+
+With `X` of `2`, an event gets its standard processing immediately, but no callback function is called, and `R` is a value that depends on the event. A method is invoked, and `R` is its result.
+
+<h4 class="example">Example</h4>
+
 The Root object has a method [`GetEnvironment`](../../object-reference/methodorevents/getenvironment.md), which reports the value of a configuration parameter, here [**MAXWS**](../../windows-installation-and-configuration-guide/configuration-parameters/maxws.md) at its default value:
 
 ```apl
       ⎕←2 ⎕NQ'.' 'GetEnvironment' 'MAXWS'
 256M
 ```
+
+### OLE Control Method
+
+With `X` of `3`, a method of an OLE control is invoked, and `R` is its result.
+
+### Event for an ActiveX Host
+
+With `X` of `4`, an `ActiveXControl` object signals an event to its host application, and `R` is the result that the host application returns, which depends on the event.
 
 <!-- Hidden search keywords -->
 <div style="display: none;">

@@ -25,16 +25,16 @@ The `Timer` event of `T` has the action `1`, which ends `⎕DQ`:
 
 `Y` identifies the objects whose events are processed, as a name, a reference, or a vector of names and references. Each object must be an existing top-level object of one of these types:
 
-- [Root](../../object-reference/objects/root.md)
-- [Form](../../object-reference/objects/form.md)
-- [Locator](../../object-reference/objects/locator.md)
-- [FileBox](../../object-reference/objects/filebox.md)
-- [MsgBox](../../object-reference/objects/msgbox.md)
-- [PropertySheet](../../object-reference/objects/propertysheet.md)
-- `TCPSocket`
-- `Timer`
-- [Clipboard](../../object-reference/objects/clipboard.md)
-- pop-up [Menu](../../object-reference/objects/menu.md)
+- [`Root`](../../object-reference/objects/root.md)
+- [`Form`](../../object-reference/objects/form.md)
+- [`Locator`](../../object-reference/objects/locator.md)
+- [`FileBox`](../../object-reference/objects/filebox.md)
+- [`MsgBox`](../../object-reference/objects/msgbox.md)
+- [`PropertySheet`](../../object-reference/objects/propertysheet.md)
+- [`TCPSocket`](../../object-reference/objects/tcpsocket.md)
+- [`Timer`](../../object-reference/objects/timer.md)
+- [`Clipboard`](../../object-reference/objects/clipboard.md)
+- [`Menu`](../../object-reference/objects/menu.md), as a pop-up menu
 
 The children of these objects are included. Other objects do not respond to the user while `⎕DQ` runs.
 
@@ -46,20 +46,23 @@ Any other value of `Y` signals `DOMAIN ERROR`.
 
 ## Actions
 
-Each event of an object has an action, which the object's [`Event`](../../object-reference/properties/event.md) property sets, and which determines how `⎕DQ` processes the event:
+Each event of an object has an action, which the object's [`Event`](../../object-reference/properties/event.md) property sets, and which determines how `⎕DQ` processes the event. The action is one of those in the following sections. Its default is `0`.
 
-|Action|Processing|
-|------|----------|
-|`0` <small>(default)</small>|The standard processing for the object and event. For example, the standard processing of a `KeyPress` event in an `Edit` object shows the character.|
-|`¯1`|The event is disabled. The standard processing is not performed, or in some cases is reversed.|
-|`1`|`⎕DQ` ends, and returns the [event message](#result).|
-|`'fn'`, or `'fn'` and an array|`⎕DQ` calls the [callback function](#callback-functions) `fn`, and then performs the standard processing.|
-|`'⍎expr'`|`⎕DQ` performs the standard processing, and then executes the expression `expr`. The standard processing cannot be changed or prevented.|
-|`'fn&'`, or `'fn&'` and an array|`⎕DQ` performs the standard processing, and then calls the callback function `fn` in a new thread, as [_spawn_](../primitive-operators/spawn.md) does. The standard processing cannot be changed or prevented.|
+### Standard Processing
 
-### Callback Functions
+With the action `0`, `⎕DQ` performs the standard processing for the object and event. For example, the standard processing of a `KeyPress` event in an `Edit` object shows the character.
 
-A callback function receives the event message as its right argument, and the array given with its name, if any, as its left argument. Its result determines the standard processing that follows:
+### Disabled Event
+
+With the action `¯1`, the event is disabled. The standard processing is not performed, or in some cases is reversed.
+
+### Termination
+
+With the action `1`, `⎕DQ` ends, and returns the [event message](#result).
+
+### Callback Function
+
+With the action `'fn'`, or `'fn'` followed by an array, `⎕DQ` calls the callback function `fn` before the standard processing. The callback function receives the event message as its right argument, and the array, if any, as its left argument. Its result determines the standard processing that follows:
 
 |Result|Standard processing|
 |------|-------------------|
@@ -84,6 +87,14 @@ A callback function receives the event message as its right argument, and the ar
       n
 3
 ```
+
+### Expression
+
+With the action `'⍎expr'`, `⎕DQ` performs the standard processing, and then executes the expression `expr`. The standard processing cannot be changed or prevented.
+
+### Callback Function in a New Thread
+
+With the action `'fn&'`, or `'fn&'` followed by an array, `⎕DQ` performs the standard processing, and then calls the callback function `fn` in a new thread, as [_spawn_](../primitive-operators/spawn.md) does. The standard processing cannot be changed or prevented.
 
 ## Result
 
