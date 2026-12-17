@@ -250,8 +250,8 @@ These create, control, and manipulate component files.
 |[`⎕FSTIE`](fstie.md)   |Share-Tie a File           |Dyadic function|
 |[`⎕FTIE`](ftie.md)    |Tie a File exclusively     |Dyadic function|
 |[`⎕FUNTIE`](funtie.md)  |Untie Files                |Monadic function|
-|[`⎕XT`](query-external-variable.md)   |Query External variable[†](#archaic-and-deprecated)|Monadic function|
-|[`⎕XT`](set-external-variable.md)   |Associate External variable[†](#archaic-and-deprecated)|Dyadic function|
+|[`⎕XT`](query-external-variable.md)   |Query External Variable[†](#archaic-and-deprecated)|Monadic function|
+|[`⎕XT`](set-external-variable.md)   |Associate External Variable[†](#archaic-and-deprecated)|Dyadic function|
 
 ## Native Files
 
@@ -395,8 +395,8 @@ These are archaic or deprecated facilities that are retained for backwards compa
 |[`⎕SVS`](svs.md)|Query Shared Variable State|Monadic function|[Jarvis](https://dyalog.github.io/Jarvis/) or [.NET](../../dotnet-interface-guide/index.md) or [COM](../../interface-guide/ole-client/introduction.md)|
 |[`⎕TC`](tc.md)   |Terminal Control           |Constant|<code><a href="../ucs/">⎕UCS</a> 8 10 13</code>|
 |[`⎕VR`](vr.md)     |Vector Representation   |Monadic function|[`⎕ATX`](atx.md) can provide source as typed|
-|[`⎕XT`](query-external-variable.md)   |Query External variable  |Monadic function|[`⎕MAP`](map.md) or [component files](../../programming-reference-guide/introduction/component-files.md)|
-|[`⎕XT`](set-external-variable.md)   |Associate External variable|Dyadic function|[`⎕MAP`](map.md) or [component files](../../programming-reference-guide/introduction/component-files.md)|
+|[`⎕XT`](query-external-variable.md)   |Query External Variable  |Monadic function|[`⎕MAP`](map.md) or [component files](../../programming-reference-guide/introduction/component-files.md)|
+|[`⎕XT`](set-external-variable.md)   |Associate External Variable|Dyadic function|[`⎕MAP`](map.md) or [component files](../../programming-reference-guide/introduction/component-files.md)|
 
 ## System Variables
 
