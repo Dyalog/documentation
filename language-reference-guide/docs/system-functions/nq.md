@@ -34,7 +34,7 @@ Event `1001` of `T` has the action `1`, which ends `⎕DQ` with the event messag
 
 If `1⊃Y` does not identify an existing object, `⎕NQ` signals `VALUE ERROR`. An event or method that the object does not have signals `DOMAIN ERROR`.
 
-For a standard event, the parameters must have the structure that the _Object Reference_ gives for the event. Further elements are accepted, but are not recommended, because Dyalog Ltd might extend the event message in a future release. Any number that is not a standard event can be used as an event of your own, with any parameters, but the numbers `0` to `1000` are reserved for future extensions.
+For a standard event, the parameters must have the structure that the _Object Reference_ gives for the event. If they do not, `⎕NQ` signals `DOMAIN ERROR`. Further elements are accepted, but are not recommended, because Dyalog Ltd might extend the event message in a future release. Any number that is not a standard event can be used as an event of your own, with any parameters, but the numbers `0` to `1000` are reserved for future extensions.
 
 ## Left Argument
 
