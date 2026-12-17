@@ -7,7 +7,7 @@ search:
 
 ## Dyadic `⎕XT` means
 
-[Set External Variable](./set-external-variable.md)
+[Associate External Variable](./set-external-variable.md)
 ```apl
       'EXT\ARRAY' ⎕XT 'V'
 ```

@@ -3,7 +3,7 @@ search:
   boost: 2
 ---
 
-# <span>Set External Variable</span> `{R}←X ⎕XT Y`{{key}}
+# <span>Associate External Variable</span> `{R}←X ⎕XT Y`{{key}}
 
 `Y` must be a simple character scalar or vector which is taken to be a variable name. `X` must be a simple character scalar or vector which is taken to be a file reference. The name given by `Y` is identified as an external variable associated with an external array whose value can be stored in file identified by `X`. The [shy](../../programming-reference-guide/introduction/results.md#shy-results) result `R` has the same value as `X`.
 
