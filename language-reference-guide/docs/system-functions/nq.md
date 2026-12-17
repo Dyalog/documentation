@@ -38,13 +38,19 @@ For a standard event, the parameters must have the structure that the _Object Re
 
 ## Left Argument
 
-`X` is optional, and selects one of the kinds of processing in the following sections. Its default is `0`. The result `R` is [shy](../../programming-reference-guide/introduction/results.md#shy-results), and depends on `X`, as the sections describe.
+`X` is optional, and selects one of the [actions](#actions). Its default is `0`.
 
-### Queued Event
+## Result
+
+The [shy](../../programming-reference-guide/introduction/results.md#shy-results) result `R` depends on `X`, as described for each of the [actions](#actions).
+
+## Actions
+
+### Queued Event (`X=0`)
 
 With `X` of `0`, the event is added to the end of the event queue, and `⎕DQ` processes it when it reaches the front of the queue. `R` is an empty character vector. The opening example queues an event in this way.
 
-### Immediate Processing
+### Immediate Processing (`X=1`)
 
 With `X` of `1`, the event is processed immediately, as `⎕DQ` would process it. For example, a callback function attached to the event is called. Any events that the processing generates, such as a `GotFocus` event that a `KeyPress` event causes, are added to the event queue. A thread cannot use `1∘⎕NQ` to send an event to another thread.
 
@@ -65,7 +71,7 @@ With `X` of `1`, the event is processed immediately, as `⎕DQ` would process it
 └───┴─────┴─────┘
 ```
 
-### Standard Processing or Method Invocation
+### Standard Processing or Method Invocation (`X=2`)
 
 With `X` of `2`, an event gets its standard processing immediately, but no callback function is called, and `R` is a value that depends on the event. A method is invoked, and `R` is its result.
 
@@ -78,11 +84,11 @@ The Root object has a method [`GetEnvironment`](../../object-reference/methodore
 256M
 ```
 
-### OLE Control Method
+### OLE Control Method (`X=3`)
 
 With `X` of `3`, a method of an OLE control is invoked, and `R` is its result.
 
-### Event for an ActiveX Host
+### Event for an ActiveX Host (`X=4`)
 
 With `X` of `4`, an `ActiveXControl` object signals an event to its host application, and `R` is the result that the host application returns, which depends on the event.
 
