@@ -11,7 +11,7 @@ Most objects exist on the Microsoft Windows operating system only. The exception
 
 <h2 class="example">Example</h2>
 
-The `Timer` event of `T` has the action `1`, which ends `⎕DQ`:
+The [`Timer`](../../object-reference/methodorevents/timer.md) event of `T` has the action `1`, which ends `⎕DQ`:
 
 ```apl
       'T'⎕WC'Timer'('Interval' 100)('Event' 'Timer' 1)
@@ -50,19 +50,55 @@ Each event of an object has an action, which the object's [`Event`](../../object
 
 ### Standard Processing
 
-With the action `0`, `⎕DQ` performs the standard processing for the object and event. For example, the standard processing of a `KeyPress` event in an `Edit` object shows the character.
+With the action `0`, `⎕DQ` performs the standard processing for the object and event. For example, the standard processing of a [`KeyPress`](../../object-reference/methodorevents/keypress.md) event in an [`Edit`](../../object-reference/objects/edit.md) object shows the character.
+
+<h4 class="example">Example</h4>
+
+The standard processing of a [`Close`](../../object-reference/methodorevents/close.md) event deletes the object. [`⎕NQ`](nq.md) queues a `Close` event, which `⎕DQ` processes. `⎕DQ` then ends, because `T` no longer exists:
+
+```apl
+      'T'⎕WC'Timer'('Interval' 60000)
+      ⎕NQ'T' 'Close'
+      ⎕DQ'T'
+      ⎕NC'T'
+0
+```
 
 ### Disabled Event
 
 With the action `¯1`, the event is disabled. The standard processing is not performed, or in some cases is reversed.
 
+<h4 class="example">Example</h4>
+
+`1∘⎕NQ` processes the `Close` event as `⎕DQ` would, but `T` is not deleted:
+
+```apl
+      'T'⎕WC'Timer'('Interval' 60000)('Event' 'Close' ¯1)
+      1 ⎕NQ'T' 'Close'
+      ⎕NC'T'
+9
+```
+
 ### Termination
 
 With the action `1`, `⎕DQ` ends, and returns the [event message](#result).
 
+<h4 class="example">Example</h4>
+
+Event `1001` is an event of your own, which `⎕NQ` generates with a parameter:
+
+```apl
+      'T'⎕WC'Timer'('Interval' 60000)('Event' 1001 1)
+      ⎕NQ'T' 1001 'done'
+      ⎕←⎕DQ'T'
+┌─┬────┬────┐
+│T│1001│done│
+└─┴────┴────┘
+```
+
 ### Callback Function
 
-With the action `'fn'`, or `'fn'` followed by an array, `⎕DQ` calls the callback function `fn` before the standard processing. The callback function receives the event message as its right argument, and the array, if any, as its left argument. Its result determines the standard processing that follows:
+With the action `'fn'` or `'fn' A`, where `A` is any array, `⎕DQ` calls the callback function `fn` before the standard processing. The callback function receives the event message as its right argument, and `A`, if it is given, as its left argument. Its result determines the standard processing that follows:
 
 |Result|Standard processing|
 |------|-------------------|
@@ -92,9 +128,32 @@ With the action `'fn'`, or `'fn'` followed by an array, `⎕DQ` calls the callba
 
 With the action `'⍎expr'`, `⎕DQ` performs the standard processing, and then executes the expression `expr`. The standard processing cannot be changed or prevented.
 
+<h4 class="example">Example</h4>
+
+```apl
+      'T'⎕WC'Timer'('Interval' 50)('Event' 'Timer' '⍎⎕EX''T''')
+      ⎕DQ'T'
+      ⎕NC'T'
+0
+```
+
 ### Callback Function in a New Thread
 
-With the action `'fn&'`, or `'fn&'` followed by an array, `⎕DQ` performs the standard processing, and then calls the callback function `fn` in a new thread, as [_spawn_](../primitive-operators/spawn.md) does. The standard processing cannot be changed or prevented.
+With the action `'fn&'` or `'fn&' A`, where `A` is any array, `⎕DQ` performs the standard processing, and then calls the callback function `fn` in a new thread, as [_spawn_](../primitive-operators/spawn.md) does. The standard processing cannot be changed or prevented.
+
+<h4 class="example">Example</h4>
+
+`Report` runs in thread `1`:
+
+```apl
+      ∇ Report msg
+        ⎕←'Thread',⎕TID
+        ⎕EX'T'
+      ∇
+      'T'⎕WC'Timer'('Interval' 50)('Event' 'Timer' 'Report&')
+      ⎕DQ'T'
+Thread 1
+```
 
 ## Result
 

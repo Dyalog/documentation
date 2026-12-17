@@ -48,11 +48,25 @@ The [shy](../../programming-reference-guide/introduction/results.md#shy-results)
 
 ### Queued Event (`X=0`)
 
-With `X` of `0`, the event is added to the end of the event queue, and `⎕DQ` processes it when it reaches the front of the queue. `R` is an empty character vector. The opening example queues an event in this way.
+With `X` of `0`, the event is added to the end of the event queue, and `⎕DQ` processes it when it reaches the front of the queue. `R` is an empty character vector.
+
+<h4 class="example">Example</h4>
+
+The standard processing of a [`Close`](../../object-reference/methodorevents/close.md) event deletes the object, but only when `⎕DQ` processes the event:
+
+```apl
+      'T'⎕WC'Timer'('Interval' 60000)
+      ⎕NQ'T' 'Close'
+      ⎕NC'T'
+9
+      ⎕DQ'T'
+      ⎕NC'T'
+0
+```
 
 ### Immediate Processing (`X=1`)
 
-With `X` of `1`, the event is processed immediately, as `⎕DQ` would process it. For example, a callback function attached to the event is called. Any events that the processing generates, such as a `GotFocus` event that a `KeyPress` event causes, are added to the event queue. A thread cannot use `1∘⎕NQ` to send an event to another thread.
+With `X` of `1`, the event is processed immediately, as `⎕DQ` would process it. For example, a callback function attached to the event is called. Any events that the processing generates, such as a [`GotFocus`](../../object-reference/methodorevents/gotfocus.md) event that a [`KeyPress`](../../object-reference/methodorevents/keypress.md) event causes, are added to the event queue. A thread cannot use `1∘⎕NQ` to send an event to another thread.
 
 `R` is the event message, as the callback function returned it.
 
@@ -75,22 +89,35 @@ With `X` of `1`, the event is processed immediately, as `⎕DQ` would process it
 
 With `X` of `2`, an event gets its standard processing immediately, but no callback function is called, and `R` is a value that depends on the event. A method is invoked, and `R` is its result.
 
-<h4 class="example">Example</h4>
+<h4 class="example">Examples</h4>
 
-The Root object has a method [`GetEnvironment`](../../object-reference/methodorevents/getenvironment.md), which reports the value of a configuration parameter, here [**MAXWS**](../../windows-installation-and-configuration-guide/configuration-parameters/maxws.md) at its default value:
+`T` is deleted, but `Bye` is not called:
 
 ```apl
-      ⎕←2 ⎕NQ'.' 'GetEnvironment' 'MAXWS'
+      ∇ Bye msg
+        ⎕←'Bye'
+      ∇
+      'T'⎕WC'Timer'('Interval' 60000)('Event' 'Close' 'Bye')
+      ⎕←2 ⎕NQ'T' 'Close'
+1
+      ⎕NC'T'
+0
+```
+
+The [`Root`](../../object-reference/objects/root.md) object has a method [`GetEnvironment`](../../object-reference/methodorevents/getenvironment.md), which reports the value of a configuration parameter, here [**MAXWS**](../../windows-installation-and-configuration-guide/configuration-parameters/maxws.md) at its default value:
+
+```apl
+      ⎕←2 ⎕NQ # 'GetEnvironment' 'MAXWS'
 256M
 ```
 
 ### OLE Control Method (`X=3`)
 
-With `X` of `3`, a method of an OLE control is invoked, and `R` is its result.
+With `X` of `3`, a method of an OLE control, an instance of an [`OCXClass`](../../object-reference/objects/ocxclass.md) object, is invoked, and `R` is its result.
 
 ### Event for an ActiveX Host (`X=4`)
 
-With `X` of `4`, an `ActiveXControl` object signals an event to its host application, and `R` is the result that the host application returns, which depends on the event.
+With `X` of `4`, an [`ActiveXControl`](../../object-reference/objects/activexcontrol.md) object signals an event to its host application, and `R` is the result that the host application returns, which depends on the event.
 
 <!-- Hidden search keywords -->
 <div style="display: none;">
