@@ -101,8 +101,6 @@ The external array is disassociated from the name, but its file remains.
 
 The object and all its children are deleted, and removed from the screen.
 
-The expression `⎕EX'.'` deletes all GUI objects owned by the current thread in the Root namespace, but not those in other namespaces. If thread `0` executes it, it also resets all the properties of the Root object to their default values. Any unprocessed events in the event queue are discarded.
-
 <h4 class="example">Example</h4>
 
 ```apl
@@ -111,6 +109,24 @@ The expression `⎕EX'.'` deletes all GUI objects owned by the current thread in
       ⎕EX'T'
       ⎕NC'T'
 0
+```
+
+Under Microsoft Windows, the expression `⎕EX'.'` deletes all the GUI objects that the current thread owns in the root namespace, but not those in other namespaces. If thread `0` executes it, it also resets all the properties of the Root object to their default values. Any unprocessed events in the event queue are discarded. The result is `0`, because `'.'` itself is not expunged.
+
+<h4 class="example">Example</h4>
+
+```apl
+      'F'⎕WC'Form' 'Root test'
+      'T'⎕WC'Timer'('Interval' 60000)
+      'ns'⎕NS''
+      'ns.F2'⎕WC'Form' 'Namespace test'
+      '.'⎕WS'Event' 1001 1
+      ⎕←⎕EX'.'
+0
+      ⎕NC↑'F' 'T' 'ns.F2'
+0 0 9
+      '.'⎕WG'Event'
+0 0
 ```
 
 ### Namespaces
