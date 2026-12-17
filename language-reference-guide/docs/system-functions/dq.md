@@ -3,70 +3,177 @@ search:
   boost: 2
 ---
 
-# <span>Dequeue Events</span> `{R}←⎕DQ Y`{{key}}
+# <span>Dequeue and Process Events</span> `{R}←⎕DQ Y`{{key}}
 
-**Windows only.**
+This function waits for events on the objects that `Y` names, and processes them until one of the conditions under [Result](#result) ends it.
 
-`⎕DQ` awaits and processes events.  `Y` specifies the GUI objects(s) for which events are to be processed.  Objects are identified by their names, as character scalars/vectors, or by namespace references. These may be objects of type Root, Form, Locator, FileBox, MsgBox, PropertySheet, TCPSocket, Timer, Clipboard and pop-up Menu. Sub-objects (children) of those named in `Y` are also included.  However, any objects which exist, but are not named in `Y`, are effectively disabled (do not respond to the user).
+Most objects exist on the Microsoft Windows operating system only. The exceptions are [`Timer`](../../object-reference/objects/timer.md) and [`TCPSocket`](../../object-reference/objects/tcpsocket.md) objects, which exist on all platforms, and [`HTMLRenderer`](../../object-reference/objects/htmlrenderer.md) objects, which exist on any platform on which a GUI is available.
 
-If `Y` is `#`, `'#'`, or `'.'`, all objects currently owned and subsequently created by the current thread are included in the `⎕DQ`. Because the Root object is owned by thread 0, events on Root are reported only to thread 0.
+<h2 class="example">Example</h2>
 
-If `Y` is empty it specifies the object associated with the current namespace and is only valid if the current space is one of the objects listed above.
+The [`Timer`](../../object-reference/methodorevents/timer.md) event of `T` has the action `1`, which ends `⎕DQ`:
 
-Otherwise, `Y` contains the name(s) of or reference(s) to the objects for which events are to be processed.  Effectively, this is the list of objects with which the user may interact.  A `DOMAIN ERROR` is reported if an element of `Y` refers to anything other than an existing "top-level" object.
-
-Associated with every object is a set of events.  For every event there is defined an "action" which specifies how that event is to be processed by `⎕DQ`.  The "action" may be a number with the value `0`, `1` or `¯1`,  a character vector containing the name of a "callback function", or a character vector containing the name of a callback function coupled with an arbitrary array.  Actions can be defined in a number of ways, but the following examples will illustrate the different cases.
 ```apl
-      OBJ ⎕WS 'Event' 'Select' 0
- 
-      OBJ ⎕WS 'Event' 'Select' 1
- 
-      OBJ ⎕WS 'Event' 'Select' 'FOO'
- 
-      OBJ ⎕WS 'Event' 'Select' 'FOO' 10
- 
-      OBJ ⎕WS 'Event' 'Select' 'FOO&'
+      'T'⎕WC'Timer'('Interval' 100)('Event' 'Timer' 1)
+      ⎕←⎕DQ'T'
+┌─┬─────┐
+│T│Timer│
+└─┴─────┘
 ```
 
-These are treated as follows:
+## Right Argument
 
-## Action = 0 (the default)
+`Y` identifies the objects whose events are processed, as a name, a reference, or a vector of names and references. Each object must be an existing top-level object of one of these types:
 
-`⎕DQ` performs "standard" processing appropriate to the object and type of event.  For example, the standard processing for a KeyPress event in an Edit object is to action the key press, that is, to echo the character on the screen.
+- [`Root`](../../object-reference/objects/root.md)
+- [`Form`](../../object-reference/objects/form.md)
+- [`Locator`](../../object-reference/objects/locator.md)
+- [`FileBox`](../../object-reference/objects/filebox.md)
+- [`MsgBox`](../../object-reference/objects/msgbox.md)
+- [`PropertySheet`](../../object-reference/objects/propertysheet.md)
+- [`TCPSocket`](../../object-reference/objects/tcpsocket.md)
+- [`Timer`](../../object-reference/objects/timer.md)
+- [`Clipboard`](../../object-reference/objects/clipboard.md)
+- [`Menu`](../../object-reference/objects/menu.md), as a pop-up menu
 
-## Action = `¯`1
+The children of these objects are included. Other objects do not respond to the user while `⎕DQ` runs.
 
-This disables the event.  The "standard" processing appropriate to the object and type of event is **not** performed, or in some cases is reversed.  For example, if the "action code" for a KeyPress event (22) is set to `¯1`,  `⎕DQ` simply ignores all keystrokes for the object in question.
+If `Y` is `#`, `'#'`, or `'.'`, `⎕DQ` processes events for all the objects that the current thread owns, including those that it creates while `⎕DQ` runs. The Root object is owned by thread `0`, and its events are therefore reported only to thread `0`.
 
-## Action = 1
+If `Y` is empty, it identifies the object that is the current namespace, which must be one of the types above.
 
-`⎕DQ` terminates and returns information pertaining to the event (the **event message**) in `R` as a nested vector whose first two elements are the name of the object (that generated the event) and the event code.  `R` may contain additional elements depending upon the type of event that occurred.
+Any other value of `Y` signals `DOMAIN ERROR`.
 
-## Action = fn {larg}
+## Actions
 
-`fn` is a character vector containing the name of a *callback* function.  This function is automatically invoked by `⎕DQ` whenever the event occurs, and **prior** to the standard processing for the event.  The callback is supplied the **event message** (see above) as its right argument, and, if specified, the array `larg` as its left argument.  If the callback function fails to return a result, or returns the scalar value 1,  `⎕DQ` then performs the standard processing appropriate to the object and type of event.  If the callback function returns a scalar 0, the standard processing is not performed or in some cases is reversed.
+Each event of an object has an action, which the object's [`Event`](../../object-reference/properties/event.md) property sets, and which determines how `⎕DQ` processes the event. The action is one of those in the following sections. Its default is `0`.
 
-If the callback function returns its event message with some of the parameters changed, these changes are incorporated into the standard processing.  An example would be the processing of a keystroke message where the callback function substitutes upper case for lower case characters. The exact nature of this processing is described in the reference section on each event type.
+### Standard Processing
 
-## Action = `⍎`expr
+With the action `0`, `⎕DQ` performs the standard processing for the object and event. For example, the standard processing of a [`KeyPress`](../../object-reference/methodorevents/keypress.md) event in an [`Edit`](../../object-reference/objects/edit.md) object shows the character.
 
-If `Action` is set to a character vector whose first element is the _execute_ symbol (`⍎`) the remaining string will be executed automatically whenever the event occurs.  The default processing for the event is performed first and may not be changed or inhibited in any way.
+<h4 class="example">Example</h4>
 
-## Action = fn& {larg}
+The standard processing of a [`Close`](../../object-reference/methodorevents/close.md) event deletes the object. [`⎕NQ`](nq.md) queues a `Close` event, which `⎕DQ` processes. `⎕DQ` then ends, because `T` no longer exists:
 
-`fn` is a character vector containing the name of a *callback* function.  The function is executed in a new thread. The default processing for the event is performed first and may not be changed or inhibited in any way.
+```apl
+      'T'⎕WC'Timer'('Interval' 60000)
+      ⎕NQ'T' 'Close'
+      ⎕DQ'T'
+      ⎕NC'T'
+0
+```
 
-# The Result of `⎕DQ`
+### Disabled Event
 
-`⎕DQ` terminates, returning the [shy](../../programming-reference-guide/introduction/results.md#shy-results) result `R`, in one of four instances.
+With the action `¯1`, the event is disabled. The standard processing is not performed, or in some cases is reversed.
 
-Firstly, `⎕DQ` terminates when an event occurs whose "action code" is 1.  In this case, its result is a nested vector containing the **event message** associated with the event.  The structure of an event message varies according to the event type (see *Object Reference*).  However, an event message has at least two elements of which the first is a ref to the object or a character vector containing the name of the object, and the second is a character vector or numeric code which identifies the event type.
+<h4 class="example">Example</h4>
 
-`⎕DQ` also terminates if all of the objects named in `Y` have been deleted.  In this case, the result is an empty character vector.  Objects are deleted either using `⎕EX`, or on exit from a defined function or operator if the names are localised in the header, or on closing a form using the system menu.
+`1∘⎕NQ` processes the `Close` event as `⎕DQ` would, but `T` is not deleted:
 
-Thirdly, `⎕DQ` terminates if the object named in its right argument is a special *modal* object, such as a `MsgBox`, `FileBox` or `Locator`, and the user has finished interacting with the object (for example, by pressing an "OK" button).  The return value of `⎕DQ` in this case depends on the action code of the event.
+```apl
+      'T'⎕WC'Timer'('Interval' 60000)('Event' 'Close' ¯1)
+      1 ⎕NQ'T' 'Close'
+      ⎕NC'T'
+9
+```
 
-Finally, `⎕DQ` terminates with a `VALUE ERROR` if it attempts to execute a callback function that is undefined.
+### Termination
+
+With the action `1`, `⎕DQ` ends, and returns the [event message](#result).
+
+<h4 class="example">Example</h4>
+
+Event `1001` is an event of your own, which `⎕NQ` generates with a parameter:
+
+```apl
+      'T'⎕WC'Timer'('Interval' 60000)('Event' 1001 1)
+      ⎕NQ'T' 1001 'done'
+      ⎕←⎕DQ'T'
+┌─┬────┬────┐
+│T│1001│done│
+└─┴────┴────┘
+```
+
+### Callback Function
+
+With the action `'fn'` or `'fn' A`, where `A` is any array, `⎕DQ` calls the callback function `fn` before the standard processing. The callback function receives the event message as its right argument, and `A`, if it is given, as its left argument. Its result determines the standard processing that follows:
+
+|Result|Standard processing|
+|------|-------------------|
+|No result, or `1`|Performed|
+|`0`|Not performed, or in some cases reversed|
+|The event message with changed parameters|Performed with the changed parameters. For example, a callback function for `KeyPress` events can convert lowercase characters to uppercase.|
+
+<h4 class="example">Example</h4>
+
+`Tick` deletes `T` on the third `Timer` event, which ends `⎕DQ`:
+
+```apl
+      n←0
+      ∇ Tick msg
+        n+←1
+        :If n=3
+            ⎕EX'T'
+        :EndIf
+      ∇
+      'T'⎕WC'Timer'('Interval' 50)('Event' 'Timer' 'Tick')
+      ⎕DQ'T'
+      n
+3
+```
+
+### Expression
+
+With the action `'⍎expr'`, `⎕DQ` performs the standard processing, and then executes the expression `expr`. The standard processing cannot be changed or prevented.
+
+<h4 class="example">Example</h4>
+
+```apl
+      'T'⎕WC'Timer'('Interval' 50)('Event' 'Timer' '⍎⎕EX''T''')
+      ⎕DQ'T'
+      ⎕NC'T'
+0
+```
+
+### Callback Function in a New Thread
+
+With the action `'fn&'` or `'fn&' A`, where `A` is any array, `⎕DQ` performs the standard processing, and then calls the callback function `fn` in a new thread, as [_spawn_](../primitive-operators/spawn.md) does. The standard processing cannot be changed or prevented.
+
+<h4 class="example">Example</h4>
+
+`Report` runs in thread `1`:
+
+```apl
+      ∇ Report msg
+        ⎕←'Thread',⎕TID
+        ⎕EX'T'
+      ∇
+      'T'⎕WC'Timer'('Interval' 50)('Event' 'Timer' 'Report&')
+      ⎕DQ'T'
+Thread 1
+```
+
+## Result
+
+`⎕DQ` ends, and returns the [shy](../../programming-reference-guide/introduction/results.md#shy-results) result `R`, in these cases:
+
+- An event whose action is `1` occurs. `R` is then the event message, a nested vector whose first element identifies the object, as its name or a reference to it, and whose second element is the event, as its name or number. Further elements depend on the event, and are described for each event in the _Object Reference_.
+- All the objects that `Y` names are deleted, for example, with [`⎕EX`](ex.md), on exit from a function that localises their names, or by closing a form. `R` is then an empty character vector.
+- `Y` names a modal object, such as a `MsgBox`, `FileBox`, or `Locator`, and the user has finished with it, for example, by pressing an **OK** button or closing it. With the default actions, `R` is then an empty character vector.
+
+`⎕DQ` signals `VALUE ERROR` if it calls a callback function that is not defined.
+
+<h3 class="example">Example</h3>
+
+Under Microsoft Windows, `⎕DQ` shows this message box, and ends when you click **OK**:
+
+```apl
+      'M'⎕WC'MsgBox' 'Title' 'Text'
+      ''≡⎕DQ'M'
+1
+```
 
 <!-- Hidden search keywords -->
 <div style="display: none;">
