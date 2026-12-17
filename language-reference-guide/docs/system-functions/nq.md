@@ -113,11 +113,24 @@ The [`Root`](../../object-reference/objects/root.md) object has a method [`GetEn
 
 ### OLE Control Method (`X=3`)
 
-With `X` of `3`, a method of an OLE control, an instance of an [`OCXClass`](../../object-reference/objects/ocxclass.md) object, is invoked, and `R` is its result.
+With `X` of `3`, a method of an OLE control, an instance of an [`OCXClass`](../../object-reference/objects/ocxclass.md) object, is invoked, and `R` is its result, if it has one. `X` of `2` does not invoke the methods of an OLE control.
+
+<h4 class="example">Example</h4>
+
+Under Microsoft Windows, the WebBrowser control stores a value with its `PutProperty` method, which has no result, and returns it with its `GetProperty` method:
+
+```apl
+      'BROWSER'⎕WC'OCXClass' 'Shell.Explorer.2'
+      'F'⎕WC'Form' 'OLE test'
+      'F.B'⎕WC'BROWSER'
+      3 ⎕NQ F.B 'PutProperty' 'Greeting' 'Hello'
+      ⎕←3 ⎕NQ F.B 'GetProperty' 'Greeting'
+Hello
+```
 
 ### Event for an ActiveX Host (`X=4`)
 
-With `X` of `4`, an [`ActiveXControl`](../../object-reference/objects/activexcontrol.md) object signals an event to its host application, and `R` is the result that the host application returns, which depends on the event.
+With `X` of `4`, an [`ActiveXControl`](../../object-reference/objects/activexcontrol.md) object signals an event to its host application, and `R` is the result that the host application returns, which depends on the event. The [Dual Control Tutorial](../../interface-guide/activex-control/dual-control-tutorial.md) uses `4∘⎕NQ` in an ActiveX control that it builds.
 
 <!-- Hidden search keywords -->
 <div style="display: none;">
