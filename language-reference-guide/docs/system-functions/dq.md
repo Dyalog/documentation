@@ -161,9 +161,19 @@ Thread 1
 
 - An event whose action is `1` occurs. `R` is then the event message, a nested vector whose first element identifies the object, as its name or a reference to it, and whose second element is the event, as its name or number. Further elements depend on the event, and are described for each event in the _Object Reference_.
 - All the objects that `Y` names are deleted, for example, with [`⎕EX`](ex.md), on exit from a function that localises their names, or by closing a form. `R` is then an empty character vector.
-- `Y` names a modal object, such as a `MsgBox`, `FileBox`, or `Locator`, and the user has finished with it, for example, by pressing an **OK** button. `R` then depends on the action of the event.
+- `Y` names a modal object, such as a `MsgBox`, `FileBox`, or `Locator`, and the user has finished with it, for example, by pressing an **OK** button or closing it. With the default actions, `R` is then an empty character vector.
 
 `⎕DQ` signals `VALUE ERROR` if it calls a callback function that is not defined.
+
+<h3 class="example">Example</h3>
+
+Under Microsoft Windows, `⎕DQ` shows this message box, and ends when you click **OK**:
+
+```apl
+      'M'⎕WC'MsgBox' 'Title' 'Text'
+      ''≡⎕DQ'M'
+1
+```
 
 <!-- Hidden search keywords -->
 <div style="display: none;">
