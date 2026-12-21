@@ -5,12 +5,12 @@
 
 For an alternative method of applying any function to a subset of axes, see [Rank](../../primitive-operators/rank.md).
 
-Table: Primitive monadic mixed functions with optional axis. {: #MonadicMixed }
+Table: Primitive monadic mixed functions with optional axis. { #MonadicMixed }
 
 |Function|Name|Range of B|
 |---|---|---|
 |`⌽ or ⊖`|Reverse|`B∊⍳⍴⍴Y`|
-|`↑`|Mix|`(0≠1|B)^(B>⎕IO-1)^(B<⎕IO+⍴⍴Y)`|
+|`↑`|Mix|`(0≠1|B)∧(B>⎕IO-1)∧(B<⎕IO+⍴⍴Y)`|
 |`↓`|Split|`B∊⍳⍴⍴Y`|
 |`,`|Ravel|fraction, or zero or more axes of `Y`|
 |`⊂`|Enclose|`(B≡⍳0)∨(^/B∊⍳⍴⍴Y)`|
