@@ -24,7 +24,7 @@ budget/sales.dcf
 
 ## Result
 
-`R` is a character matrix with a row for each component file in the directory, padded with blanks to the length of the longest name. Each row is the name of the file, including its extension, prefixed by `Y` and a directory separator unless `Y` is empty or already ends with one. The order of the rows is not defined.
+`R` is a character matrix with a row for each component file in the directory, padded with blanks to the length of the longest name. Each row is the name of the file, including its extension, prefixed by `Y` and a directory separator unless `Y` is empty or already ends with one. The separator is `\` under Microsoft Windows and `/` on other platforms. The order of the rows is not defined.
 
 A file is listed if it is a component file that the user can read under the operating system, whatever its name. Other files and subdirectories are not listed. If there are no such files, `R` has 0 rows and 0 columns.
 

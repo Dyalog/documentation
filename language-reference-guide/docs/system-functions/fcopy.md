@@ -41,9 +41,11 @@ The file can be tied exclusively or [shared](fstie.md). In either case, `⎕FCOP
 
 ## The Copy
 
-The new file has the same components as the original, with the same component information, including the user number and the time at which each component was written. The operating system gives the new file the time of the copy as its creation, modification, and access times.
+The new file has the same components as the original, and each component keeps the user number and the time at which it was written. The operating system gives the new file the time of the copy as its creation, modification, and access times.
 
-The new file has the same [properties](fprops.md) as the original, except that it is always a large-span (64-bit) file, and has checksums and a journaling level of at least `1` unless the [variant options](#variant-options) set them otherwise. The variant options can also set the other properties.
+`⎕FCOPY` reads each component and writes it to the new file again, in the form that the interpreter running `⎕FCOPY` and the properties of the new file give it, for example compressed, or with characters as Unicode arrays. As a result, the size of a component can differ from its size in the original file.
+
+The new file has the same [properties](fprops.md) as the original, except that it is always a large-span (64-bit) file, and a journaling level or checksum option of `0` becomes `1`. The [variant options](#variant-options) can set all the properties except the span.
 
 The copy is atomic. If an error occurs, such as a full disk, or a strong interrupt is issued, the copy is abandoned and the new file is not created.
 
@@ -52,7 +54,7 @@ The copy is atomic. If an error occurs, such as a full disk, or a strong interru
 [`⎕FRDCI`](frdci.md) reports the size, the user number, and the time of writing of a component:
 
 ```apl
-      (⎕FRDCI 1 1)≡⎕FRDCI 2 1
+      (1↓⎕FRDCI 1 1)≡1↓⎕FRDCI 2 1
 1
 ```
 
