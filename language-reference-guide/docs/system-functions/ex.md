@@ -78,9 +78,9 @@ Expunging a name that a running function localises removes its local value. The 
 global
 ```
 
-## Kinds of Object
+## Side Effects
 
-Expunging some kinds of object has further effects, as described in the following sections.
+Expunging the following objects has side effects beyond making their names available.
 
 ### External Variables
 
