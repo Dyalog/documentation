@@ -3,19 +3,45 @@ search:
   boost: 2
 ---
 
-# <span>File Untie</span> `{R}←⎕FUNTIE Y`{{key}}
+# <span>Untie Component Files</span> `{R}←⎕FUNTIE Y`{{key}}
 
-`Y` must be a simple integer scalar or vector (including Zilde).  Files whose tie numbers occur in `Y` are untied.  Other elements of `Y` have no effect.
-
-If `Y` is empty, no files are untied, but all the interpreter's internal file buffers are flushed and the operating system is asked to flush all file updates  to disk.  This special facility allows the programmer to add extra security (at the expense of performance) for application data files.
-
-The [shy](../../programming-reference-guide/introduction/results.md#shy-results) result of `⎕FUNTIE` is a vector of tie numbers of the files **actually untied**.
+This function unties component files, which makes their tie numbers available for other files. `⎕FUNTIE` is not subject to access control.
 
 <h2 class="example">Example</h2>
+
 ```apl
-      ⎕FUNTIE ⎕FNUMS ⍝ Unties all tied files
- 
-      ⎕FUNTIE ⍬      ⍝ Flushes all buffers to disk
+      'sales' ⎕FCREATE 1
+      'costs' ⎕FCREATE 2
+      ⎕FUNTIE 1
+      ⎕FNUMS
+2
+```
+
+## Right Argument
+
+`Y` is a simple integer scalar or vector of [tie numbers](../../programming-reference-guide/component-files/component-files.md#tie-numbers). An element that is not the tie number of a tied file has no effect.
+
+`⎕FUNTIE ⎕FNUMS` unties all the files that are tied.
+
+## Result
+
+`R` is a [shy](../../programming-reference-guide/introduction/results.md#shy-results) vector of the tie numbers of the files that were untied.
+
+<h3 class="example">Example</h3>
+
+```apl
+      ⎕←⎕FUNTIE 2 7
+2
+```
+
+## Flushing Files to Disk
+
+If `Y` is empty, no files are untied, but the interpreter's internal file buffers are flushed and the operating system is asked to write all file updates to disk. This protects the data of an application against a system failure, at the expense of performance. [The Effect of Buffering](../../programming-reference-guide/component-files/the-effect-of-buffering.md) explains why.
+
+<h3 class="example">Example</h3>
+
+```apl
+      ⎕FUNTIE ⍬
 ```
 
 <!-- Hidden search keywords -->

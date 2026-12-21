@@ -3,28 +3,39 @@ search:
   boost: 2
 ---
 
-# <span>Component File Library</span> `R←⎕FLIB Y`{{key}}
+# <span>List Component Files</span> `R←⎕FLIB Y`{{key}}
 
-`Y` must be a simple character scalar or vector which specifies the name of the directory whose APL component files are to be listed.  If `Y` is empty, the current working directory is assumed.
+This function lists the component files in a directory. `⎕FLIB` is not subject to access control.
 
-The result `R` is a character matrix containing the names of the component files in the directory with one row per file.  The number of columns is given by the longest file name.  Each file name is prefixed by `Y` followed by a directory delimiter character.  The ordering of the rows is not defined.
+<h2 class="example">Example</h2>
 
-If there are no APL component files accessible to the user in the directory in question, the result is an empty character matrix with 0 rows and 0 columns.
-
-<h2 class="example">Examples</h2>
 ```apl
+      ⎕MKDIR 'budget'
+      'budget/sales' ⎕FCREATE 1
+      'budget/costs.85' ⎕FCREATE 2
+      ⎕FLIB 'budget'
+budget/costs.85
+budget/sales.dcf
+```
 
-      ⎕FLIB ''
-SALESFILE
-COSTS
+## Right Argument
 
-      ⎕FLIB '.'
-./SALESFILE
-./COSTS
+`Y` is the name of the directory, as a character scalar or vector. If `Y` is empty, the current working directory is listed. If the directory does not exist, `R` is empty.
 
-      ⎕FLIB '../budget'
-../budget/SALES.85
-../budget/COSTS.85
+## Result
+
+`R` is a character matrix with a row for each component file in the directory, padded with blanks to the length of the longest name. Each row is the name of the file, including its extension, prefixed by `Y` and a directory separator unless `Y` is empty or already ends with one. The order of the rows is not defined.
+
+A file is listed if it is a component file that the user can read under the operating system, whatever its name. Other files and subdirectories are not listed. If there are no such files, `R` has 0 rows and 0 columns.
+
+<h3 class="example">Example</h3>
+
+```apl
+      ⎕FLIB 'budget/'
+budget/costs.85
+budget/sales.dcf
+      ⍴⎕FLIB 'reports'
+0 0
 ```
 
 <!-- Hidden search keywords -->
