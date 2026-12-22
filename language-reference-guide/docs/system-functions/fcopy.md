@@ -5,7 +5,7 @@ search:
 
 # <span>Copy Component File</span> `R←X ⎕FCOPY Y`{{key}}
 
-This function copies a tied component file to a new file, and ties the new file for [exclusive](ftie.md) use. `⎕FCOPY` requires [access code](../../programming-reference-guide/component-files/component-files.md#permission-code) 4609, which is the sum of the access codes of [`⎕FREAD`](fread.md) (1), [`⎕FRDCI`](frdci.md) (512), and [`⎕FRDAC`](frdac.md) (4096).
+This function copies a tied component file to a new file, and ties the new file for [exclusive](ftie.md) use. `⎕FCOPY` requires at least one of the [access codes](../../programming-reference-guide/component-files/component-files.md#permission-code) of [`⎕FREAD`](fread.md) (1), [`⎕FRDCI`](frdci.md) (512), and [`⎕FRDAC`](frdac.md) (4096).
 
 <h2 class="example">Example</h2>
 
@@ -41,7 +41,7 @@ The file can be tied exclusively or [shared](fstie.md). In either case, `⎕FCOP
 
 ## The Copy
 
-The new file has the same components as the original, and each component keeps the user number and the time at which it was written. The operating system gives the new file the time of the copy as its creation, modification, and access times.
+The new file has the same components and [access matrix](../../programming-reference-guide/component-files/component-files.md#file-access-control) as the original, and each component keeps the user number and the time at which it was written. The operating system gives the new file the time of the copy as its creation, modification, and access times.
 
 `⎕FCOPY` reads each component and writes it to the new file again, in the form that the interpreter running `⎕FCOPY` and the properties of the new file give it, for example compressed, or with characters as Unicode arrays. As a result, the size of a component can differ from its size in the original file.
 
