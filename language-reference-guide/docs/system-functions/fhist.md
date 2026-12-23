@@ -3,71 +3,59 @@ search:
   boost: 2
 ---
 
-# <span>File History</span> `R←⎕FHIST Y`{{key}}
+# <span>Component File History</span> `R←⎕FHIST Y`{{key}}
 
-## Access code 16384
+This function reports when a component file was created and last changed, and by which users. `⎕FHIST` requires [access code](../../programming-reference-guide/component-files/component-files.md#permission-code) 16384.
 
-`Y` must be a simple integer vector of length 1 or 2 containing the file tie number and an optional passnumber. If the passnumber is omitted it is assumed to be zero.
+<h2 class="example">Example</h2>
 
-The result is a numeric matrix with shape (5 2) whose rows represent the most recent occurrence of the following events.
+[`⎕DT`](dt.md) code `2` is the time format of `R[;2]`:
 
-1. File creation (see below)
-2. Undefined, currently `(0 0)`
-3. Last update of the access matrix
-4. Undefined, currently `(0 0)`
-5. Last update performed by `⎕FAPPEND`, `⎕FCREATE`, `⎕FDROP` or `⎕FREPLACE`
-
-For each event, the first column contain the user number and the second a timestamp. Like the timestamp reported by `⎕FRDCI` this is measured in 60<sup>th</sup>s of a second since 1st January 1970 (UTC).
-
-`⎕FHIST` collects information only if journaling and/or checksum is in operation. If neither is in use, the collection of data for `⎕FHIST` is disabled and its result is entirely 0. If a file has both journaling and checksum disabled, and then either is  enabled, the collection of data for `⎕FHIST` is enabled too. In this case, the information in row 1 of `⎕FHIST` relates to the most recent enabling `⎕FPROPS` operation rather than the original `⎕FCREATE`.
-
-In the examples that follow, the `FHist` function is used below to format the result of `⎕FHIST`.
 ```apl
-
-     ∇ r←FHist tn;cols;rows;fhist;fmt;ToTS;I2D
-[1]    rows←'Created' 'Undefined' 'Last ⎕FSTAC'
-[2]    rows,←'Undefined' 'Last Updated'
-[3]    cols←'User' 'TimeStamp'
-[4]    fmt←'ZI4,2(⊂-⊃,ZI2),⊂ ⊃,ZI2,2(⊂:⊃,ZI2)'
-[5]    I2D←{+2 ⎕NQ'.' 'IDNToDate'⍵}
-[6]    ToTS←{d t←1 1 0 0 0⊂⍉⌊0 24 60 60 60⊤⍵
-[7]        ↓fmt ⎕FMT(0 ¯1↓↑I2D¨25568+,d),0 ¯1↓t}
-[8]    fhist←⎕FHIST tn
-[9]    fhist[;2]←ToTS fhist[;2]
-[10]   fhist[;1]←⍕¨fhist[;1]
-[11]   r←((⊂''),rows),cols⍪fhist
-     ∇ 
-
+      'sales' ⎕FCREATE 1
+      h←⎕FHIST 1
+      h[;1],⍪2 'YYYY-MM-DD hh:mm' ⎕DT h[;2]
+┌────┬────────────────┐
+│1000│2026-12-23 08:38│
+├────┼────────────────┤
+│0   │1970-01-01 00:00│
+├────┼────────────────┤
+│1000│2026-12-23 08:38│
+├────┼────────────────┤
+│0   │1970-01-01 00:00│
+├────┼────────────────┤
+│1000│2026-12-23 08:38│
+└────┴────────────────┘
 ```
 
-<h1 class="example">Examples</h1>
-```apl
-     'c:\temp'⎕FCREATE 1 ⋄ FHist 1
-               User  TimeStamp            
- Created       0     2012-01-14 12:29:53  
- Undefined     0     1970-01-01 00:00:00  
- Last ⎕FSTAC   0     2012-01-14 12:29:53  
- Undefined     0     1970-01-01 00:00:00  
- Last Updated  0     2012-01-14 12:29:53
-  
-      (⍳10)⎕FAPPEND 1  ⋄ FHist 1
-               User  TimeStamp            
- Created       0     2012-01-14 12:29:53  
- Undefined     0     1970-01-01 00:00:00  
- Last ⎕FSTAC   0     2012-01-14 12:29:53  
- Undefined     0     1970-01-01 00:00:00  
- Last Updated  0     2012-01-14 12:29:55 
- 
-      ⎕FUNTIE 1
+## Right Argument
 
-      'c:\temp'⎕FCREATE 1 ⋄ FHist 1
-               User  TimeStamp            
- Created       0     2012-01-14 12:29:53  
- Undefined     0     1970-01-01 00:00:00  
- Last ⎕FSTAC   0     2012-01-14 12:29:53  
- Undefined     0     1970-01-01 00:00:00  
- Last Updated  0     2012-01-14 12:29:55  
-```
+`Y` is a simple integer scalar or vector:
+
+|Element|Content|
+|-------|-------|
+|`⊃Y`|The [tie number](../../programming-reference-guide/component-files/component-files.md#tie-numbers) of the file|
+|`2⊃Y` (optional)|The [passnumber](../../programming-reference-guide/component-files/component-files.md#file-access-control); the default is `0`|
+
+## Result
+
+`R` is a numeric matrix with five rows and two columns. Each row is an event:
+
+|Row|Event|
+|---|-----|
+|`R[1;]`|The creation of the file|
+|`R[2;]`|Unused, and always `0 0`|
+|`R[3;]`|The last change to the [access matrix](fstac.md), or the creation of the file if there is none|
+|`R[4;]`|Unused, and always `0 0`|
+|`R[5;]`|The last update by [`⎕FAPPEND`](fappend.md), [`⎕FREPLACE`](freplace.md), or [`⎕FDROP`](fdrop.md), or the creation of the file if there is none|
+
+`R[;1]` is the [user number](../../programming-reference-guide/component-files/component-files.md#user-number) of the user who caused the event, and `R[;2]` is its time, in 60ths of a second since 1970-01-01 00:00 UTC.
+
+Other operations, such as [`⎕FREAD`](fread.md), [`⎕FRENAME`](frename.md), [`⎕FRESIZE`](fresize.md), and [`⎕FPROPS`](fprops.md), are not recorded. A copy that [`⎕FCOPY`](fcopy.md) makes has its own history, which starts at the time of the copy.
+
+## Files without Journaling and Checksums
+
+A file that has both journaling and checksums disabled records no history, and `R` is all zeros. Versions of Dyalog before 21.0 can create such files. If [`⎕FPROPS`](fprops.md) enables journaling or checksums for such a file, recording starts, and the rows for the creation, the access matrix, and updates give the time of that `⎕FPROPS` operation.
 
 <!-- Hidden search keywords -->
 <div style="display: none;">
