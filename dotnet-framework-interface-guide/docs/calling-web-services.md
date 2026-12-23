@@ -202,7 +202,7 @@ The `AsyncLoan` function and its callback function `GetLoanResult` are more inte
 [1]    :If 2≠⎕NC'MAKEPROXY' ⋄ MAKEPROXY←0 ⋄ :EndIf
 [2]    :If MAKEPROXY=1
 [3]    :OrIf 0=⎕NC'LOANDLL'
-[4]        LOANDLL←DLL←MakeProxy'http://localhost/dyalog.net.',TYPE,'/loan/loan.asmx'
+[4]        LOANDLL←DLL←MakeProxy DyalogWebSite,'/loan/loan.asmx'
 [5]    :Else
 [6]        DLL←LOANDLL
 [7]    :EndIf
@@ -221,7 +221,7 @@ The `AsyncLoan` function and its callback function `GetLoanResult` are more inte
 [1]    'GetLoanResult callback fires ...'
 [2]    OBJ←arg.AsyncState
 [3]    LR←OBJ.EndCalcPayments arg
-[4]    RSLT←LR.(((⍴Periods),(⍴InterestRates))⍴Payments)
+[4]    RSLT←⍉LR.(((⍴InterestRates),(⍴Periods))⍴Payments)
 [5]    RSLT←((⊂''),LR.Periods),(LR.InterestRates),[1]RSLT
 [6]    'Result is'
 [7]    ⎕←RSLT
@@ -230,21 +230,16 @@ The `AsyncLoan` function and its callback function `GetLoanResult` are more inte
 
 The effect of running `TestAsyncLoan` is:
 ```apl
-     TestAsyncLoan 0
+      TestAsyncLoan 0
 0 AsyncLoan 10000 10 8 5 3
-```
-```apl
-
-...AsyncLoan waits for async call to complete...
-...GetLoanResult callback fires ...
-```
-```apl
-
-...Result is
-      3           3.5         4
- 8  117.2957193 105.7694035  96.5607447 
- 9  119.5805173 108.0741442  98.88586746
-121.892753  110.409689  101.2451382
+AsyncLoan waits for async call to complete
+.
+GetLoanResult callback fires ...
+Result is
+      3           3.5          4           4.5         5
+ 8  117.2957193 119.5805173  121.892753  124.2323442 126.5992001
+ 9  105.7694035 108.0741442  110.409689  112.7759261 115.1727317
+10   96.5607447  98.88586746 101.2451382 103.6384088 106.0655152
 ```
 
 `AsyncLoan[9]` creates a new instance of the LoanService class called `LN`. The next line creates an object of type <code class="language-nonAPL">System.AsyncCallback</code> called `AS`. This object, which is termed a _delegate_, identifies the callback function that is to be invoked when the asynchronous call to <code class="language-nonAPL">CalcPayments</code> is complete. In this case, the name of the callback function is `GetLoanResult`.
