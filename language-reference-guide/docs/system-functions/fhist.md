@@ -9,23 +9,14 @@ This function reports when a component file was created and last changed, and by
 
 <h2 class="example">Example</h2>
 
-[`⎕DT`](dt.md) code `2` is the time format of `R[;2]`:
-
 ```apl
       'sales' ⎕FCREATE 1
-      h←⎕FHIST 1
-      h[;1],⍪2 'YYYY-MM-DD hh:mm' ⎕DT h[;2]
-┌────┬────────────────┐
-│1000│2026-12-23 08:38│
-├────┼────────────────┤
-│0   │1970-01-01 00:00│
-├────┼────────────────┤
-│1000│2026-12-23 08:38│
-├────┼────────────────┤
-│0   │1970-01-01 00:00│
-├────┼────────────────┤
-│1000│2026-12-23 08:38│
-└────┴────────────────┘
+      ⎕FHIST 1
+1000 1.078835746E11
+   0 0.000000000E0
+1000 1.078835746E11
+   0 0.000000000E0
+1000 1.078835746E11
 ```
 
 ## Right Argument
@@ -49,9 +40,29 @@ This function reports when a component file was created and last changed, and by
 |`R[4;]`|Unused, and always `0 0`|
 |`R[5;]`|The last update by [`⎕FAPPEND`](fappend.md), [`⎕FREPLACE`](freplace.md), or [`⎕FDROP`](fdrop.md), or the creation of the file if there is none|
 
+Other operations, such as [`⎕FREAD`](fread.md), [`⎕FRENAME`](frename.md), [`⎕FRESIZE`](fresize.md), and [`⎕FPROPS`](fprops.md), are not recorded. A copy that [`⎕FCOPY`](fcopy.md) makes has its own history, which starts at the time of the copy.
+
 `R[;1]` is the [user number](../../programming-reference-guide/component-files/component-files.md#user-number) of the user who caused the event, and `R[;2]` is its time, in 60ths of a second since 1970-01-01 00:00 UTC.
 
-Other operations, such as [`⎕FREAD`](fread.md), [`⎕FRENAME`](frename.md), [`⎕FRESIZE`](fresize.md), and [`⎕FPROPS`](fprops.md), are not recorded. A copy that [`⎕FCOPY`](fcopy.md) makes has its own history, which starts at the time of the copy.
+<h3 class="example">Example</h3>
+
+[`⎕DT`](dt.md) code `2` is the time format of `R[;2]`:
+
+```apl
+      h←⎕FHIST 1
+      h[;1],⍪2 'YYYY-MM-DD hh:mm' ⎕DT h[;2]
+┌────┬────────────────┐
+│1000│2026-12-23 20:59│
+├────┼────────────────┤
+│0   │1970-01-01 00:00│
+├────┼────────────────┤
+│1000│2026-12-23 20:59│
+├────┼────────────────┤
+│0   │1970-01-01 00:00│
+├────┼────────────────┤
+│1000│2026-12-23 20:59│
+└────┴────────────────┘
+```
 
 ## Files without Journaling and Checksums
 

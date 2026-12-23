@@ -33,6 +33,19 @@ January
 0
 ```
 
+A function or operator cannot be written directly. Write its object representation, which [`⎕OR`](or.md) gives, and use [`⎕FX`](fx.md) to re-create the function or operator from the component.
+
+<h3 class="example">Example</h3>
+
+```apl
+      double←{2×⍵}
+      (⎕OR 'double') ⎕FAPPEND 1
+      ⎕EX 'double'
+      ⎕FX ⎕FREAD 1 3
+      double 21
+42
+```
+
 ## Right Argument
 
 `Y` is a simple integer scalar or vector:
@@ -52,7 +65,7 @@ If the file is tied for reading only, `FILE ACCESS ERROR` is signalled, as the [
 
 ```apl
       ⎕←'February' 'March' ⎕FAPPEND¨1
-3 4
+4 5
 ```
 
 !!! Info "Information"

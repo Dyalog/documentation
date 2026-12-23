@@ -43,7 +43,7 @@ If the file has no components, `R[1]` and `R[2]` are equal. If no maximum size h
 The number of components in the file is the difference of the first two elements:
 
 ```apl
-      -/⌽2↑⎕FSIZE 1
+      -⍨/2↑⎕FSIZE 1
 3
 ```
 
