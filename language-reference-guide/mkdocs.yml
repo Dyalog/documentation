@@ -314,7 +314,8 @@ nav:
           - '<code>⎕CS</code>: Change Space': system-functions/cs.md
           - '<code>⎕CSV</code>: Comma Separated Values': system-functions/csv.md
           - '<code>⎕CT</code>: Comparison Tolerance': system-functions/ct.md
-          - '<code>⎕CY</code>: Copy Workspace': system-functions/cy.md
+          - '<code>⎕CY</code>: Copy Definitions from Workspace': system-functions/cy-monadic.md
+          - '<code>⎕CY</code>: Copy Objects from Workspace': system-functions/cy-dyadic.md
           - '<code>⎕D</code>: Digits': system-functions/d.md
           - '<code>⎕DCT</code>: Decimal Comparison Tolerance': system-functions/dct.md
           - '<code>⎕DF</code>: Display Form': system-functions/df.md
