@@ -19,7 +19,7 @@ It is not practical for the Dyalog **setup.exe** to perform these tasks unless I
 
 IIS supports the concept of an _application_. An application is a logically-separate service or web site. IIS can run any number of applications concurrently. The files associated with an application are stored in a physical directory on disk, which is linked to an IIS virtual directory. The name of the virtual directory is the name of the application or web site.
 
-The **[DYALOG]\Samples\asp.net** directory and its sub-directories contain sample applications. When installing Dyalog, these are automatically registered as IIS virtual directories, under a common root that has the name **dyalog.net.&lt;version>.&lt;edition>.&lt;width>**. For example, the 64‑bit Unicode edition of Dyalog v21.0 will have the common root **dyalog.net.18.0.unicode.64**. This common root is referred to in this documentation as **dyalog.net**.
+The **[DYALOG]\Samples\asp.net** directory and its sub-directories contain sample applications. When installing Dyalog, these are automatically registered as IIS virtual directories, under a common root that has the name **dyalog.net.&lt;version>.&lt;edition>.&lt;width>**. For example, the 64‑bit Unicode edition of Dyalog v21.0 will have the common root **dyalog.net.21.0.unicode.64**. This common root is referred to in this documentation as **dyalog.net**.
 
 !!! Legacy "Legacy"
     Prior to Dyalog v11.0, virtual directories were created in the **apl.net** directory.
@@ -28,7 +28,7 @@ IIS applications run in _application pools_. An application pool is a group of o
 
 Each **dyalog.net** application is associated with an application pool called Dyalog APL xx (.NET v4.0 Classic), where xx is 32 or 64 – this is created (if required) during installation. The term *NET v4.0 Classic* refers to the name of a standard application pool on which it is based, and is not connected to the Classic variant of Dyalog.
 
-When you want to run the web services and web page examples, go to [http://localhost/dyalog.net.18.2.unicode.64/index.htm](http://localhost/dyalog.net.18.2.unicode.64/index.htm) and select from the menu on the left-hand side.
+When you want to run the web services and web page examples, go to [http://localhost/dyalog.net.21.0.unicode.64/index.htm](http://localhost/dyalog.net.21.0.unicode.64/index.htm) and select from the menu on the left-hand side.
 
 ## Internet Information Services (IIS) Manager
 

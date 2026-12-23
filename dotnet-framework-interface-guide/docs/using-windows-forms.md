@@ -121,11 +121,11 @@ Much of the function is self-explanatory, but some points are noteworthy:
 
 - Similarly, line `[32]` defines the `BorderStyle` property of the form using the <code class="language-nonAPL">FormBorderStyle</code> enumeration.
 
-- Lines `[38 40]` define the `AcceptButton` and `CancelButton` properties of the `Form` to `button1` and `button2` respectively. These have the same effect as the Dyalog GUI _Default_ and _Cancel_ properties.
+- Lines `[38,40]` define the `AcceptButton` and `CancelButton` properties of the `Form` to `button1` and `button2` respectively. These have the same effect as the Dyalog GUI _Default_ and _Cancel_ properties.
 
 - Line `[42]` sets the `StartPosition` of the Form to be centre screen. This is specified using an enumeration; <code class="language-nonAPL">FormStartPosition</code>.
 
-- Lines `[45 46]` associate the buttons with the `Form`. The `Controls` property of the `Form` returns an object of type `Form.ControlCollection`. This class has an `Add` method that is used to add a control to the collection of controls that are owned by the `Form`.
+- Lines `[45,47]` associate the buttons with the `Form`. The `Controls` property of the `Form` returns an object of type `Form.ControlCollection`. This class has an `Add` method that is used to add a control to the collection of controls that are owned by the `Form`.
 
 - Line `[50]` calls the `ShowDialog` method (with no argument, hence the `⍬`). The result is an object of type <code class="language-nonAPL">Form.DialogResult</code>, which is an enumeration.
 
@@ -134,8 +134,8 @@ Much of the function is self-explanatory, but some points are noteworthy:
 !!! Warning "Warning"
     The use of modal forms in .NET Framework can lead to problematic situations while debugging. As the control is passed to .NET Framework, the APL interpreter cannot regain control in the event of an unforeseen error. Dyalog Ltd recommends changing the code to something like the following until the code is fully tested:
     ```apl
-    [52]   form1.Visible←1
-    [53]   :While form1.Visible ⋄ :endwhile
+    [50]   form1.Visible←1
+    [51]   :While form1.Visible ⋄ :endwhile
     ```
 
 <h4 class="example">Example 2</h4>
@@ -171,7 +171,7 @@ Functions `EG2` and `EG2A` illustrate how the _each_ operator (`¨`) and the ext
      ∇
 ```
 
-In `EG2A` (an "improved" version of `EG2`), line `[7]` takes advantage of the fact that .NET classes are namespaces, so the expression `Form TextBox Label`  is a vector of namespace references, and the expression `⎕NEW¨Form TextBox Label` runs the `⎕NEW` system function on each of them. Similarly, lines `[10 11 12]` combine the use of extended namespace reference and the _each_ operator to set the `Text`, `Location`, and `Size` properties in several objects together:
+In `EG2A` (an "improved" version of `EG2`), line `[7]` takes advantage of the fact that .NET classes are namespaces, so the expression `Form TextBox Label`  is a vector of namespace references, and the expression `⎕NEW¨Form TextBox Label` runs the `⎕NEW` system function on each of them. Similarly, lines `[10-12]` combine the use of extended namespace reference and the _each_ operator to set the `Text`, `Location`, and `Size` properties in several objects together:
 ```apl
      ∇ EG2A;form1;label1;textBox1;true;false;⎕USING;Z
 [1]    ⍝ Compact version of EG2 taking advantage of ref syntax and ¨

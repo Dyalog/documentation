@@ -66,12 +66,12 @@ The **[DYALOG]/Samples** directory contains several sub-directories relating to 
 
 ## Enabling the .NET Framework Interface
 
-The .NET Framework interface is enabled when the DYALOG_NETCORE configuration parameter is set to `0`; this is the default setting on Microsoft Windows (a setting of `1` enables the .NET interface).
+The .NET Framework interface is enabled when the [DYALOG_NETCORE](../../windows-installation-and-configuration-guide/configuration-parameters/dyalog-netcore.md) configuration parameter is set to `0`; this is the default setting on Microsoft Windows (a setting of `1` enables the .NET interface).
 
 !!! Info "Information"
     The .NET Framework interface and .NET interface cannot be enabled simultaneously.
 
-For information on how to set configuration parameters, see the _Dyalog for Microsoft Windows Installation and Configuration Guide_. To check the value of DYALOG_NETCORE, enter the following when in a Session:
+[Configuration parameters](../../windows-installation-and-configuration-guide/configuration-parameters/configuration-parameters.md) can be set in several ways. To check the value of DYALOG_NETCORE, enter the following when in a Session:
 ```apl
 +2⎕NQ'.' 'GetEnvironment' 'DYALOG_NETCORE'
 ```

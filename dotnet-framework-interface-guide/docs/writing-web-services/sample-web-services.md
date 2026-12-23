@@ -4,7 +4,7 @@ The relevant code is supplied in **[DYALOG]\Samples\asp.net**.
 
 ## Sample: EG1
 
-This sample is supplied in **[DYALOG]\Samples\asp.net\webservices\eg1.asmx**, which is mapped through an IIS virtual directory to the URL [http://localhost/dyalog.net.18.2.unicode.64/webservices/eg1.asmx](http://localhost/dyalog.net.18.2.unicode.64/webservices/eg1.asmx).
+This sample is supplied in **[DYALOG]\Samples\asp.net\webservices\eg1.asmx**, which is mapped through an IIS virtual directory to the URL [http://localhost/dyalog.net.21.0.unicode.64/webservices/eg1.asmx](http://localhost/dyalog.net.21.0.unicode.64/webservices/eg1.asmx).
 ```nonAPL
 <%@ WebService Language="Dyalog" Class="APLExample" %>
 
@@ -26,7 +26,7 @@ The `Add` function is exported as a method that takes exactly (and only) two par
 
 If you connect to a URL that represents a web service, the browser displays a page that provides information about the service and the methods that it contains. In certain cases, the page also contains form fields that let you invoke a method from the browser.
 
-In your preferred browser, navigate to [http://localhost/dyalog.net.15.0.unicode.32/webservices/eg1.asmx](http://localhost/dyalog.net.15.0.unicode.32/webservices/eg1.asmx). The page fabricated by ASP.NET is shown in [](#eg1b1).
+In your preferred browser, navigate to [http://localhost/dyalog.net.21.0.unicode.64/webservices/eg1.asmx](http://localhost/dyalog.net.21.0.unicode.64/webservices/eg1.asmx). The page fabricated by ASP.NET is shown in [](#eg1b1).
 
 ![Browser page fabricated by ASP.NET for <strong>eg1.asmx</strong>](../img/s-samplews-eg1-browser1.png){ #eg1b1 }
 
@@ -40,7 +40,7 @@ Accessed in this way from a browser, a web service appears to be behaving like a
 
 ## Sample: LoanService
 
-This sample is supplied in **[DYALOG]\Samples\asp.net\loan\loan.asmx**, which is mapped through an IIS virtual directory to the URL [http://localhost/dyalog.net.15.0.unicode.32/Loan/Loan.asmx](http://localhost/dyalog.net.15.0.unicode.32/Loan/Loan.asmx).
+This sample is supplied in **[DYALOG]\Samples\asp.net\loan\loan.asmx**, which is mapped through an IIS virtual directory to the URL [http://localhost/dyalog.net.21.0.unicode.64/Loan/Loan.asmx](http://localhost/dyalog.net.21.0.unicode.64/Loan/Loan.asmx).
 
 This sample defines a class called `LoanService` that is based on `System.Web.Services.WebService`. The `LoanService` class defines a sub-class called `LoanResult` and a method called `CalcPayments`.
 ```nonAPL
@@ -100,11 +100,11 @@ The `Periods` field is defined to be an array of integers, and the `InterestRate
 
 `Payments` is also defined to be 1‑dimensional even though it is, more naturally, a 2‑dimensional matrix. The reason for this is that web services do not currently support multi-dimensional arrays. This is a .NET Framework restriction and not a Dyalog restriction.
 
-Line `[13]` gets a new instance of the `LoanResult` class by doing [`⎕New LoanResult`](../../language-reference-guide/system-functions/new.md). It then assigns values to each of the three fields in lines `[14]`, `[15]`, and `[18]`.
+Line `[13]` gets a new instance of the `LoanResult` class by doing [`⎕NEW`](../../language-reference-guide/system-functions/new.md) `LoanResult`. It then assigns values to each of the three fields in lines `[14]`, `[15]`, and `[18]`.
 
 ### Testing from a Browser
 
-In your preferred browser, navigate to [http://localhost/dyalog.net.15.0.unicode.32/loan/loan.asmx](http://localhost/dyalog.net.15.0.unicode.32/loan/loan.asmx). The page fabricated by ASP.NET is shown in [](#loanb1).
+In your preferred browser, navigate to [http://localhost/dyalog.net.21.0.unicode.64/loan/loan.asmx](http://localhost/dyalog.net.21.0.unicode.64/loan/loan.asmx). The page fabricated by ASP.NET is shown in [](#loanb1).
 
 ![Browser page fabricated by ASP.NET for <strong>loan.asmx</strong>](../img/s-samplews-loanservice-browser1.png){ #loanb1 }
 
@@ -476,7 +476,7 @@ If an appropriate slot is found, lines `[72 73]` update the `Slot` object with t
 
 ### Testing from a Browser
 
-In your preferred browser, navigate to [http://localhost/dyalog.net.15.0.unicode.32/Golf/Golf.asmx](http://localhost/dyalog.net.15.0.unicode.32/Golf/Golf.asmx). The page fabricated by ASP.NET is shown in [](#golfb1) – the three methods exposed by `GolfService` are listed.
+In your preferred browser, navigate to [http://localhost/dyalog.net.21.0.unicode.64/Golf/Golf.asmx](http://localhost/dyalog.net.21.0.unicode.64/Golf/Golf.asmx). The page fabricated by ASP.NET is shown in [](#golfb1) – the three methods exposed by `GolfService` are listed.
 
 ![Browser page fabricated by ASP.NET for <strong>Golf.asmx</strong>](../img/s-samplews-golfservice-browser1.png){ #golfb1 }
 
@@ -602,7 +602,7 @@ When you click **Save**, the **Status** window displays the information shown in
 
 ### Testing from a Browser
 
-In your preferred browser, navigate to [http://localhost/dyalog.net.15.0.unicode.32/webservices/eg2.asmx](http://localhost/dyalog.net.15.0.unicode.32/webservices/eg2.asmx). The page fabricated by ASP.NET is shown in [](#eg2b1).
+In your preferred browser, navigate to [http://localhost/dyalog.net.21.0.unicode.64/webservices/eg2.asmx](http://localhost/dyalog.net.21.0.unicode.64/webservices/eg2.asmx). The page fabricated by ASP.NET is shown in [](#eg2b1).
 
 ![Browser page fabricated by ASP.NET for <strong>eg2.asmx</strong>](../img/s-samplews-eg2-browser1.png){ #eg2b1 }
 

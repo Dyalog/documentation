@@ -12,9 +12,6 @@ C:\Program Files\Dyalog\Dyalog APL-64 21.0 Unicode
 
 where `d` is an instance of the <code class="language-nonAPL">DirectoryInfo</code> class, corresponding to the Dyalog installation directory (**[DYALOG]**), here obtained from the <code class="language-nonAPL">DYALOG</code> environment variable.
 
-!!! Info "Information"
-    **[DYALOG]** refers to the directory in which Dyalog is installed.
-
 The <code class="language-nonAPL">GetFiles</code> method returns a list of files (more precisely, <code class="language-nonAPL">FileInfo</code> objects) that represent each of the files in the directory. Its optional argument specifies a filter. For example:
 ```apl
       d.GetFiles ⊂'*.exe'
