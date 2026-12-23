@@ -72,9 +72,9 @@ The first few lines of the function are listed below. If the argument is `1`, or
 [9]    COURSECODES COURSES←↓⍉↑GS.GetCourses.(Code Name)
 ```
 
-The following image illustrates the user interface provided by `GOLF`. In this example, the user has typed the names of two golfers (one rather more famous than the other).
+[](#golfdialog) shows the user interface provided by `GOLF`. In this example, the user has typed the names of two golfers (one rather more famous than the other).
 
-![Dyalog APL Tee Reservation Service dialog box](img/s-golfservice-reservation-dialogbox.png)
+![Dyalog APL Tee Reservation Service dialog box](img/s-golfservice-reservation-dialogbox.png){ #golfdialog }
 
 When the **Book it!** button is pressed, the `BOOK` callback function is triggered:
 
@@ -98,9 +98,9 @@ When the **Book it!** button is pressed, the `BOOK` callback function is trigger
      ∇
 ```
 
-Line `[6]` calls the `MakeBooking` method of the `GS` object, passing it the data entered by the user. The result, a `Booking` object, is assigned to `BOOKING`. Line `[8]` checks its `OK` field to determine whether the reservation was successful. If it was, lines `[9-11]` display the message box shown below – notice how the various fields are extracted and how the `ToLongDateString` and `ToShortTimeString` methods are employed.
+Line `[6]` calls the `MakeBooking` method of the `GS` object, passing it the data entered by the user. The result, a `Booking` object, is assigned to `BOOKING`. Line `[8]` checks its `OK` field to determine whether the reservation was successful. If it was, lines `[9-11]` display the message box shown in [](#golfconfirmation) – notice how the various fields are extracted and how the `ToLongDateString` and `ToShortTimeString` methods are employed.
 
-![Reservation confirmation message](img/s-golfservice-reservation-confirmation.png)
+![Reservation confirmation message](img/s-golfservice-reservation-confirmation.png){ #golfconfirmation }
 
 When the **Starting Sheet** button is pressed, the `SS` callback function is triggered:
 ```apl
@@ -125,9 +125,9 @@ When the **Starting Sheet** button is pressed, the `SS` callback function is tri
      ∇
 ```
 
-Line `[3]` calls the `GetStartingSheet` method of the `GS` object. The result, a `StartingSheet` object, is assigned to `SHEET`. Line `[4]` checks its `OK` field to determine whether the call was successful. If it was, lines `[5-12]` display the result in a Grid:
+Line `[3]` calls the `GetStartingSheet` method of the `GS` object. The result, a `StartingSheet` object, is assigned to `SHEET`. Line `[4]` checks its `OK` field to determine whether the call was successful. If it was, lines `[5-12]` display the result in a Grid, as shown in [](#golfgrid).
 
-![Starting Sheet grid](img/s-golfservice-startinggrid.png)
+![Starting Sheet grid](img/s-golfservice-startinggrid.png){ #golfgrid }
 
 ## Exploring Web Services
 
@@ -135,13 +135,13 @@ You can use the Workspace Explorer to browse the proxy class associated with a w
 
 <code class="language-nonAPL">LoanService</code> was written in an APL source file but it appears and behaves the same as any other .NET class.
 
-The structure of the <code class="language-nonAPL">LoanResult</code> class is:
+[](#loanresultstructure) shows the structure of the <code class="language-nonAPL">LoanResult</code> class.
 
-![Structure of the LoanResult class](img/s-loanservice-structure.png)
+![Structure of the LoanResult class](img/s-loanservice-structure.png){ #loanresultstructure }
 
-In addition to <code class="language-nonAPL">CalcPayments</code>, which was written in an APL source file, there are a large number of other methods that have been inherited from the base class. The methods exposed by <code class="language-nonAPL">LoanService</code> are:
+In addition to <code class="language-nonAPL">CalcPayments</code>, which was written in an APL source file, there are a large number of other methods that have been inherited from the base class. [](#loanservicemethods) shows the methods exposed by <code class="language-nonAPL">LoanService</code>.
 
-![Methods exposed by LoanService](img/s-loanservice-methods.png)
+![Methods exposed by LoanService](img/s-loanservice-methods.png){ #loanservicemethods }
 
 ## Asynchronous Use
 
