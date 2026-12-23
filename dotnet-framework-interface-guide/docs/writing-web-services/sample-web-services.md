@@ -100,7 +100,7 @@ The `Periods` field is defined to be an array of integers, and the `InterestRate
 
 `Payments` is also defined to be 1‑dimensional even though it is, more naturally, a 2‑dimensional matrix. The reason for this is that web services do not currently support multi-dimensional arrays. This is a .NET Framework restriction and not a Dyalog restriction.
 
-Line `[13]` gets a new instance of the `LoanResult` class by doing [`⎕NEW`](../../language-reference-guide/system-functions/new.md) `LoanResult`. It then assigns values to each of the three fields in lines `[14]`, `[15]`, and `[18]`.
+Line `[13]` gets a new instance of the `LoanResult` class by doing <code>[⎕NEW](../../language-reference-guide/system-functions/new.md) LoanResult</code>. It then assigns values to each of the three fields in lines `[14]`, `[15]`, and `[18]`.
 
 ### Testing from a Browser
 

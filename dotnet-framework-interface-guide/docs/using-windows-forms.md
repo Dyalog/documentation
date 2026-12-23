@@ -107,29 +107,85 @@ Function `EG1` illustrates how to create and use a simple modal dialog box:
      ∇
 ```
 
-Much of the function is self-explanatory, but some points are noteworthy:
+Much of the function is self-explanatory, but some points are noteworthy.
 
-- Lines `[1-2]` set [`⎕USING`](../language-reference-guide/system-functions/using.md) to include the .NET namespaces <code class="language-nonAPL">System.Windows.Forms</code> and <code class="language-nonAPL">System.Drawing</code>.
+Lines `[1-2]` set [`⎕USING`](../language-reference-guide/system-functions/using.md) to include the .NET namespaces <code class="language-nonAPL">System.Windows.Forms</code> and <code class="language-nonAPL">System.Drawing</code>:
 
-- Lines `[6,8,9]` create a `Form` and two `Button` objects. As yet, they are unconnected. The constructor for both classes is defined to take no arguments, so the [`⎕NEW`](../language-reference-guide/system-functions/new.md) system function is only called with a class argument.
+```apl
+[1]    ⎕USING←,⊂'System.Windows.Forms,System.Windows.Forms.dll'
+[2]    ⎕USING,←⊂'System.Drawing,System.Drawing.dll'
+```
 
-- Line `[14]` shows how the `Location` property is set by first creating a new `Point` object with a specific pair of (`x` and `y`) values.
+Lines `[6,8,9]` create a `Form` and two `Button` objects, which are as yet unconnected:
 
-- Line `[18]` computes the values for the `Point` object for `button2.Location`, from the values of the `Left`, `Height`, and `Top` properties of `button1`; thus positioning `button2` relative to `button1`.
+```apl
+[6]    form1←⎕NEW Form
+[8]    button1←⎕NEW Button
+[9]    button2←⎕NEW Button
+```
 
-- Lines `[21,23]` set the `DialogResult` property of `button1` and `button2` to `DialogResult.OK` and `DialogResult.Cancel` respectively. `DialogResult` is an enumeration with a predefined set of member values.
+The constructor for both classes is defined to take no arguments. The [`⎕NEW`](../language-reference-guide/system-functions/new.md) system function is therefore called with only a class argument.
 
-- Similarly, line `[32]` defines the `BorderStyle` property of the form using the <code class="language-nonAPL">FormBorderStyle</code> enumeration.
+Line `[14]` shows how the `Location` property is set by first creating a new `Point` object with a specific pair of (`x` and `y`) values:
 
-- Lines `[38,40]` define the `AcceptButton` and `CancelButton` properties of the `Form` to `button1` and `button2` respectively. These have the same effect as the Dyalog GUI _Default_ and _Cancel_ properties.
+```apl
+[14]   button1.Location←⎕NEW Point,⊂10 10
+```
 
-- Line `[42]` sets the `StartPosition` of the Form to be centre screen. This is specified using an enumeration; <code class="language-nonAPL">FormStartPosition</code>.
+Line `[18]` positions `button2` relative to `button1`, computing the values for the `Point` object for `button2.Location` from the values of the `Left`, `Height`, and `Top` properties of `button1`:
 
-- Lines `[45,47]` associate the buttons with the `Form`. The `Controls` property of the `Form` returns an object of type `Form.ControlCollection`. This class has an `Add` method that is used to add a control to the collection of controls that are owned by the `Form`.
+```apl
+[18]   button2.Location←⎕NEW Point,⊂button1.Left button1.(Height+Top+10)
+```
 
-- Line `[50]` calls the `ShowDialog` method (with no argument, hence the `⍬`). The result is an object of type <code class="language-nonAPL">Form.DialogResult</code>, which is an enumeration.
+Lines `[21,23]` set the `DialogResult` property of `button1` and `button2` to `DialogResult.OK` and `DialogResult.Cancel` respectively:
 
-- Line `[52]` compares the result returned by `ShowDialog` with the enumeration member `DialogResult.OK` (the primitive function `=` has been extended to compare objects).
+```apl
+[21]   button1.DialogResult←DialogResult.OK
+[23]   button2.DialogResult←DialogResult.Cancel
+```
+
+`DialogResult` is an enumeration with a predefined set of member values. Similarly, line `[32]` defines the `BorderStyle` property of the form using the <code class="language-nonAPL">FormBorderStyle</code> enumeration:
+
+```apl
+[32]   form1.BorderStyle←FormBorderStyle.FixedDialog
+```
+
+Lines `[38,40]` set the `AcceptButton` and `CancelButton` properties of the `Form` to `button1` and `button2` respectively:
+
+```apl
+[38]   form1.AcceptButton←button1
+[40]   form1.CancelButton←button2
+```
+
+These have the same effect as the Dyalog GUI _Default_ and _Cancel_ properties.
+
+Line `[42]` sets the `StartPosition` of the `Form` to the centre of the screen, using the <code class="language-nonAPL">FormStartPosition</code> enumeration:
+
+```apl
+[42]   form1.StartPosition←FormStartPosition.CenterScreen
+```
+
+Lines `[45,47]` associate the buttons with the `Form`:
+
+```apl
+[45]   form1.Controls.Add button1
+[47]   form1.Controls.Add button2
+```
+
+The `Controls` property of the `Form` returns an object of type `Form.ControlCollection`. This class has an `Add` method that is used to add a control to the collection of controls that are owned by the `Form`.
+
+Line `[50]` calls the `ShowDialog` method (with no argument, hence the `⍬`):
+
+```apl
+[50]   Z←form1.ShowDialog ⍬
+```
+
+The result is an object of type <code class="language-nonAPL">Form.DialogResult</code>, which is an enumeration. Line `[52]` compares it with the enumeration member `DialogResult.OK` (the primitive function `=` has been extended to compare objects):
+
+```apl
+[52]   :If Z=DialogResult.OK
+```
 
 !!! Warning "Warning"
     The use of modal forms in .NET Framework can lead to problematic situations while debugging. As the control is passed to .NET Framework, the APL interpreter cannot regain control in the event of an unforeseen error. Dyalog Ltd recommends changing the code to something like the following until the code is fully tested:
@@ -141,6 +197,7 @@ Much of the function is self-explanatory, but some points are noteworthy:
 <h4 class="example">Example 2</h4>
 
 Functions `EG2` and `EG2A` illustrate how the _each_ operator (`¨`) and the extended namespace reference syntax in Dyalog can be used to produce more succinct, and no less readable, code:
+
 ```apl
      ∇ EG2;form1;label1;textBox1;true;false;⎕USING;Z
 [1]    ⎕USING←,⊂'System.Windows.Forms,System.Windows.Forms.dll'
@@ -171,7 +228,8 @@ Functions `EG2` and `EG2A` illustrate how the _each_ operator (`¨`) and the ext
      ∇
 ```
 
-In `EG2A` (an "improved" version of `EG2`), line `[7]` takes advantage of the fact that .NET classes are namespaces, so the expression `Form TextBox Label`  is a vector of namespace references, and the expression `⎕NEW¨Form TextBox Label` runs the `⎕NEW` system function on each of them. Similarly, lines `[10-12]` combine the use of extended namespace reference and the _each_ operator to set the `Text`, `Location`, and `Size` properties in several objects together:
+`EG2A` is an "improved" version of `EG2`:
+
 ```apl
      ∇ EG2A;form1;label1;textBox1;true;false;⎕USING;Z
 [1]    ⍝ Compact version of EG2 taking advantage of ref syntax and ¨
@@ -193,6 +251,20 @@ In `EG2A` (an "improved" version of `EG2`), line `[7]` takes advantage of the fa
 [17]   ⍝ Display the form as a modal dialog box.
 [18]   Z←form1.ShowDialog ⍬
      ∇
+```
+
+Line `[7]` takes advantage of the fact that .NET classes are namespaces. The expression `Form TextBox Label` is therefore a vector of namespace references, and the expression `⎕NEW¨Form TextBox Label` runs the `⎕NEW` system function on each of them:
+
+```apl
+[7]    (form1 textBox1 label1)←⎕NEW¨Form TextBox Label
+```
+
+Similarly, lines `[10-12]` combine the use of extended namespace reference and the _each_ operator to set the `Text`, `Location`, and `Size` properties in several objects together:
+
+```apl
+[10]   (label1 textBox1).Text←'First Name' ''
+[11]   (label1 textBox1).Location←⎕NEW¨Point,¨⊂¨(48 48)(48 64)
+[12]   (label1 textBox1).Size←⎕NEW¨Size,¨⊂¨(104 16)(104 16)
 ```
 
 ## Non-Modal Forms

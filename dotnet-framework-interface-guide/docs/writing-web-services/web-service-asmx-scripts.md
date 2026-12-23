@@ -23,4 +23,4 @@ The `:Class` statement declares the name of the class (which must be the same as
 
 Following the `:Class` statement can be any number of APL expressions and function bodies, at the end of which must be an `:EndClass` statement. Internal sub-classes (nested classes) can be included within the main `:Class ... :EndClass` block.
 
-Functions usually take arguments and return results whose types must be known, therefore the statement [`:Using`](../../programming-reference-guide/defined-functions-and-operators/traditional-functions-and-operators/control-structures/using.md) `System` must almost always appear immediately after the `:Class` statement to locate them.
+Functions usually take arguments and return results whose types must be known, therefore the statement <code>[:Using](../../programming-reference-guide/defined-functions-and-operators/traditional-functions-and-operators/control-structures/using.md) System</code> must almost always appear immediately after the `:Class` statement to locate them.

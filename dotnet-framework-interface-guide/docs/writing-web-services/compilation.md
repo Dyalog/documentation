@@ -6,7 +6,7 @@ The Dyalog .NET compiler creates a DLL containing a workspace, which itself cont
 
 <h4 class="example">Example</h4>
 
-The following script defines a class, instances of which would run using [`⎕ML`](../../language-reference-guide/system-functions/ml.md)`←2`, containing a single function `FOO` and a variable `X`.
+The following script defines a class, instances of which would run using <code>[⎕ML](../../language-reference-guide/system-functions/ml.md)←2</code>, containing a single function `FOO` and a variable `X`.
 ```apl
 :Class MyClas
    ⎕ML←2
