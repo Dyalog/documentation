@@ -17,7 +17,7 @@ The `MakeProxy` function is provided in the supplied workspace **[DYALOG]\Sample
 
 `MakeProxy` then calls the C# compiler to compile this file, creating an assembly with the same name, but with a **.dll** extension, in your current directory. This assembly contains a .NET class of the same name.
 
-`MakeProxy` attempts to determine the correct path for **WSDL.EXE** and **CSC.EXE**; different versions of Microsoft.NET or Visual Studio might necessitate having to modify the `MakeProxy` function to locate these tools.
+**WSDL.EXE** is not part of Windows, but is installed with the [.NET Framework Developer Pack](https://dotnet.microsoft.com/download/dotnet-framework/net481), which is available free of charge from Microsoft. The C# compiler, **CSC.EXE**, is installed with the .NET Framework. `MakeProxy` searches for both tools in the directories where these packages install them; if either tool is installed elsewhere, change `MakeProxy` to look there.
 
 ## Using LoanService from Dyalog
 
