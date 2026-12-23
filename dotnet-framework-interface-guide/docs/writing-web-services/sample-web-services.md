@@ -122,7 +122,7 @@ This sample is supplied in **[DYALOG]\Samples\asp.net\golf** and is associated w
 
 The directory contains a **global.asax** script, which is used to initialise the application.
 
-This sample manages the reservation of tee-times at golf courses. All the data is held in a component file called **golfdata.dcf** in the **[DYALOG]\Samples\asp.net\golf\data** directory. This file can be initialised using the `Golf.INITFILE` function in the **[DYALOG]\Samples\asp.net\webservices\webservices.dws** workspace (you might need to alter the file path first).
+This sample manages the reservation of tee-times at golf courses. All the data is held in a component file called **golfdata.dcf** in the **[DYALOG]\Samples\asp.net\golf\data** directory. The `Golf.INITFILE` function in the **[DYALOG]\Samples\asp.net\webservices\webservices.dws** workspace replaces this file with one that has six golf courses and no bookings, after asking you to confirm the folder that contains it. The web service keeps the file tied while it runs, so stop IIS (for example, with `iisreset /stop`) before running `Golf.INITFILE`, and start it again afterwards.
 
 Each golf course managed by the application has a unique code (integer) and a name (string). This is handled by defining a class (structure) called `GolfCourse` with two fields, `Code` and `Name`.
 
@@ -166,9 +166,6 @@ The `Application_Start` function is called when the <code class="language-nonAPL
 The `Application_End` function is invoked when the `GolfService` web service terminates. It unties the `golfdata` component file.
 
 The location of the data file is derived from the application's base directory. An alternative is to store the location in the <code class="language-nonAPL">&lt;appsettings></code> section of the appropriate **web.config** file or in the global **machine.config** file. This is preferable if the resource (in this case, a file name) is to be accessed from more than one script. For further information on ASP.NET config files, see the documentation for the .NET Framework SDK.
-
-!!! Info "Information"
-    The **golfdata** file can be initialised using the function `Golf.INITFILE` in the **[DYALOG]\Samples\asp.net\webservices\webservices.dws** workspace. The function will prompt you for the path of the file, initialise it, and update the **Global.asax** file accordingly.
 
 #### GolfCourse Class
 

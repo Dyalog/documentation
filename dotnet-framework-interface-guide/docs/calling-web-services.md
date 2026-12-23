@@ -107,7 +107,7 @@ When the **Starting Sheet** button is pressed, the `SS` callback function is tri
      ∇ SS;CCODE;YMD;M;SHEET;OK;COURSE;TEETIME;S;DATA;N;TIMES
 [1]    CCODE←⊃F.COURSE.SelItems/COURSECODES
 [2]    YMD←3↑F.DATE.(IDNToDate⊃DateTime)
-[3]    SHEET←GS.GetStartingSheet CCODE(DateTime{⎕NEW ⍺,⊂⊂⍣(82∊⎕DR 1⍴⍵)+⍵}YMD)
+[3]    SHEET←GS.GetStartingSheet CCODE(⎕NEW DateTime YMD)
 [4]    :If SHEET.OK
 [5]        DATA←↑(SHEET.Slots).Players
 [6]        TIMES←(SHEET.Slots).Time
