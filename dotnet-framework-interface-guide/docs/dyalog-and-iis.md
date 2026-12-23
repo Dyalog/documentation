@@ -26,7 +26,7 @@ The **[DYALOG]\Samples\asp.net** directory and its sub-directories contain sampl
 
 IIS applications run in _application pools_. An application pool is a group of one or more URLs that are served by the same worker process (or set of worker processes) which are separate from the worker process that services another application pool. This mechanism isolates applications from one another, providing resilience should any one application fail.
 
-Each **dyalog.net** application is associated with an application pool called Dyalog APL xx (.NET v4.0 Classic), where xx is 32 or 64 – this is created (if required) during installation. The term *NET v4.0 Classic* refers to the name of a standard application pool on which it is based, and is not connected to the Classic variant of Dyalog.
+Each **dyalog.net** application is associated with an application pool named after the width and version of Dyalog, for example **Dyalog APL-64 {{ version_majmin }} (.NET v4.0 Classic)**. The installation creates this application pool if it does not already exist. The term *NET v4.0 Classic* refers to the name of a standard application pool on which it is based, and is not connected to the Classic variant of Dyalog.
 
 When you want to run the web services and web page examples, go to [http://localhost/dyalog.net.{{ version_majmin }}.unicode.64/index.htm](http://localhost/dyalog.net.{{ version_majmin }}.unicode.64/index.htm) and select from the menu on the left-hand side.
 
