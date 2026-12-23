@@ -53,22 +53,23 @@ When you execute the `CalcPayments` method in the proxy class, the class transfo
 
 The workspace **[DYALOG]\Samples\asp.net\webservices\webservices.dws** contains functions that present a GUI interface to the <code class="language-nonAPL">GolfService</code> web service.
 
-The `GOLF` function accesses <code class="language-nonAPL">GolfService</code> through a proxy class. `GOLF` is called with an argument of `0` or `1`. Use 1 to force `GOLF` to create or rebuild the proxy class, which it does by calling `MakeProxy`. You must use an argument of `1` the first time you call `GOLF`, or if you ever change the `GolfService` APL code.
+The `GOLF` function accesses <code class="language-nonAPL">GolfService</code> through a proxy class. `GOLF` is called with an argument of `0` or `1`, and creates the proxy class by calling `MakeProxy` the first time it is called in a session and whenever it is called with an argument of `1`. Use `1` if you change the `GolfService` APL code.
 
 !!! Info "Information"
     You cannot make the proxy for <code class="language-nonAPL">GolfService</code> unless the web server class has been compiled on the server. At present, the only way to trigger the compilation of **golf.asmx** into a web service is to visit the page once using your preferred browser, as described in [Writing Web Services](writing-web-services/index.md) and its sub-sections.
 
-The first few lines of the function are listed below. If the argument is `1`, line `[2]` makes the proxy class **GolfService.DLL** in the current directory; if not, it is assumed to be there already. Line `[6]` defines `⎕USING` to use it, and line `[7]` creates a new instance assigned to `GS`. Line `[8]` calls the `GetCourses` method, which returns a vector of `GolfCourse` objects. The namespace reference array expansion is used to extract the course codes and names from the `Code` and `Name` fields respectively:
+The first few lines of the function are listed below. If the argument is `1`, or no proxy class has been made yet in the session, line `[3]` makes the proxy class **GolfService.dll** in the current directory, from the address of the samples that `DyalogWebSite` returns, and keeps its name in the global variable `GOLFDLL`. Otherwise, line `[5]` uses the proxy class made earlier. Line `[7]` defines `⎕USING` to use it, and line `[8]` creates a new instance assigned to `GS`. Line `[9]` calls the `GetCourses` method, which returns a vector of `GolfCourse` objects. The namespace reference array expansion is used to extract the course codes and names from the `Code` and `Name` fields respectively:
 ```apl
-      ∇ GOLF FORCE;F;DLL;COURSES;COURSECODES;N;GS;⎕USING
+     ∇ GOLF FORCE;F;DLL;COURSES;COURSECODES;N;GS;⎕USING
 [1]    :If FORCE≢0
-[2]       DLL←MakeProxy 'http://localhost/dyalog.net.{{ version_majmin }}.unicode.64/golf/golf.asmx'
-[3]    :Else
-[4]        DLL←'.\GolfService.dll'
-[5]    :EndIf
-[6]    ⎕USING←'System'(',',DLL)
-[7]    GS←⎕NEW GolfService
-[8]    COURSECODES COURSES←↓⍉↑GS.GetCourses.(Code Name)
+[2]    :OrIf 0=⎕NC'GOLFDLL'
+[3]        GOLFDLL←DLL←MakeProxy DyalogWebSite,'/golf/golf.asmx'
+[4]    :Else
+[5]        DLL←GOLFDLL
+[6]    :EndIf
+[7]    ⎕USING←'System'(',',DLL)
+[8]    GS←⎕NEW GolfService
+[9]    COURSECODES COURSES←↓⍉↑GS.GetCourses.(Code Name)
 ```
 
 The following image illustrates the user interface provided by `GOLF`. In this example, the user has typed the names of two golfers (one rather more famous than the other).
@@ -83,15 +84,15 @@ When the **Book it!** button is pressed, the `BOOK` callback function is trigger
 [2]    YMD←3↑F.DATE.(IDNToDate⊃DateTime)
 [3]    HOUR MINUTES←2↑1↓F.TIME.DateTime
 [4]    FLAG←1=F.Nearest.State
-[5]    NAMES←F.(Name1 Name2 Name3 Name4).Text
-[6]    BOOKING←GS.MakeBooking CCODE (⎕NEW DateTime (YMD,HOUR MINUTES 0)),FLAG,NAMES
+[5]    NAMES←,¨F.(Name1 Name2 Name3 Name4).Text
+[6]    BOOKING←GS.MakeBooking CCODE(⎕NEW DateTime,⊂YMD,HOUR MINUTES 0),FLAG,NAMES
 [7]    'M'⎕WC'MsgBox'
 [8]    :If BOOKING.OK
 [9]        M.Text←'Tee reserved for ',¯2↓⊃,/BOOKING.TeeTime.Players,¨⊂', '
 [10]       M.Text,←' at ',BOOKING.Course.Name
 [11]       M.Text,←' on ',BOOKING.TeeTime.Time.(ToLongDateString,' at ',ToShortTimeString)
 [12]   :Else
-[13]       M.Text←BOOKING.(Course.Name,'', TeeTime.Time.(ToLongDateString, ' at ',ToShortTimeString),' ',Message)
+[13]       M.Text←BOOKING.(Course.Name,' ',TeeTime.Time.(ToLongDateString,' at ',ToShortTimeString),' ',Message)
 [14]   :EndIf
 [15]   ⎕DQ'M'
      ∇
@@ -103,21 +104,21 @@ Line `[6]` calls the `MakeBooking` method of the `GS` object, passing it the dat
 
 When the **Starting Sheet** button is pressed, the `SS` callback function is triggered:
 ```apl
-    ∇ SS;CCODE;YMD;M;SHEET;OK;COURSE;TEETIME;S;DATA;N;TIMES
+     ∇ SS;CCODE;YMD;M;SHEET;OK;COURSE;TEETIME;S;DATA;N;TIMES
 [1]    CCODE←⊃F.COURSE.SelItems/COURSECODES
 [2]    YMD←3↑F.DATE.(IDNToDate⊃DateTime)
-[3]    SHEET←GS.GetStartingSheet CCODE(⎕NEW DateTime YMD)
+[3]    SHEET←GS.GetStartingSheet CCODE(DateTime{⎕NEW ⍺,⊂⊂⍣(82∊⎕DR 1⍴⍵)+⍵}YMD)
 [4]    :If SHEET.OK
 [5]        DATA←↑(SHEET.Slots).Players
 [6]        TIMES←(SHEET.Slots).Time
-[7]        'S'⎕WC'Form'('Starting Sheet for ', SHEET.Course.Name,' ', SHEET.Date.ToLongDateString) ('Coord' 'Pixel')('Size' 400 480)
+[7]        'S'⎕WC'Form'('Starting Sheet for ',SHEET.Course.Name,' ',SHEET.Date.ToLongDateString)('Coord' 'Pixel')('Size' 400 480)
 [8]        'S.G'⎕WC'Grid'DATA(0 0)(S.Size)
 [9]        S.G.RowTitles←TIMES.ToShortTimeString
 [10]       S.G.ColTitles←'Player 1' 'Player 2' 'Player 3' 'Player 4'
 [11]       S.G.TitleWidth←60
 [12]       ⎕DQ'S'
 [13]   :Else
-[14]       'M'⎕WC'MsgBox'('Starting Sheet for ', SHEET.Course.Name,' ', SHEET.Date.ToLongDateString)('Style' 'Error')
+[14]       'M'⎕WC'MsgBox'('Starting Sheet for ',SHEET.Course.Name,' ',SHEET.Date.ToLongDateString)('Style' 'Error')
 [15]       M.Text←SHEET.Message
 [16]       ⎕DQ'M'
 [17]   :EndIf
@@ -187,7 +188,7 @@ The simple approach described in [Asynchronous Use](#asynchronous-use) is not al
 
 The example function `TestAsyncLoan` in the supplied workspace **[DYALOG]\Samples\asp.net\webservices\webservices.dws** shows how you can do this. It is somewhat artificial, but explains the mechanism that is involved.
 
-`TestAsyncLoan` is a convenience function that calls `AsyncLoan` with suitable arguments. `TestAsyncLoan` takes an argument of `1` or `0` that determines whether a proxy class for <code class="language-nonAPL">LoanService</code> is to be built.
+`TestAsyncLoan` is a convenience function that calls `AsyncLoan` with suitable arguments. `TestAsyncLoan` takes an argument of `1` or `0` that determines whether a proxy class for <code class="language-nonAPL">LoanService</code> is to be built. `AsyncLoan` also builds one if it has not yet done so in the session.
 ```apl
      ∇ TestAsyncLoan MAKEPROXY
 [1]   (⍕MAKEPROXY),' AsyncLoan 10000 10 8 5 3'
@@ -199,19 +200,20 @@ The `AsyncLoan` function and its callback function `GetLoanResult` are more inte
 ```apl
      ∇ {MAKEPROXY}AsyncLoan ARGS;DLL;SINK;LN;AS;AR
 [1]    :If 2≠⎕NC'MAKEPROXY' ⋄ MAKEPROXY←0 ⋄ :EndIf
-[2]    :If MAKEPROXY
-[3]       DLL←MakeProxy'http://localhost/dyalog.net.{{ version_majmin }}.unicode.64/loan/loan.asmx'
-[4]    :Else
-[5]       DLL←'.\LoanService.dll'
-[6]    :EndIf
-[7]    ⎕USING←'System'(',',DLL)
-[8]    LN←⎕NEW LoanService 
-[9]    AS←⎕NEW System.AsyncCallback,⊂⎕OR'GetLoanResult'
-[10]   AR←LN.BeginCalcPayments ARGS,AS,LN
-[11]   'AsyncLoan waits for async call to complete'
-[12]   :While 0=AR.IsCompleted
-[13]      ⍞←'.'
-[14]   :EndWhile
+[2]    :If MAKEPROXY=1
+[3]    :OrIf 0=⎕NC'LOANDLL'
+[4]        LOANDLL←DLL←MakeProxy'http://localhost/dyalog.net.',TYPE,'/loan/loan.asmx'
+[5]    :Else
+[6]        DLL←LOANDLL
+[7]    :EndIf
+[8]    ⎕USING←'System'(',',DLL)
+[9]    LN←⎕NEW LoanService
+[10]   AS←⎕NEW System.AsyncCallback,⊂⎕OR'GetLoanResult'
+[11]   AR←LN.BeginCalcPayments ARGS,AS,LN
+[12]   'AsyncLoan waits for async call to complete'
+[13]   :While 0=AR.IsCompleted
+[14]       ⍞←'.'
+[15]   :EndWhile
      ∇
 ```
 ```apl
@@ -229,7 +231,7 @@ The `AsyncLoan` function and its callback function `GetLoanResult` are more inte
 The effect of running `TestAsyncLoan` is:
 ```apl
      TestAsyncLoan 0
-0 AsyncLoan 10000 10 8 4 3
+0 AsyncLoan 10000 10 8 5 3
 ```
 ```apl
 
@@ -245,12 +247,12 @@ The effect of running `TestAsyncLoan` is:
 121.892753  110.409689  101.2451382
 ```
 
-`AsyncLoan[8]` creates a new instance of the LoanService class called `LN`. The next line creates an object of type <code class="language-nonAPL">System.AsyncCallback</code> called `AS`. This object, which is termed a _delegate_, identifies the callback function that is to be invoked when the asynchronous call to <code class="language-nonAPL">CalcPayments</code> is complete. In this case, the name of the callback function is `GetLoanResult`.
+`AsyncLoan[9]` creates a new instance of the LoanService class called `LN`. The next line creates an object of type <code class="language-nonAPL">System.AsyncCallback</code> called `AS`. This object, which is termed a _delegate_, identifies the callback function that is to be invoked when the asynchronous call to <code class="language-nonAPL">CalcPayments</code> is complete. In this case, the name of the callback function is `GetLoanResult`.
 
 !!! Info "Information"
     `⎕OR` is necessary because the <code class="language-nonAPL">AsyncCallback</code> constructor must be called with a parameter of type <code class="language-nonAPL">System.Object</code>.
 
-`AsyncLoan[10]` calls `BeginCalcPayments` with the parameters for `CalcPayments`, followed by references to `AS` (which identifies the callback) and `LN` (which identifies the object in question). The latter will be in the argument supplied to the `GetLoanResult` callback. `AsyncLoan[12-14]` loop, displaying dots, until the asynchronous call is complete. `GetLoanResult` will be invoked during or immediately after this loop, and will be executed in a different APL thread.
+`AsyncLoan[11]` calls `BeginCalcPayments` with the parameters for `CalcPayments`, followed by references to `AS` (which identifies the callback) and `LN` (which identifies the object in question). The latter will be in the argument supplied to the `GetLoanResult` callback. `AsyncLoan[13-15]` loop, displaying dots, until the asynchronous call is complete. `GetLoanResult` will be invoked during or immediately after this loop, and will be executed in a different APL thread.
 
 When the `GetLoanResult` callback is invoked, its argument `arg` is an object of type <code class="language-nonAPL">System.Web.Services.Protocols.WebClientAsyncResult</code>. It is a reference to the same object `AR` that was the result returned by `BeginCalcPayments`.
 
