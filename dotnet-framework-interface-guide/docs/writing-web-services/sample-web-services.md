@@ -139,29 +139,33 @@ Each golf course managed by the application has a unique code (integer) and a na
 The **[DYALOG]\samples\asp.net\golf\data\golfdata.dcf** file needs to be located where it can be modified.
 
 ```nonAPL
-<script language="Dyalog" runat=server>
- 
-∇ Application_Start;GOLFID
-  :Access Public
-  GOLFID←'c:\Dyalog\samples\asp.net\golf\data\golfdata' ⎕FTIE 0
-  Application[⊂'GOLFID']←GOLFID
+<script Language="Dyalog" runat=server>
+
+     ∇ Application_Start;GOLFID;file;⎕USING
+       :Access Public
+        ⎕Using,←⊂''
+        file←System.AppDomain.CurrentDomain.BaseDirectory
+        file,←'data\golfdata.dcf'
+        GOLFID←file ⎕FSTIE 0
+        Application[⊂'GOLFID']←GOLFID
+     ∇
+
+     ∇ Application_End;GOLFID
+       :Access Public
+        :Trap 6
+            GOLFID←Application[⊂'GOLFID']
+            ⎕FUNTIE GOLFID
+        :EndTrap
 ∇
 
-∇ Application_End;GOLFID
-  :Access Public
-  :Trap 6
-     ; GOLFID←Application[⊂'GOLFID']
-      ⎕FUNTIE GOLFID
-  :EndTrap
-∇
 </script>
 ```
 
-The `Application_Start` function is called when the <code class="language-nonAPL">GolfService</code> web service is invoked for the first time. It ties the `golfdata` component file, then stores the tie number in a new item called `GOLFID` in the `Application` object. This item is subsequently available to methods in `GolfService` for the duration of the application.
+The `Application_Start` function is called when the <code class="language-nonAPL">GolfService</code> web service is invoked for the first time. It share-ties the component file **data\golfdata.dcf** in the application's base directory, then stores the tie number in a new item called `GOLFID` in the `Application` object. This item is subsequently available to methods in `GolfService` for the duration of the application.
 
 The `Application_End` function is invoked when the `GolfService` web service terminates. It unties the `golfdata` component file.
 
-This example could be considered slightly weak in that the location of the data file is hard-coded in the application's **Global.asax** file. An alternative is to store this information in the <code class="language-nonAPL">&lt;appsettings></code> section of the appropriate **web.config** file or in the global **machine.config** file. This is preferable if the resource (in this case, a file name) is to be accessed from more than one script. For further information on ASP.NET config files, see the documentation for the .NET Framework SDK.
+The location of the data file is derived from the application's base directory. An alternative is to store the location in the <code class="language-nonAPL">&lt;appsettings></code> section of the appropriate **web.config** file or in the global **machine.config** file. This is preferable if the resource (in this case, a file name) is to be accessed from more than one script. For further information on ASP.NET config files, see the documentation for the .NET Framework SDK.
 
 !!! Info "Information"
     The **golfdata** file can be initialised using the function `Golf.INITFILE` in the **[DYALOG]\Samples\asp.net\webservices\webservices.dws** workspace. The function will prompt you for the path of the file, initialise it, and update the **Global.asax** file accordingly.
