@@ -2,9 +2,9 @@
 
 ## Invoking the Editor
 
-The editor may be invoked in several ways. From the session, you can use the system command `)ED` or the system function `⎕ED`, specifying the names(s) of the object(s) to be edited. You can also type the name of the object and then press Shift+Enter (ED), click the *Edit* tool on the tool bar, or select *Edit* from the *Action* menu. If you invoke the editor when the cursor is positioned on the empty input line, with a suspended function in the state indicator, the editor is invoked on the suspended function and the cursor is positioned on the line at which it is suspended. This is termed *naked edit*. These ways of invoking the editor apply only in the session window
+The editor may be invoked in several ways. From the session, you can use the system command `)ED` or the system function `⎕ED`, specifying the names(s) of the object(s) to be edited. You can also type the name of the object and then press Shift+Enter (ED), click the *Edit* tool on the tool bar, or select *Edit* from the *Action* menu. If you invoke the editor when the cursor is positioned on the empty input line, with a suspended function in the state indicator, the editor is invoked on the suspended function and the cursor is positioned on the line at which it is suspended. This is termed *naked edit*. These ways of invoking the editor apply only in the session window. [](#editwindow) shows a function open in the Editor.
 
-![](img/editor-1.png)
+![A function open in the Editor](img/editor-1.png){ #editwindow }
 
 In addition, there is a general *point-and-edit* facility that works in edit and trace windows too. Position the input cursor over a name and double-click the left mouse button. Alternatively, you can press <kbd>Shift</kbd>+<kbd>Enter</kbd> or select *Edit* from the *File* menu. The name can appear in the Session, in an Edit window, or in a Trace window; the effect is the same. In the Session, typing a name and pressing <kbd>Shift</kbd>+<kbd>Enter</kbd> is a special case of *point-and-edit*. A *naked edit* can be invoked by double-clicking the left mouse button in the empty input line.
 
@@ -16,15 +16,15 @@ If the name is followed by a line-number in square brackets, for example, `MyFn[
 
 ## Window Management
 
-By default, the Session has an Editor window docked along the right edge of the Session window. When you edit a function, the Editor window automatically appears, as illustrated below.
+By default, the Session has an Editor window docked along the right edge of the Session window ([](#editordockedright)). When you edit a function, the Editor window automatically appears ([](#editordocked)).
 
-![](img/editor-3.png)
+![The Editor docked along the right edge of the Session window](img/editor-2.png){ #editordockedright }
 
-The arrangement is chosen from the [Layout menu](session-menubar.md#the-layout-menu). **Layout**>**Classic** removes the Editor window and opens each object in its own window instead; **Layout**>**Debugger at the bottom** restores the default. The Session must be saved for the choice to persist.
+The arrangement is chosen from the [Layout menu](session-menubar.md#the-layout-menu). **Layout** > **Classic** removes the Editor window and opens each object in its own window instead; **Layout** > **Debugger at the bottom** restores the default. The Session must be saved for the choice to persist.
 
-Whichever arrangement is in use, the first edited object opens at the position specified by the **edit_first_y** and **edit_first_x** parameters, which are specified in terms of the size of a character in the current font relative to the top-left corner of the main Editor window or, where there is none, of the screen. Subsequent ones are staggered according to the values of the **edit_offset_y** and **edit_offset_x** parameters.
+Whichever arrangement is in use, the first edited object opens at the position specified by the **edit_first_y** and **edit_first_x** parameters, which are specified in terms of the size of a character in the current font relative to the top-left corner of the main Editor window or, where there is none, of the screen. Subsequent ones are staggered according to the values of the **edit_offset_y** and **edit_offset_x** parameters ([](#editwindowsstaggered)).
 
-![](img/editor-7.png)
+![Edit windows staggered in the Classic layout](img/editor-3.png){ #editwindowsstaggered }
 
 The initial size of an edit window is specified by the **edit_rows** and **edit_cols** parameters.
 
@@ -32,25 +32,25 @@ A triangle at the end of a line indicates that the line is longer than can be di
 
 ### Classic Layout
 
-**Layout** > **Classic** removes the Editor window and displays each object in a separate window, as though it had been undocked from the Editor. These windows cannot be docked anywhere. Each has the full functionality of the Editor, so every setting and everything documented for the Editor applies to them too.
+**Layout** > **Classic** removes the Editor window and displays each object in a separate window ([](#editorclassiclayout)), as though it had been undocked from the Editor. These windows cannot be docked anywhere. Each has the full functionality of the Editor, so every setting and everything documented for the Editor applies to them too.
 
-![](img/editor-6.png)
+![An edit window in the Classic layout](img/editor-4.png){ #editorclassiclayout }
 
 ### Docked Layout
 
-**Layout** > **Debugger at the bottom** provides a single Editor as a Multiple Document Interface (MDI) window that can stand alone or be docked in the Session window. Each object being edited is displayed in a separate sub-window. Individual edit windows are managed using standard MDI facilities, and can be undocked from and redocked in the Editor window, though not directly in the Session window.
+**Layout** > **Debugger at the bottom** provides a single Editor as a Multiple Document Interface (MDI) window that can stand alone ([](#editorstandalone)) or be docked in the Session window ([](#editordocked)). Each object being edited is displayed in a separate sub-window. Individual edit windows are managed using standard MDI facilities, and can be undocked from and redocked in the Editor window, though not directly in the Session window.
 
-![](img/editor-2.png)
+![The Editor as a stand-alone window](img/editor-5.png){ #editorstandalone }
 
-![](img/editor-4.png)
+![The Editor docked in the Session window](img/editor-6.png){ #editordocked }
 
 You can resize the Editor pane to view more or less of the Session itself by dragging its title bar.
 
 Using the buttons in the title bar, you can instantly maximise the Editor pane to allow you to concentrate on editing, or minimise it to reveal the entire Session. In either case, the restore button quickly restores the 2-pane layout.
 
-The picture below shows the effect of maximising the Editor. The `BUILD_SESSION` edit window is itself maximised within the Editor too.
+[](#editormaximised) shows the effect of maximising the Editor. The `BUILD_SESSION` edit window is itself maximised within the Editor too.
 
-![](img/editor-5.png)
+![The Editor maximised in the Session window](img/editor-7.png){ #editormaximised }
 
 When the Editor is docked and has the focus, the Editor menubar is displayed in place of the Session menubar.
 
@@ -72,13 +72,13 @@ You may select text in an Editor window by clicking the left or right mouse butt
 
 ### Editor ToolBar
 
-The buttons on the Editor toolbar vary according to what you are editing:
+The buttons on the Editor toolbar vary according to what you are editing ([](#editortoolbararray), [](#editortoolbarfunction), and [](#editortoolbarscript)).
 
-Array<br>![](img/editor-toolbar-array.png)
+![The Editor toolbar for an array](img/editor-toolbar-array.png){ #editortoolbararray }
 
-Function or operator<br>![](img/editor-toolbar-function.png)
+![The Editor toolbar for a function or operator](img/editor-toolbar-function.png){ #editortoolbarfunction }
 
-Class or namespace script<br>![](img/editor-toolbar-script.png)
+![The Editor toolbar for a class or namespace script](img/editor-toolbar-script.png){ #editortoolbarscript }
 
 |Button|Description|
 |---|---|
@@ -122,7 +122,9 @@ The *File* menu is displayed when editing a simple object and provides the follo
 
 ### The File Menu (editing a script)
 
-When a script is being edited, the File menu shows these items:
+When a script is being edited, the File menu shows the items in [](#filemenuscript).
+
+Table: File menu items when editing a script { #filemenuscript }
 
 |---------------------------|------------------------------------------------------------|
 |Fix whole script           |Fixes the entire script                                     |
@@ -141,7 +143,7 @@ You run your application for a bit, and `List`, which was initially empty, gets 
 
 Nevertheless whenever you edit the Class *when it is not suspended*, you probably always want the entire script to be re-fixed, and `List` re-initialised.
 
-The options in the *File* menu shown above provide for these alternatives.
+The *File* menu items in [](#filemenuscript) provide for these alternatives.
 
 In addition, the Configuration Dialog (see [Fixing Scripts](../windows-installation-and-configuration-guide/configuring-the-ide/configuration-dialog.md#fixing-scripts)) allows you to define  the behaviour of the keystrokes <EP> and <S1> for both the suspended case and the non-suspended case. This association will be displayed against the appropriate action according to the state of the script you are editing.
 
@@ -315,9 +317,9 @@ There is no keystroke associated with this command by default; you must define o
 
 ### Stop, Trace and Monitor Controls
 
-If any of the *Stop*, *Trace*, and *Monitor* options of the *View* menu are set, the Editor displays  an area to the left of the function body containing up to 3 columns. If a function line is enabled by `⎕TRACE`,`⎕STOP` or `⎕MONITOR` the corresponding column displays a yellow circle (trace), red circle (stop) or clock symbol (monitor).
+If any of the *Stop*, *Trace*, and *Monitor* options of the *View* menu are set, the Editor displays an area to the left of the function body containing up to 3 columns. If a function line is enabled by `⎕TRACE`,`⎕STOP` or `⎕MONITOR` the corresponding column displays a yellow circle (trace), red circle (stop), or clock symbol (monitor), as [](#stoptracemonitor) shows.
 
-![](img/trace-edit-monitor.png)
+![Trace, stop, and monitor settings in the Editor](img/trace-edit-monitor.png){ #stoptracemonitor }
 
 When you move the mouse-pointer over this area, the pointer displays the appropriate symbol and you can toggle the corresponding setting on and off by clicking the mouse.
 
@@ -333,47 +335,43 @@ Settings that impact the automatic reformatting of code can cause changes to whi
 
 When you are editing a function, outlining identifies the blocks of code within control structures, and allows you to collapse and expand these blocks so that you can focus your attention on particular parts of the code
 
-The picture below shows the result of opening the function `⎕SE.cbtop.TB_POPUP`.
+[](#outlining) shows the result of opening the function `⎕SE.cbtop.TB_POPUP`:
 ```apl
       )ED ⎕SE.cbtop.TB_POPUP
 ```
 
-![](img/editor-outlining-1.png)
+![Outlining in a function](img/editor-outlining-1.png){ #outlining }
 
 The various control structure blocks are delineated by a treeview diagram.
 
-- When you hover the mouse pointer over one of the boxes that mark the start of a block, the line marking the extent of that block becomes highlighted, as shown above.
-- If you click on a ![](img/editor-outlining-collapse-icon.png) box, the corresponding section collapses, so that only the first line of the block is displayed, as shown below.
-- If you click on a  ![](img/editor-outlining-expand-icon.png) box, the corresponding section is expanded.
+- When you hover the mouse pointer over one of the boxes that mark the start of a block, the line marking the extent of that block becomes highlighted, as [](#outlining) shows.
+- If you click on a ![](img/editor-outlining-collapse-icon.png) box, the corresponding section collapses, so that only the first line of the block is displayed, as [](#outliningcollapsed) shows.
+- If you click on a ![](img/editor-outlining-expand-icon.png) box, the corresponding section is expanded.
 
-![](img/editor-outlining-2.png)
+![Outlining with a block collapsed](img/editor-outlining-2.png){ #outliningcollapsed }
 
 ### Sections
 
 Functions and scripted objects (classes, namespaces etc.) can be subdivided into Sections with `:Section` and `:EndSection` statements. Both statements may be followed by an optional and arbitrary name or description. The purpose is to split the function up into sections that you can open and close in the Editor, thereby aiding readability and code management. Sections have no effect on the execution of the code, but must follow the nesting rules of other control structures.
 
-The following picture illustrates the use of sections in a function called `DumpWindow`. The function is divided into 5 sections named `Comments, Init`, `NAs, MakeBitmap` and `CopyToClipBoard`.
+The use of sections is illustrated by a function called `DumpWindow`, which is divided into five sections named `Comments`, `Init`, `NAs`, `MakeBitmap`, and `CopyToClipBoard`. [](#sectionsclosed) shows the function with all sections closed.
 
-The first picture shows the function with all sections closed.
+![A function with all sections closed](img/editor-sections-1.png){ #sectionsclosed }
 
-![](img/editor-sections-1.png)
-
-The next picture shows the effect of opening the *Comments* section. Notice how this is delineated by the statements:
+[](#sectionscomments) shows the effect of opening the *Comments* section, which is delineated by the statements:
 ```apl
       :Section Comments
       ...
       :EndSection Comments
 ```
 
-![](img/editor-sections-2.png)
+![A function with the Comments section opened](img/editor-sections-2.png){ #sectionscomments }
 
-And with the `Init` section opened too:
+[](#sectionsinit) shows the `Init` section opened too, and [](#sectionsall) shows all the sections opened.
 
-![](img/editor-sections-3.png)
+![A function with the Comments and Init sections opened](img/editor-sections-3.png){ #sectionsinit }
 
-Finally, with all the sections opened:
-
-![](img/editor-sections-4.png)
+![A function with all sections opened](img/editor-sections-4.png){ #sectionsall }
 
 ### Array Notation
 
@@ -388,9 +386,9 @@ Any of the following invokes it:
 -   In the **Editor**’s toolbar, click the ![Edit Array Icon](img/edit-array-icon.png) button. This toggles whether the **Editor** contents are displayed using array notation.
 -   From the **Editor**’s **Syntax** menu select _Show as Array Notation_.
 
-The Editor presents the array for you to edit in array notation.
+The Editor presents the array for you to edit in array notation ([](#editingarraynotation)).
 
-![Editing in array notation](img/array-editor.png)
+![Editing in array notation](img/array-editor.png){ #editingarraynotation }
 
 When using array notation in the **Editor**, the _Reformat_ command (**<RD\>**) evaluates the content and regenerates it using array notation.
 
@@ -444,32 +442,32 @@ and fixes as
 
 ### Editing Classes
 
-The picture below shows the result of opening the `ComponentFile` class. Notice how each function is delineated separately and that each function is individually line-numbered.
+[](#classopened) shows the result of opening the `ComponentFile` class. Each function is delineated separately and individually line-numbered:
 ```apl
       )ED ComponentFile
 ```
 
-![](img/editor-classes-1.png)
+![A class open in the Editor](img/editor-classes-1.png){ #classopened }
 
-The outlining feature really comes into its own when editing classes because you can collapse and expand whole functions. The picture below shows the effect of collapsing all but the `Append` method.
+The outlining feature really comes into its own when editing classes because you can collapse and expand whole functions. [](#classcollapsed) shows the effect of collapsing all but the `Append` method.
 
-![](img/editor-classes-2.png)
+![A class with all but one method collapsed](img/editor-classes-2.png){ #classcollapsed }
 
-When you edit a class, a separate treeview is optionally displayed in the left pane to make it easy to navigate within the class. When you click on a name in the treeview, the editor automatically scrolls the appropriate section into view (if necessary) and positions the edit cursor at its start. The picture below illustrates the result of opening the `[Methods]` section and then clicking on *Rename*.
+When you edit a class, a separate treeview is optionally displayed in the left pane to make it easy to navigate within the class. When you click on a name in the treeview, the editor automatically scrolls the appropriate section into view (if necessary) and positions the edit cursor at its start. [](#classtreeview) illustrates the result of opening the `[Methods]` section and then clicking on *Rename*.
 
-![](img/editor-classes-3.png)
+![The treeview of a class](img/editor-classes-3.png){ #classtreeview }
 
 ### Sections within Scripts
 
 Scripts can also be subdivided into Sections using `:Section` and `:EndSection` statements. As with single functions, the purpose is only to split the script up into sections that you can open and close in the Editor. Sections have no effect on the execution of the code.
 
-The following picture illustrates a Class named `actuarial` which, for editing purposes, has been sub-divided into five separate Sections named `Main`, `MenuHandlers`, `Validation`, `Utilities` and `OldCode`. In this picture, all the Sections are closed.
+[](#scriptsectionsclosed) illustrates a class named `actuarial` that, for editing purposes, has been subdivided into five separate sections named `Main`, `MenuHandlers`, `Validation`, `Utilities`, and `OldCode`. All the sections are closed.
 
-![](img/editor-classes-4.png)
+![A class with all sections closed](img/editor-classes-4.png){ #scriptsectionsclosed }
 
-The next picture shows the effect of opening just the `Main` section.
+[](#scriptsectionmain) shows the effect of opening only the `Main` section.
 
-![](img/editor-classes-5.png)
+![A class with the Main section opened](img/editor-classes-5.png){ #scriptsectionmain }
 
 This section is delimited by the two statements:
 ```apl
@@ -478,22 +476,22 @@ This section is delimited by the two statements:
       :EndSection Main
 ```
 
-In this picture the 3 functions within the `Main` section are temporarily closed.
+In [](#scriptsectionmain), the three functions within the `Main` section are temporarily closed.
 
-Similarly, the section called `Validation` is delimited by:
+Similarly, the section called `Validation` ([](#scriptsectionvalidation)) is delimited by:
 ```apl
       :Section Validation
       ...
       :EndSection Validation
 ```
 
-![](img/editor-classes-6.png)
+![A class with the Validation section opened](img/editor-classes-6.png){ #scriptsectionvalidation }
 
 ## Find and Replace Dialogs
 
-The *Find* and *Find/Replace* dialog boxes are used to locate and modify text in an Edit window.
+The *Find* and *Find/Replace* dialog boxes are used to locate and modify text in an Edit window ([](#findreplace)).
 
-![](img/find-replace-dialog.png)
+![The Find/Replace dialog box](img/find-replace-dialog.png){ #findreplace }
 
 |---|---|
 |Search For|Enter the text string that you want to find. The text from the last 10 searches is available from the drop-down list. If appropriate, the search text is copied from the Find Objects tool. This makes it easy to first search for functions containing a particular string, and then to locate the same string in the functions.|
@@ -540,27 +538,23 @@ Alternatively, type `)ED` followed by the pathname to the file. To identify the 
       )ED / x.txt ⍝ ditto
 ```
 
-If the named file does not exist, you will be asked whether or not you want to create it:
+If the named file does not exist, you are asked whether you want to create it ([](#createfile)).
 
-![](img/editing-text-files-new-text-file.png)
+![The prompt to create a file](img/editing-text-files-new-text-file.png){ #createfile }
 
 If you edit a Dyalog script file, the editor will treat it as such and provide the same formatting and syntax colouring as if it were a script in the workspace.
 
 Otherwise, the file will be edited as if it were a character vector with embedded new-lines.
 
-When you exit the editor with *Exit and fix*,  you will be offered a number of alternatives depending upon the type of file, as shown below.
+When you exit the editor with *Exit and fix*, you are offered a number of alternatives depending upon the type of file: [](#savetextfile) shows those for a text file, and [](#savescriptfile) those for a script file.
 
-![](img/editing-text-files-save-text-file-content.png)
+![Saving a text file](img/editing-text-files-save-text-file-content.png){ #savetextfile }
 
-**Saving a Text file**
+For a text file, if you choose *Save as text in the workspace*, information about the file and the text variable associated with it is retained in the workspace. This information  may be obtained using `5176⌶` and `5177⌶`. See [List Loaded Files](../language-reference-guide/primitive-operators/i-beam/list-loaded-files.md) and [List Loaded File Objects](../language-reference-guide/primitive-operators/i-beam/list-loaded-file-objects.md).
 
-If you choose *Save as text in the workspace*, information about the file and the text variable associated with it is retained in the workspace. This information  may be obtained using `5176⌶` and `5177⌶`. See [List Loaded Files](../language-reference-guide/primitive-operators/i-beam/list-loaded-files.md) and [List Loaded File Objects](../language-reference-guide/primitive-operators/i-beam/list-loaded-file-objects.md).
+![Saving a script file](img/editing-text-files-save-script-file-content.png){ #savescriptfile }
 
-![](img/editing-text-files-save-script-file-content.png)
-
-**Saving a Script file**
-
-If you choose *Fix as code in the workspace* or *Save as text in the workspace*, information about the file and the text variable associated with it is retained in the workspace. This information  may be obtained using `5176⌶` and `5177⌶`. See [List Loaded Files](../language-reference-guide/primitive-operators/i-beam/list-loaded-files.md) and [List Loaded File Objects](../language-reference-guide/primitive-operators/i-beam/list-loaded-file-objects.md).
+For a script file, if you choose *Fix as code in the workspace* or *Save as text in the workspace*, information about the file and the text variable associated with it is retained in the workspace. This information  may be obtained using `5176⌶` and `5177⌶`. See [List Loaded Files](../language-reference-guide/primitive-operators/i-beam/list-loaded-files.md) and [List Loaded File Objects](../language-reference-guide/primitive-operators/i-beam/list-loaded-file-objects.md).
 
 ### Fix as code in the workspace
 
@@ -568,13 +562,13 @@ If you choose this option, the file will be updated and the script will also be 
 
 ### Save as text in the workspace
 
-If you choose this option, the file will be updated and the contents of the file will also be saved to a variable in the workspace. First you will see the following warning dialog, which may be disabled subsequently by checking *Do not ask this question again*.
+If you choose this option, the file will be updated and the contents of the file will also be saved to a variable in the workspace. First, a warning dialog box is displayed ([](#savetextwarning)), which can be disabled by checking *Do not show this message again*.
 
-![](img/editing-text-files-save-text-warning.png)
+![The warning before saving as text](img/editing-text-files-save-text-warning.png){ #savetextwarning }
 
-Then you will be prompted to supply its name, which may be a new name or the name of an existing variable:
+Then you are prompted to supply its name, which can be a new name or the name of an existing variable ([](#savevariablename)).
 
-![](img/editing-text-files-variable-name.png)
+![The prompt for the name of the variable](img/editing-text-files-variable-name.png){ #savevariablename }
 
 ### Only save file to disk
 
