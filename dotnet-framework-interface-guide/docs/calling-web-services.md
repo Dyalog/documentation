@@ -10,7 +10,7 @@ The `MakeProxy` function is provided in the supplied workspace **[DYALOG]\Sample
 
 `MakeProxy` is monadic, and its argument specifies the URL of the web service to which you want to connect. For example, the following expression uses `MakeProxy` to connect to the LoanService sample web service provided with Dyalog .NET:
 ```apl
-      MakeProxy'http://localhost/dyalog.net/Loan/Loan.asmx'
+      MakeProxy'http://localhost/dyalog.net.{{ version_majmin }}.unicode.64/Loan/Loan.asmx'
 ```
 
 `MakeProxy` runs the Microsoft utility **WSDL.EXE**, passing the URL to it as an argument. The utility then creates a C# source code file in your current directory that contains the code necessary to create a proxy class. The name of the C# file is the name of the web service (as declared in its header line) followed by the extension **.cs**.
@@ -21,7 +21,7 @@ The `MakeProxy` function is provided in the supplied workspace **[DYALOG]\Sample
 
 ## Using LoanService from Dyalog
 
-The `MakeProxy'http://localhost/dyalog.net/Loan/Loan.asmx'` call creates a C# source code file called **LoanService.cs** and an assembly called **LoanService.dll** in your current directory. The name of the proxy class in **LoanService.dll** is `LoanService`.
+The `MakeProxy'http://localhost/dyalog.net.{{ version_majmin }}.unicode.64/Loan/Loan.asmx'` call creates a C# source code file called **LoanService.cs** and an assembly called **LoanService.dll** in your current directory. The name of the proxy class in **LoanService.dll** is `LoanService`.
 
 You use this proxy class in the same way that you use any .NET class. For example:
 ```apl
@@ -62,7 +62,7 @@ The first few lines of the function are listed below. If the argument is `1`, li
 ```apl
       ∇ GOLF FORCE;F;DLL;COURSES;COURSECODES;N;GS;⎕USING
 [1]    :If FORCE≢0
-[2]       DLL←MakeProxy 'http://localhost/dyalog.net/golf/golf.asmx'
+[2]       DLL←MakeProxy 'http://localhost/dyalog.net.{{ version_majmin }}.unicode.64/golf/golf.asmx'
 [3]    :Else
 [4]        DLL←'.\GolfService.dll'
 [5]    :EndIf
@@ -200,7 +200,7 @@ The `AsyncLoan` function and its callback function `GetLoanResult` are more inte
      ∇ {MAKEPROXY}AsyncLoan ARGS;DLL;SINK;LN;AS;AR
 [1]    :If 2≠⎕NC'MAKEPROXY' ⋄ MAKEPROXY←0 ⋄ :EndIf
 [2]    :If MAKEPROXY
-[3]       DLL←MakeProxy'http://localhost/dyalog.net/loan/ loan.asmx'
+[3]       DLL←MakeProxy'http://localhost/dyalog.net.{{ version_majmin }}.unicode.64/loan/loan.asmx'
 [4]    :Else
 [5]       DLL←'.\LoanService.dll'
 [6]    :EndIf

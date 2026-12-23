@@ -16,8 +16,8 @@ A custom control is a .NET class that either inherits from the <code class="lang
 
 These examples, which are based on a series of articles called _Advanced ASP.NET Server-Side Controls_ by George Shepherd that appeared in the msdn magazine (October 2000, January 2001, and March 2001 issues), are implemented as Dyalog classes in a namespace called `DyalogSamples` in the workspace **[DYALOG]\Samples\asp.net\temp\bin\temp.dws**. The corresponding .NET assembly **[DYALOG]\Samples\asp.net\temp\bin\temp.dll** was generated from this workspace.
 ```apl
-      )LOAD "C:\Program Files\Dyalog\Dyalog APL-64 18.2 Unicode\Samples\asp.net\temp\bin\temp.dws"
-C:\Program Files\Dyalog\Dyalog APL-64 18.2 Unicode\Samples\asp.net\temp\bin\temp.dws saved Tue Mar  8 13:20:48 2022
+      )LOAD "C:\Program Files\Dyalog\Dyalog APL-64 {{ version_majmin }} Unicode\Samples\asp.net\temp\bin\temp.dws"
+C:\Program Files\Dyalog\Dyalog APL-64 {{ version_majmin }} Unicode\Samples\asp.net\temp\bin\temp.dws saved Tue Mar  8 13:20:48 2022
 
       )OBS
 DyalogSamples
