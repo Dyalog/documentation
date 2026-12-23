@@ -21,7 +21,7 @@ expenses
 
 ## Result
 
-`R` is a character matrix with a row for each tied file. Each row is the name of the file as it was given when the file was tied or [renamed](frename.md), padded with blanks to the length of the longest name.
+`R` is a character matrix with a row for each tied file. Each row is the name of the file as it was given when the file was tied or [renamed](frename.md), padded with blanks to the length of the longest name. Under Microsoft Windows, each `/` in a name is replaced by `\`.
 
 The rows are in the same order as the tie numbers in the result of [`⎕FNUMS`](fnums.md). If no files are tied, `R` has 0 rows and 0 columns.
 
