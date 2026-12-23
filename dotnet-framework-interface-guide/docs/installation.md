@@ -20,7 +20,7 @@ The examples provided in the **[DYALOG]/Samples/asp.net** directory require IIS 
 1. Open the **Control Panel**.
 2. Select **Programs and Features**.
 3. In the left-hand panel, select **Turn Windows features on or off**.<br />The **Windows Features** dialog box is displayed.
-4. Under **.NET framework 4.8 Advanced Services**, select **ASP.NET 4.8**.
+4. Under **.NET Framework 4.8 Advanced Services**, select **ASP.NET 4.8**.
 5. Under **Internet Information Services**, select:
     - **Web Management Tools**:
         - **IIS Management Console**
@@ -35,7 +35,7 @@ The examples provided in the **[DYALOG]/Samples/asp.net** directory require IIS 
         - **Common HTTP Features** > **Static Content**
         - **Health and Diagnostics** > **HTTP Logging**
         - **Performance Features** > **Static Content Compression**
-        - **Security > Request Filtering**
+        - **Security** > **Request Filtering**
 
 Other selections can be made too (and some might be selected by default).
 
