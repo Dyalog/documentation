@@ -132,7 +132,7 @@ Much of the function is self-explanatory, but some points are noteworthy:
 - Line `[52]` compares the result returned by `ShowDialog` with the enumeration member `DialogResult.OK` (the primitive function `=` has been extended to compare objects).
 
 !!! Warning "Warning"
-    The use of modal forms in .NET Framework can lead to problematic situations while debugging. As the control is passed to .NET Framework the APL interpreter cannot regain control in the event of an unforeseen error. Dyalog Ltd recommends changing the code to something like the following until the code is fully tested:
+    The use of modal forms in .NET Framework can lead to problematic situations while debugging. As the control is passed to .NET Framework, the APL interpreter cannot regain control in the event of an unforeseen error. Dyalog Ltd recommends changing the code to something like the following until the code is fully tested:
     ```apl
     [52]   form1.Visible←1
     [53]   :While form1.Visible ⋄ :endwhile

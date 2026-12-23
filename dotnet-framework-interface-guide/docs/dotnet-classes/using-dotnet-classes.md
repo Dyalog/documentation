@@ -98,7 +98,7 @@ System.DateTime
 
 When the (last) reference from Dyalog to a .NET object is expunged by `⎕EX` or by localisation, the system marks the object as unused, leaving it to the CLR to de-allocate the memory that it had previously allocated to it (when appropriate – even though Dyalog has dereferenced the APL name, the object could potentially still be referenced by another .NET class).
 
-De-allocated memory might not be reused immediately and might never be reused, depending on the algorithms used by the CLR garbage disposal.
+De-allocated memory might not be reused immediately, and might never be reused, depending on the algorithms used by the CLR garbage disposal.
 
 Furthermore, a .NET object can allocate unmanaged resources (such as window handles) which are not automatically released by the CLR.
 

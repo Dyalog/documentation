@@ -14,7 +14,7 @@ The first statement in the script file declares the language and the name of the
 
 The syntax of this first line is common to all web services, irrespective of the language in which they are written.
 
-A Dyalog web service script starts with a [`:Class`](../../programming-reference-guide/defined-functions-and-operators/traditional-functions-and-operators/control-structures/class.md) statement and ends with an `:EndClass` statement. These statements are directives used by the Dyalog .NET Compiler and are specific to Dyalog.
+A Dyalog web service script starts with a [`:Class`](../../programming-reference-guide/defined-functions-and-operators/traditional-functions-and-operators/control-structures/class.md) statement and ends with an `:EndClass` statement. These statements are directives used by the Dyalog .NET Compiler, and are specific to Dyalog.
 
 The `:Class` statement declares the name of the class (which must be the same as the name declared in the `WebService` statement) and the _base_ class from which it inherits, which is normally <code class="language-nonAPL">System.Web.Services.WebService</code>.
 ```apl
