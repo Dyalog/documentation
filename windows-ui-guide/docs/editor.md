@@ -16,7 +16,7 @@ If the name is followed by a line-number in square brackets, for example, `MyFn[
 
 ## Window Management
 
-By default, the Session has an Editor window docked along the right edge of the Session window. When you edit a function, the Editor window automatically springs into view as illustrated below.
+By default, the Session has an Editor window docked along the right edge of the Session window. When you edit a function, the Editor window automatically appears, as illustrated below.
 
 ![](img/editor-3.png)
 
@@ -32,19 +32,19 @@ A triangle at the end of a line indicates that the line is longer than can be di
 
 ### Classic Layout
 
-**Layout**>**Classic** removes the Editor window and displays each object in a separate window, as though it had been undocked from the Editor. These windows cannot be docked anywhere. Each has the full functionality of the Editor, so every setting and everything documented for the Editor applies to them too.
+**Layout** > **Classic** removes the Editor window and displays each object in a separate window, as though it had been undocked from the Editor. These windows cannot be docked anywhere. Each has the full functionality of the Editor, so every setting and everything documented for the Editor applies to them too.
 
 ![](img/editor-6.png)
 
 ### Docked Layout
 
-**Layout**>**Debugger at the bottom** provides a single Editor as a Multiple Document Interface (MDI) window, which can stand alone or be docked in the Session window. Each object being edited is displayed in a separate sub-window. Individual edit windows are managed using standard MDI facilities, and can be undocked from and redocked in the Editor window, though not directly in the Session window.
+**Layout** > **Debugger at the bottom** provides a single Editor as a Multiple Document Interface (MDI) window that can stand alone or be docked in the Session window. Each object being edited is displayed in a separate sub-window. Individual edit windows are managed using standard MDI facilities, and can be undocked from and redocked in the Editor window, though not directly in the Session window.
 
 ![](img/editor-2.png)
 
 ![](img/editor-4.png)
 
-You can resize the Editor pane to view more or less of the Session itself, by dragging its title bar.
+You can resize the Editor pane to view more or less of the Session itself by dragging its title bar.
 
 Using the buttons in the title bar, you can instantly maximise the Editor pane to allow you to concentrate on editing, or minimise it to reveal the entire Session. In either case, the restore button quickly restores the 2-pane layout.
 
