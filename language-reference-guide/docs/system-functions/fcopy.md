@@ -5,7 +5,7 @@ search:
 
 # <span>Copy Component File</span> `R←X ⎕FCOPY Y`{{key}}
 
-This function copies a tied component file to a new file, and ties the new file for [exclusive](ftie.md) use. `⎕FCOPY` requires at least one of the [access codes](../../programming-reference-guide/component-files/component-files.md#permission-code) of [`⎕FREAD`](fread.md) (1), [`⎕FRDCI`](frdci.md) (512), and [`⎕FRDAC`](frdac.md) (4096).
+This function copies a tied component file to a new file, and [ties the new file for exclusive use](ftie.md). `⎕FCOPY` requires at least one of the [access codes](../../programming-reference-guide/component-files/component-files.md#permission-code) of [`⎕FREAD`](fread.md) (1), [`⎕FRDCI`](frdci.md) (512), and [`⎕FRDAC`](frdac.md) (4096).
 
 <h2 class="example">Example</h2>
 
@@ -20,9 +20,7 @@ January
 
 ## Left Argument
 
-`X` is the name of the new file, as a character scalar or vector. The name follows the conventions of the operating system, and can be a relative or absolute path. If the name has no extension, the first extension in the [CFEXT](../../windows-installation-and-configuration-guide/configuration-parameters/cfext.md) configuration parameter is added, which is `.dcf` unless CFEXT is set.
-
-If a file with the name already exists, `FILE NAME ERROR` is signalled.
+`X` is the name of the new file, as a character scalar or vector. The name follows the conventions of the operating system, and can be a relative or absolute path. If the name has no extension, the first extension in the [CFEXT](../../windows-installation-and-configuration-guide/configuration-parameters/cfext.md) configuration parameter is added, which is `.dcf` unless CFEXT is set. If a file with the name already exists, `FILE NAME ERROR` is signalled.
 
 ## Right Argument
 
@@ -37,7 +35,7 @@ The file can be tied exclusively or [shared](fstie.md). In either case, `⎕FCOP
 
 ## Result
 
-`R` is the tie number of the new file, which is the available tie number closest to zero.
+`R` is the tie number of the new file, which is the available tie number closest to zero. The new file is tied exclusively, even if the original file is [share-tied](fstie.md).
 
 ## The Copy
 
@@ -77,12 +75,11 @@ Table: Variant options for `⎕FCOPY` { #variantoptionsforfcopy }
 
 ### Principal Option
 
-The principal option is an integer that sets `J` and `C` together:
+The principal option is `1`, `2`, or `3`, and sets `J` and `C` together:
 
 - `1` – sets `('J' 1)('C' 1)`.
 - `2` – sets `('J' 2)('C' 1)`.
 - `3` – sets `('J' 3)('C' 1)`.
-- `0` – sets `('J' 0)('C' 0)`, which signals `DOMAIN ERROR`.
 
 <h4 class="example">Example</h4>
 
@@ -107,16 +104,23 @@ The `Z` variant option (a Boolean) specifies whether components are compressed i
 
 <h4 class="example">Example</h4>
 
+The third element of the result of [`⎕FSIZE`](fsize.md) is the size of the file in bytes. A compressed copy takes less space than an uncompressed copy of the same file:
+
 ```apl
-      'archive' (⎕FCOPY⍠'Z' 1) 1
+      (1000⍴'January') ⎕FAPPEND 1
+      'plain' ⎕FCOPY 1
 4
-      'Z' ⎕FPROPS¨1 4
-0 1
+      'archive' (⎕FCOPY⍠'Z' 1) 1
+5
+      ⎕FSIZE 4
+1 3 2232 1.844674407E19
+      ⎕FSIZE 5
+1 3 1456 1.844674407E19
 ```
 
 ### Variant Option: `U`
 
-The `U` variant option (a Boolean) specifies whether characters are written to the new file as Unicode arrays. If it is `0`, they are written as type 82 arrays. The default is the Unicode support of the original file.
+The `U` variant option (a Boolean) specifies whether characters are written to the new file as Unicode arrays. If it is `0`, they are written as arrays whose [`⎕DR`](dr.md) type is 82. The default is the Unicode support of the original file.
 
 ### Variant Option: `S`
 

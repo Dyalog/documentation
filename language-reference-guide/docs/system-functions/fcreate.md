@@ -5,7 +5,7 @@ search:
 
 # <span>Create Component File</span> `{R}←X ⎕FCREATE Y`{{key}}
 
-This function creates a component file and ties it for [exclusive](ftie.md) use. The new file has no components.
+This function creates a component file and [ties it for exclusive use](ftie.md). The new file has no components.
 
 <h2 class="example">Example</h2>
 
@@ -21,9 +21,7 @@ sales
 
 `X` is the name of the new file, as a character scalar or vector, or a two-element vector of the name and the maximum size of the file in bytes.
 
-The name follows the conventions of the operating system, and can be a relative or absolute path. If the name has no extension, the first extension in the [CFEXT](../../windows-installation-and-configuration-guide/configuration-parameters/cfext.md) configuration parameter is added, which is `.dcf` unless CFEXT is set.
-
-If a file with the name already exists, `FILE NAME ERROR` is signalled.
+The name follows the conventions of the operating system, and can be a relative or absolute path. If the name has no extension, the first extension in the [CFEXT](../../windows-installation-and-configuration-guide/configuration-parameters/cfext.md) configuration parameter is added, which is `.dcf` unless CFEXT is set. If a file with the name already exists, `FILE NAME ERROR` is signalled.
 
 A maximum size of `0`, or no maximum size, means the largest size that a component file can have. The maximum size applies until [`⎕FRESIZE`](fresize.md) changes it, and an update that would make the file larger signals `FILE FULL`.
 
@@ -92,12 +90,11 @@ Table: Variant options for `⎕FCREATE` { #variantoptionsforfcreate }
 
 ### Principal Option
 
-The principal option is an integer that sets `J` and `C` together:
+The principal option is `1`, `2`, or `3`, and sets `J` and `C` together:
 
 - `1` – sets `('J' 1)('C' 1)`.
 - `2` – sets `('J' 2)('C' 1)`.
 - `3` – sets `('J' 3)('C' 1)`.
-- `0` – sets `('J' 0)('C' 0)`, which signals `DOMAIN ERROR`.
 
 <h4 class="example">Example</h4>
 
@@ -121,15 +118,22 @@ The `Z` variant option (a Boolean) specifies whether components are compressed w
 
 <h4 class="example">Example</h4>
 
+The third element of the result of [`⎕FSIZE`](fsize.md) is the size of the file in bytes. The same data takes less space in a compressed file than in the uncompressed file `sales`:
+
 ```apl
       'archive' (⎕FCREATE⍠'Z' 1) 5
-      'Z' ⎕FPROPS 5
-1
+      data←1000⍴'January'
+      data ⎕FAPPEND 1
+      data ⎕FAPPEND 5
+      ⎕FSIZE 1
+1 2 2096 1.844674407E19
+      ⎕FSIZE 5
+1 2 1216 1.844674407E19
 ```
 
 ### Variant Option: `U`
 
-The `U` variant option (a Boolean) specifies whether characters are written to the new file as Unicode arrays. If it is `0`, they are written as type 82 arrays. The default is `1` in the Unicode edition and `0` in the Classic edition.
+The `U` variant option (a Boolean) specifies whether characters are written to the new file as Unicode arrays. If it is `0`, they are written as arrays whose [`⎕DR`](dr.md) type is 82. The default is `1` in the Unicode edition and `0` in the Classic edition.
 
 ### Variant Option: `S`
 

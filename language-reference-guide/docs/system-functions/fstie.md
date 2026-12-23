@@ -53,7 +53,7 @@ The row of the file's access matrix that matches the user number and the passnum
 
 ## Variant Options
 
-`⎕FSTIE` supports one variant option, `Mode`, specified using the _variant_ operator [`⍠`](../primitive-operators/variant.md). The principal option is `Mode`.
+`⎕FSTIE` supports one variant option, `Mode`, specified using the _variant_ operator [`⍠`](../primitive-operators/variant.md), and this is also the principal option.
 
 ### Variant Option: `Mode`
 

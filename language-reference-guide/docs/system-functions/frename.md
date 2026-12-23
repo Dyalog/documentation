@@ -48,16 +48,8 @@ The file must be tied [exclusively](ftie.md), or `FILE ACCESS ERROR` is signalle
 
 `R` is the tie number of the file, and is [shy](../../programming-reference-guide/introduction/results.md#shy-results).
 
-Because [`⎕FTIE`](ftie.md) returns the tie number when `⊃Y` is `0`, and [`⎕FUNTIE`](funtie.md) accepts the result, `⎕FUNTIE new ⎕FRENAME old ⎕FTIE 0` renames a file that is not tied.
-
-<h3 class="example">Example</h3>
-
-```apl
-      ⎕FUNTIE 1
-      ⎕FUNTIE 'archive/sales' ⎕FRENAME 'archive/sales2026' ⎕FTIE 0
-      ⎕NEXISTS 'archive/sales.dcf'
-1
-```
+!!! Hint "Hints and Recommendations"
+    `⎕FUNTIE new ⎕FRENAME old ⎕FTIE 0` renames a component file that is not tied, because [`⎕FTIE`](ftie.md) with a tie number of `0` returns the tie number that it allocates. [`⎕NMOVE`](nmove.md) can move several files that are not tied to another directory at once, given their names with extensions.
 
 <!-- Hidden search keywords -->
 <div style="display: none;">

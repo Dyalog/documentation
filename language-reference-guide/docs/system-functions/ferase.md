@@ -45,18 +45,8 @@ The file must be tied [exclusively](ftie.md), or `FILE ACCESS ERROR` is signalle
 
 `R` is the tie number of the file, and is [shy](../../programming-reference-guide/introduction/results.md#shy-results).
 
-Because [`⎕FTIE`](ftie.md) returns the tie number when `⊃Y` is `0`, `X ⎕FERASE X ⎕FTIE 0` erases a file that is not tied.
-
-<h3 class="example">Example</h3>
-
-The file that the example under [Left Argument](#left-argument) creates is still tied:
-
-```apl
-      ⎕FUNTIE 1
-      'temp' ⎕FERASE 'temp' ⎕FTIE 0
-      ⎕NEXISTS 'temp.dcf'
-0
-```
+!!! Hint "Hints and Recommendations"
+    `X ⎕FERASE X ⎕FTIE 0` erases a component file that is not tied, because [`⎕FTIE`](ftie.md) with a tie number of `0` returns the tie number that it allocates. [`⎕NDELETE`](ndelete.md) can delete several files that are not tied at once, given their names with extensions.
 
 <!-- Hidden search keywords -->
 <div style="display: none;">

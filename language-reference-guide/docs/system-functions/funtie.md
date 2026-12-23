@@ -21,7 +21,7 @@ This function unties component files, which makes their tie numbers available fo
 
 `Y` is a simple integer scalar or vector of [tie numbers](../../programming-reference-guide/component-files/component-files.md#tie-numbers). An element that is not the tie number of a tied file has no effect.
 
-`⎕FUNTIE ⎕FNUMS` unties all the files that are tied.
+`⎕FUNTIE ⎕FNUMS` unties all the component files that are tied.
 
 ## Result
 
