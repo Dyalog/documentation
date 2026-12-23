@@ -317,7 +317,7 @@ nav:
           - '<code>⎕CY</code>: Copy Workspace': system-functions/cy.md
           - '<code>⎕D</code>: Digits': system-functions/d.md
           - '<code>⎕DCT</code>: Decimal Comparison Tolerance': system-functions/dct.md
-          - '<code>⎕DF</code>: Display Form': system-functions/df.md
+          - '<code>⎕DF</code>: Display Format': system-functions/df.md
           - '<code>⎕DIV</code>: Division Method': system-functions/div.md
           - '<code>⎕DL</code>: Delay': system-functions/dl.md
           - '<code>⎕DM</code>: Diagnostic Message': system-functions/dm.md
