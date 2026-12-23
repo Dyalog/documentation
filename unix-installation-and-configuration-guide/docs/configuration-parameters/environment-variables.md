@@ -35,7 +35,7 @@ Table: Commonly used Variables
 |`DYALOG_SERIALFILE`|This parameter specifies the full path to the text file containing your Dyalog serial number. The default location is `$HOME/.dyalog/serial`. Setting it is useful in a multi-user environment, where a single serial number file can be shared by all users.|
 |`ENABLE_CEF`|This parameter is a Boolean value with a default value of `1`. If set to `0`, it disables the [Chromium Embedded Framework (CEF)](https://en.wikipedia.org/wiki/Chromium_Embedded_Framework) and at attempt to create an HTMLRenderer object (see [HTMLRenderer](../../object-reference/objects/htmlrenderer.md)) will fail with an error message. See the information below.|
 |`ERRORONEXTERNALEXCEPTION`|By default, any error when calling `⎕NA` will result in APL terminating; if `ERRORONEXTERNALEXCEPTION` is set to 1, then APL will instead generate an event 91: `EXTERNAL DLL EXCEPTION` . Be aware however that the workspace may become corrupted. This is best used when developing `⎕NA` code rather than in production.|
-|`LIBPATH`|A suitable entry for the Conga libraries needs to be added to the `LIBPATH` variable if [Conga](https://docs.dyalog.com/latest/Conga%20User%20Guide.pdf) is to be used.|
+|`LIBPATH`|A suitable entry for the Conga libraries needs to be added to the `LIBPATH` variable if [Conga](https://docs.dyalog.com/21.0/files/Conga_User_Guide.pdf) is to be used.|
 |`MAXWS`|Defines the size of the workspace that will be presented to the user when Dyalog APL is started. A simple integer value will be treated as being in KB. K, M and G can be appended to the value to indicate KiB, MiB and GiB (binary) respectively. If unset, the default value is 256M.|
 |`WSPATH`|Defines the search path for both workspaces and Auxiliary processors.<p/><p/>If unset, there is no default value. Workspaces and APs that are not on the `WSPATH` can be accessed using absolute or relative pathnames.|
 
@@ -123,4 +123,4 @@ Table: SALT and user commands related environment variables
 |`SESSION_FILE`|Specifies the location of the file containing `⎕SE` . The default value is `$DYALOG/default.dse`|
 |`UCMDCACHEFILE`|Specifies the location of the user command cache file. Defaults to `"UserCommand{UcmdMajor}{UcmdMinor}.{DyalogMajor}{DyalogMinor}{U|C}{bits}.cache"` , for example, `UserCommand25.182U64.cache` in the `dyalog` directory.|
 
-Further information is available about [SALT](https://docs.dyalog.com/latest/SALT%20User%20Guide.pdf) and [user commands](https://docs.dyalog.com/latest/User%20Commands%20User%20Guide.pdf).
+Further information is available about [SALT](https://docs.dyalog.com/21.0/files/SALT_User_Guide.pdf) and [user commands](https://docs.dyalog.com/21.0/files/User_Commands_User_Guide.pdf).

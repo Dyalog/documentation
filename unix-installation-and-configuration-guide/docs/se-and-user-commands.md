@@ -1,14 +1,14 @@
-# `⎕SE`, User Commands and SALT
+# `⎕SE`, User Commands, and SALT
 
 ## Summary
 
-Support for user commands is included in non-Windows versions of Dyalog. Many of the user commands that were originally written for running under Microsoft Windows will run under the various flavours of Unix.
+Support for [user commands](../files/User_Commands_User_Guide.pdf) is included in non-Windows versions of Dyalog. Many of the user commands that were originally written for running under Microsoft Windows will run under the various flavours of Unix.
 
 Under Unix there is no autocompletion of user command names.
 
-The SALT code resides in `⎕SE`, which is saved in a session file. The location of the session file is controlled by the environment variable SESSION_FILE; by default this file is $DYALOG/default.dse. Setting SESSION_FILE=/dev/null results in an empty `⎕SE` and SALT being disabled.
+The [SALT](../files/SALT_User_Guide.pdf) code resides in `⎕SE`, which is saved in a session file. The location of the session file is controlled by the environment variable SESSION_FILE; by default this file is $DYALOG/default.dse. Setting SESSION_FILE=/dev/null results in an empty `⎕SE` and SALT being disabled.
 
-Further information is available about [user commands](https://docs.dyalog.com/latest/User%20Commands%20User%20Guide.pdf) and [SALT](https://docs.dyalog.com/latest/SALT%20User%20Guide.pdf).
+Further information is available about [user commands](https://docs.dyalog.com/21.0/files/User_Commands_User_Guide.pdf) and [SALT](https://docs.dyalog.com/21.0/files/SALT_User_Guide.pdf).
 
 ## Caching User Command information
 
