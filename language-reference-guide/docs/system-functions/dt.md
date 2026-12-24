@@ -422,7 +422,7 @@ Table: Formatting sequences { #formatseq }
 | AM/<u>P</u>M Indicator | `P` | Short | `P`<br>`p` | `A`<br>`a` |
 |_   _| `PP` | Full | `PP`<br>`pp` | `AM`<br>`am` |
 
-The upper and lower case letters, underscore `_`, dollar `$`, and percent `%` are all reserved for introducing format sequences, even though not all currently have meaning. The remaining, non-reserved, characters are copied to the result unchanged; this means that the format string `hh:mm` represents the hour of the day and minute of the hour, separated by a colon (for example `12:00`). All characters or sequences of characters can be delimited by `"` or `'` at any point in the format string to prevent them from being interpreted as a part of a format sequence, and, within these delimiters, two adjacent delimiter characters produce a single delimiter.
+The uppercase and lowercase letters, underscore `_`, dollar `$`, and percent `%` are all reserved for introducing format sequences, even though not all currently have meaning. The remaining, non-reserved, characters are copied to the result unchanged; this means that the format string `hh:mm` represents the hour of the day and minute of the hour, separated by a colon (for example `12:00`). All characters or sequences of characters can be delimited by `"` or `'` at any point in the format string to prevent them from being interpreted as a part of a format sequence, and, within these delimiters, two adjacent delimiter characters produce a single delimiter.
 
 For example, the characters `AaaaBbbb` consist of two adjacent format sequences because there is a sequence of `A`s followed by a sequence of `B`s. The characters `AaaaAaaa` consist of one format sequence because it only contains `A`s. It can be separated into two format sequences by inserting an empty `"`- or `'`-delimited string, for example, `Aaaa""Aaaa`.
 
@@ -437,7 +437,7 @@ For example, the characters `AaaaBbbb` consist of two adjacent format sequences 
 
 ### Language
 
-Unless overridden, English is used for text substitutions. Different languages can be selected using the [`Language` variant option](#variant-option-language) and/or the use of language specifiers within the formatting pattern. In either case, the language is specified as either a two letter [ISO 639-1](https://en.wikipedia.org/wiki/ISO_639-1) language code in lower case (for example, `en`) or as a five character language with an additional underscore and two character region in upper case (for example, `en_GB`). Within the formatting pattern, `__xx__` (where `xx` is the two or five character specifier) will switch the language of the subsequent generated or matched text. [](#languages) shows the languages that are built into the interpreter.
+Unless overridden, English is used for text substitutions. Different languages can be selected using the [`Language` variant option](#variant-option-language) and/or the use of language specifiers within the formatting pattern. In either case, the language is specified as either a two letter [ISO 639-1](https://en.wikipedia.org/wiki/ISO_639-1) language code in lowercase (for example, `en`) or as a five character language with an additional underscore and two character region in uppercase (for example, `en_GB`). Within the formatting pattern, `__xx__` (where `xx` is the two or five character specifier) will switch the language of the subsequent generated or matched text. [](#languages) shows the languages that are built into the interpreter.
 
 Table: Built-in languages { #languages }
 
@@ -588,10 +588,11 @@ Validating text-formatted datetimes. 1900 was not a leap year, but 2000 was:
 
 Table: Variant options for `⎕DT` { #variantoptionsfordt }
 
-|Variant Option|Valid Values|Effect|
-|---|---|---|
-|[`Language`](#variant-option-language)|`'en'` (Default), or another two- or five-character language name such as `'en_GB'`|The language used for formatting and matching datetimes.|
-|[`Dictionary`](#variant-option-dictionary)|a namespace|Additional or replacement month names and predefined patterns.|
+|Variant Option|Value|Effect|
+|---|:---:|---|
+|[`Language`](#variant-option-language)|`'en'`<br><small>(default)</small>|Datetimes are formatted and matched in English|
+|_-  -_|Another two- or five-character language name, such as `'en_GB'`|Datetimes are formatted and matched in that language|
+|[`Dictionary`](#variant-option-dictionary)|A namespace|Additional or replacement month names and predefined patterns|
 
 ### Variant Option: `Language`
 
