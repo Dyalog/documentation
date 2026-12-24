@@ -329,7 +329,7 @@ nav:
           - '<code>⎕ED</code>: Edit Object': system-functions/ed.md
           - '<code>⎕EM</code>: Event Message': system-functions/em.md
           - '<code>⎕EN</code>: Event Number': system-functions/en.md
-          - '<code>⎕EX</code>: Expunge Object': system-functions/ex.md
+          - '<code>⎕EX</code>: Expunge Objects': system-functions/ex.md
           - '<code>⎕EXCEPTION</code>: Exception': system-functions/exception.md
           - '<code>⎕EXPORT</code>: Export Object': system-functions/export.md
           - '<code>⎕FAPPEND</code>: File Append Component': system-functions/fappend.md

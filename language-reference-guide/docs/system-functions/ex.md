@@ -3,40 +3,55 @@ search:
   boost: 2
 ---
 
-# <span>Expunge Object</span> `{R}←⎕EX Y`{{key}}
+# <span>Expunge Objects</span> `{R}←⎕EX Y`{{key}}
 
-`Y` must be a simple character scalar, vector or matrix, or a vector of character vectors containing a list of names. `R` is a simple Boolean vector with one element per name in `Y`.
+This function disassociates names from their values, which makes the names available for other use.
 
-Each name in `Y` is disassociated from its value if the active referent for the name is a defined function, operator, variable or namespace.
+<h2 class="example">Example</h2>
 
-The value of an element of `R` is 1 if the corresponding name in `Y` is now available for use.  This does not necessarily mean that the existing value was erased for that name.  A value of  0 is returned for an ill-formed name or for a distinguished name in `Y`.  The result is [shy](../../programming-reference-guide/introduction/results.md#shy-results).
-
-<h2 class="example">Examples</h2>
 ```apl
-      ⎕EX'VAR'
-      +⎕EX'FOO' '⎕IO' 'X' '123'
+      Cost←100
+      ⎕EX'Cost'
+      ⎕NC'Cost'
+0
+```
+
+## Right Argument
+
+`Y` is the names, as a character scalar or vector containing one name, a character matrix with one name in each row, or a vector of character vectors with one name in each item. Any other value signals `DOMAIN ERROR`.
+
+## Result
+
+The [shy](../../programming-reference-guide/introduction/results.md#shy-results) result `R` is a Boolean vector with an element for each name in `Y`, which is `1` if the name is now available for use, whether it had a value or not. An element is `0` for a name that is not valid, a system name, or a label.
+
+<h3 class="example">Example</h3>
+
+`FOO` and `X` have no values, and `⎕IO` and `123` cannot be expunged:
+
+```apl
+      ⎕←⎕EX'FOO' '⎕IO' 'X' '123'
 1 0 1 0
 ```
 
-If a named object is being executed the existing value will continue to be used until its execution is completed.  However, the name becomes available immediately for other use.
+## Running Functions
 
-<h2 class="example">Examples</h2>
+A running or suspended function or operator whose name is expunged continues to run until it completes, but the name is available for other use immediately.
+
+<h3 class="example">Example</h3>
+
+[`⎕STOP`](stop.md) suspends `FOO` before its first line. After `FOO` is expunged, `FOO` names a variable, while the suspended function completes with its own result:
+
 ```apl
+      ∇ R←FOO
+        R←10
+      ∇
+      1 ⎕STOP'FOO'
+      FOO
+
+FOO[1]
+      ⎕EX'FOO'
       )SI
 #.FOO[1]*
- 
-      ⎕VR'FOO'
-     ∇ R←FOO
-[1]    R←10
-     ∇
-      +⎕EX'FOO'
-1
-      )SI
-#.FOO[1]*
- 
-     ∇FOO[⎕]
-defn error
- 
       FOO←1 2 3
       →⎕LC
 10
@@ -44,22 +59,115 @@ defn error
 1 2 3
 ```
 
-If a named object is an external variable, the external array is disassociated from the name:
+## Local Names
+
+Expunging a name that a running function localises removes its local value. The global value of the name is not affected.
+
+<h3 class="example">Example</h3>
+
 ```apl
-      ⎕XT'F'
-FILES/COSTS
-      ⎕EX'F' ⋄ ⎕XT'F'
+      ∇ R←Local;X
+        X←'local'
+        ⎕EX'X'
+        R←⎕NC'X'
+      ∇
+      X←'global'
+      Local
+0
+      X
+global
 ```
 
-If the named object is a GUI object, the object and all its children are deleted and removed from the screen. The expression `⎕EX'.'` deletes all GUI objects owned by the current thread in the Root namespace **but not** those in sub-namespaces. In addition, if this expression is executed by thread 0, it resets all the properties of  `'.'` to their default values. Furthermore, any unprocessed events in the event queue are discarded.
+## Side Effects
 
-If the named object is a shared variable, the variable is retracted.
+Expunging the following objects has side effects beyond making their names available.
 
-If the named object is the last remaining external function of an auxiliary process, the AP is terminated.
+### External Variables
 
-If the named object is the last reference into a dynamic link library, the DLL is freed.
+The external array is disassociated from the name, but its file remains.
 
-If the named object is a [Trigger](../../programming-reference-guide/triggers/triggers.md), the name is disconnected from the Trigger Function and the Trigger Function will not be invoked when the Trigger is reassigned. The connection can be re-established by re-fixing the Trigger Function.
+<h4 class="example">Example</h4>
+
+```apl
+      'ext'⎕XT'V'
+      V←1 2 3
+      ⎕EX'V'
+      'ext'⎕XT'V'
+      V
+1 2 3
+```
+
+### GUI Objects
+
+The object and all its children are deleted, and removed from the screen.
+
+<h4 class="example">Example</h4>
+
+```apl
+      'T'⎕WC'Timer'('Interval' 60000)
+      'T.C'⎕WC'Timer'('Interval' 60000)
+      ⎕EX'T'
+      ⎕NC'T'
+0
+```
+
+Under Microsoft Windows, the expression `⎕EX'.'` deletes all the GUI objects that the current thread owns in the root namespace, but not those in other namespaces. If thread `0` executes it, it also resets all the properties of the Root object to their default values. Any unprocessed events in the event queue are discarded. The result is `0`, because `'.'` itself is not expunged.
+
+<h4 class="example">Example</h4>
+
+```apl
+      'F'⎕WC'Form' 'Root test'
+      'T'⎕WC'Timer'('Interval' 60000)
+      'ns'⎕NS''
+      'ns.F2'⎕WC'Form' 'Namespace test'
+      '.'⎕WS'Event' 1001 1
+      ⎕←⎕EX'.'
+0
+      ⎕NC↑'F' 'T' 'ns.F2'
+0 0 9
+      '.'⎕WG'Event'
+0 0
+```
+
+### Namespaces
+
+The name no longer refers to the namespace. The namespace itself remains while other references to it exist.
+
+<h4 class="example">Example</h4>
+
+```apl
+      Config←(Width:80)
+      C←Config
+      ⎕EX'Config'
+      C.Width
+80
+```
+
+### Triggers
+
+If the name is a [trigger](../../programming-reference-guide/triggers/triggers.md), it is disconnected from the trigger function, which is not called when the name is assigned again. Fixing the trigger function again connects the name to it again.
+
+<h4 class="example">Example</h4>
+
+```apl
+      ∇ Trig args
+        :Implements Trigger X
+        ⎕←'triggered'
+      ∇
+      X←1
+triggered
+      ⎕EX'X'
+      X←2
+      ⎕FX ⎕NR'Trig'
+      X←3
+triggered
+```
+
+### Other Objects
+
+- A shared variable is retracted, as [`⎕SVR`](svr.md) does.
+- If the name is the last remaining external function of an auxiliary process, the auxiliary process is terminated.
+- If the name is the last reference into a dynamic link library, the library is freed.
 
 <!-- Hidden search keywords -->
 <div style="display: none;">
