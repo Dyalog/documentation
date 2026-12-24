@@ -36,7 +36,7 @@ search:
 |[`⎕DL`](../dl.md)      |Delay execution            |Function|
 |[`⎕DM`](../dm.md)       |Diagnostic Message    |Constant|
 |[`⎕DMX`](../dmx.md)      |Extended Diagnostic Message                     |Reference|
-|[`⎕DQ`](../dq.md)    |Await and process events   |Monadic function|
+|[`⎕DQ`](../dq.md)    |Dequeue and Process Events |Monadic function|
 |[`⎕DR`](../data-representation-dyadic.md)   |Data Representation (Dyadic)  |Ambivalent function|
 |[`⎕DR`](../data-representation-monadic.md)   |Data Representation (Monadic)|Ambivalent function|
 |[`⎕DT`](../dt.md)   |Datetime                                              |Dyadic function|
@@ -106,7 +106,7 @@ search:
 |[`⎕NNUMS`](../nnums.md)   |Tie Numbers of tied Files                                    |Constant|
 |[`⎕NPARTS`](../nparts.md)  |Split a file name into its constituent parts.                |Ambivalent function|
 |[`⎕NPUT`](../nput.md)    |Write Text File                                              |Dyadic function|
-|[`⎕NQ`](../nq.md)    |Place an event on the Queue|Ambivalent function|
+|[`⎕NQ`](../nq.md)    |Enqueue Event              |Ambivalent function|
 |[`⎕NR`](../nr.md)     |Nested Representation   |Monadic function|
 |[`⎕NREAD`](../nread.md)   |Read from File                                               |Monadic function|
 |[`⎕NRENAME`](../nrename.md) |Rename a File                                                |Dyadic function|
