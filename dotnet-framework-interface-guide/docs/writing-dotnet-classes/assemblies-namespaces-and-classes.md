@@ -4,7 +4,7 @@ To create a .NET class in Dyalog, create a standard APL class and export the wor
 
 .NET classes are organised in .NET namespaces. If you wrap your class (or classes) within an APL namespace, the name of that namespace will be used to identify the name of the corresponding .NET namespace in your assembly.
 
-If a class is to be based upon a specific .NET class, then the name of that .NET class must be specified as the base class in the `:Class` statement, and the `:Using` statements must correctly locate the base class. Otherwise, the class is assumed to be based on <code class="language-nonAPL">System.Object</code>. If you use any .NET types within your class, you must ensure that these too are located by `:Using`.
+If a class is to be based upon a specific .NET class, then the name of that .NET class must be specified as the base class in the [`:Class`](../../programming-reference-guide/defined-functions-and-operators/traditional-functions-and-operators/control-structures/class.md) statement, and the [`:Using`](../../programming-reference-guide/defined-functions-and-operators/traditional-functions-and-operators/control-structures/using.md) statements must correctly locate the base class. Otherwise, the class is assumed to be based on <code class="language-nonAPL">System.Object</code>. If you use any .NET types within your class, you must ensure that these too are located by `:Using`.
 
 Once you have defined the functionality of your .NET classes, you can save them in an assembly. This is achieved by doing one of the following:
 
@@ -20,7 +20,7 @@ When a Dyalog .NET class is invoked by a host application, it automatically load
 !!! Info "Information"
     If you want to include a Dyalog .NET class in a Visual Studio application, Dyalog Ltd recommends that you add the bridge DLL as a reference in a Visual Studio .NET project.
 	
-If you want to repeat the most recent export after making changes to the class, you can click on the icon to the right of the save icon on the WS button bar at the top of the session. The workspace is not saved when you do an export, so if you want the export options to be remembered you must `)SAVE` the workspace after you have exported it.
+If you want to repeat the most recent export after making changes to the class, you can click on the icon to the right of the save icon on the WS button bar at the top of the session. The workspace is not saved when you do an export, so if you want the export options to be remembered you must [`)SAVE`](../../language-reference-guide/system-commands/save.md) the workspace after you have exported it.
 
 ## The Bind Method
 

@@ -28,7 +28,7 @@ In these cases, all calls to Microsoft .NET are initiated by Dyalog. However, th
 
 When you make a .NET call from APL thread 0, the .NET call is run on the same system thread that is running APL itself.
 
-When you make a .NET call from any other APL thread, the .NET call is run on a different system thread. Once again, the correspondence between the APL thread number and the associated system thread is maintained (for the duration of the APL thread) so that there are no thread/GUI ownership problems. Furthermore, APL callbacks invoked by .NET calls back into APL will automatically be routed to the appropriate APL thread. Unlike a call to a DLL using `⎕NA`, there is no way to control whether the system uses a different system thread for a .NET call. It will always do so if called from an APL thread other than APL thread 0.
+When you make a .NET call from any other APL thread, the .NET call is run on a different system thread. Once again, the correspondence between the APL thread number and the associated system thread is maintained (for the duration of the APL thread) so that there are no thread/GUI ownership problems. Furthermore, APL callbacks invoked by .NET calls back into APL will automatically be routed to the appropriate APL thread. Unlike a call to a DLL using [`⎕NA`](../../language-reference-guide/system-functions/na.md), there is no way to control whether the system uses a different system thread for a .NET call. It will always do so if called from an APL thread other than APL thread 0.
 
 ## Thread Switching
 

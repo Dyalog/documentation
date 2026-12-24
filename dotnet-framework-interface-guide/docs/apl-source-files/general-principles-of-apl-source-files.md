@@ -2,9 +2,9 @@
 
 The layout of an APL source file differs according to whether the script defines a web page, a web service, a .NET class, or an APL application that might have nothing to do with the .NET Framework. However, within the APL source file, the code layout rules are basically the same.
 
-An APL source file contains a sequence of function bodies and executable statements that assign values to variables. In addition, the file typically contains statements that are directives to the Dyalog .NET Compiler. If the script is a Web Page or Web Service, it may also contain directives to ASP.NET. The former all start with a colon symbol (:) in the manner of control structures. For example, the `:Namespace` statement tells the Dyalog .NET Compiler to create, and change into, a new namespace. The `:EndNamespace` statement terminates the definition of the contents of a namespace and changes back from whence it came.
+An APL source file contains a sequence of function bodies and executable statements that assign values to variables. In addition, the file typically contains statements that are directives to the Dyalog .NET Compiler. If the script is a Web Page or Web Service, it may also contain directives to ASP.NET. The former all start with a colon symbol (:) in the manner of control structures. For example, the [`:Namespace`](../../programming-reference-guide/defined-functions-and-operators/traditional-functions-and-operators/control-structures/namespace.md) statement tells the Dyalog .NET Compiler to create, and change into, a new namespace. The `:EndNamespace` statement terminates the definition of the contents of a namespace and changes back from whence it came.
 
-Assignment statements are used to configure system variables, such as `⎕ML`, `⎕IO`, `⎕USING`, and arbitrary APL variables. For example:
+Assignment statements are used to configure system variables, such as [`⎕ML`](../../language-reference-guide/system-functions/ml.md), [`⎕IO`](../../language-reference-guide/system-functions/io.md), [`⎕USING`](../../language-reference-guide/system-functions/using.md), and arbitrary APL variables. For example:
 ```apl
       ⎕ML←2
       ⎕IO←0

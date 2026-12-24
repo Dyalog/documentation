@@ -20,7 +20,7 @@ The examples provided in the **[DYALOG]/Samples/asp.net** directory require IIS 
 1. Open the **Control Panel**.
 2. Select **Programs and Features**.
 3. In the left-hand panel, select **Turn Windows features on or off**.<br />The **Windows Features** dialog box is displayed.
-4. Under **.NET framework 4.8 Advanced Services**, select **ASP.NET 4.8**.
+4. Under **.NET Framework 4.8 Advanced Services**, select **ASP.NET 4.8**.
 5. Under **Internet Information Services**, select:
     - **Web Management Tools**:
         - **IIS Management Console**
@@ -35,7 +35,7 @@ The examples provided in the **[DYALOG]/Samples/asp.net** directory require IIS 
         - **Common HTTP Features** > **Static Content**
         - **Health and Diagnostics** > **HTTP Logging**
         - **Performance Features** > **Static Content Compression**
-        - **Security > Request Filtering**
+        - **Security** > **Request Filtering**
 
 Other selections can be made too (and some might be selected by default).
 
@@ -44,19 +44,19 @@ Other selections can be made too (and some might be selected by default).
 
 ## Files Installed with Dyalog
 
-The components used to support the .NET interface are:
+The components used to support the .NET Framework interface are:
 
 - The Bridge DLL – this is the interface library through which all calls between Dyalog and the .NET Framework are processed.
 - The DyalogProvider DLL – this DLL performs the initial processing of an APL source file.
 - The Dyalog .NET Compiler – this is written in Dyalog and packaged as an executable.
 - The DyalogNet DLL – a subsidiary library.
-- The Dyalog DLL – this is the engine that executes all APL code that is hosted by and called from another .NET application.
+- The Dyalog DLL – this is the engine that executes all APL code that is hosted by and called from another .NET Framework application.
 
-Different versions of each component are supplied  according to the target platform.
+Different versions of each component are supplied according to the target platform.
 
 For a [list of the files associated with each of these components](../windows-installation-and-configuration-guide/files-and-directories.md#files), see the _Dyalog for Microsoft Windows Installation and Configuration Guide_.
 
-The **[DYALOG]/Samples** directory contains several sub-directories relating to the .NET interface:
+The **[DYALOG]/Samples** directory contains several sub-directories relating to the .NET Framework interface:
 
 - **aplclasses** – a sub-directory that contains examples of .NET classes written in APL.
 - **bound_exe** – a sub-directory that contains APL source file examples.
@@ -66,12 +66,12 @@ The **[DYALOG]/Samples** directory contains several sub-directories relating to 
 
 ## Enabling the .NET Framework Interface
 
-The .NET Framework interface is enabled when the DYALOG_NETCORE configuration parameter is set to `0`; this is the default setting on Microsoft Windows (a setting of `1` enables the .NET interface).
+The .NET Framework interface is enabled when the [DYALOG_NETCORE](../windows-installation-and-configuration-guide/configuration-parameters/dyalog-netcore.md) configuration parameter is set to `0`; this is the default setting on Microsoft Windows (a setting of `1` enables the .NET interface).
 
 !!! Info "Information"
     The .NET Framework interface and .NET interface cannot be enabled simultaneously.
 
-For information on how to set [configuration parameters](../windows-installation-and-configuration-guide/configuration-parameters/configuration-parameters.md), see the _Dyalog for Microsoft Windows Installation and Configuration Guide_. To check the value of DYALOG_NETCORE, enter the following  when in a Session:
+[Configuration parameters](../windows-installation-and-configuration-guide/configuration-parameters/configuration-parameters.md) can be set in several ways. To check the value of DYALOG_NETCORE, enter the following when in a Session:
 ```apl
 +2⎕NQ'.' 'GetEnvironment' 'DYALOG_NETCORE'
 ```
@@ -87,7 +87,7 @@ VALUE ERROR: Undefined name: DateTime
 
 ```
 
-In this situation, ensure that the .NET Framework has been installed according to [Microsoft's .NET documentation](https://docs.microsoft.com/en-gb/dotnet/) and the .NET Framework interface has been enabled by setting DOTNET_NETCORE to `0` (see [Verifying the Installation](#verifying-the-installation)).
+In this situation, ensure that the .NET Framework has been installed according to [Microsoft's .NET documentation](https://docs.microsoft.com/en-gb/dotnet/) and the .NET Framework interface has been enabled by setting DYALOG_NETCORE to `0` (see [Enabling the .NET Framework Interface](#enabling-the-net-framework-interface)).
 
 If everything has been installed and enabled correctly, then the version of .NET Framework in use will be returned by the following statement:
 ```apl
