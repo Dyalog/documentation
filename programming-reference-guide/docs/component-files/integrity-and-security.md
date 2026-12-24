@@ -4,7 +4,7 @@ The structure of component files, the asynchronous nature of the buffering perfo
 
 When journaling is enabled with [`⎕FPROPS`](../../language-reference-guide/system-functions/fprops.md#journaling), files are updated using a journal which effectively prevents system or network failures from causing file damage.
 
-Checksums provide additional security, as they let [`⎕FCHK`](../../language-reference-guide/system-functions/fchk.md) find damaged components and repair the file. A repair replaces each component that it cannot recover with a special component, which signals `FILE COMPONENT DAMAGED` when it is read, as [Unrecovered Components](../../language-reference-guide/system-functions/fchk.md#unrecovered-components) describes.
+Checksums provide additional security, as they let [`⎕FCHK`](../../language-reference-guide/system-functions/fchk.md) find damaged components and repair the file. A repair replaces each component that it cannot recover with a [special component](../../language-reference-guide/system-functions/fchk.md#unrecovered-components), which signals `FILE COMPONENT DAMAGED` when it is read.
 
 Level 1 journaling protects a component file from damage caused by an abnormal termination of the APL process. This could occur if the process is deliberately or accidentally terminated by the user or by the Operating System, or by an error in Dyalog APL.
 
