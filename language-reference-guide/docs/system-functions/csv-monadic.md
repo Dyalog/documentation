@@ -132,11 +132,11 @@ Table: Variant options for importing with `⎕CSV` { #variantoptionsforcsv }
 
 |Name       |Meaning                                     |Default|
 |-----------|--------------------------------------------|-------|
+|`Invert`<br><small>principal</small>|The [internal format](#variant-option-invert) of the result: `0`, `1`, or `2`|`0`    |
 |`Decimal`    |The decimal mark in numeric fields, either `'.'` or `','` |`'.'`|
 |`DoubleQuote`|A Boolean that says whether (`1`) or not (`0`) [two consecutive quote characters](#variant-option-doublequote) within a quoted field represent a quote character|`1`    |
 |`EscapeChar` |The [escape character](#variant-option-escapechar): a character scalar, or an empty character vector, meaning that none is defined|`''`   |
 |`Fill`       |The number that replaces an empty field of [column type](#column-types) `3` or `5`, or a non-numeric field of column type `3`|`0`    |
-|`Invert`<br><small>principal</small>|The [internal format](#variant-option-invert) of the result: `0`, `1`, or `2`|`0`    |
 |`QuoteChar`  |The [field quote character](#variant-option-quotechar): a character scalar, or an empty character vector, meaning that none is defined|`"`    |
 |`Ragged`     |A Boolean that says whether records can have [varying numbers of fields](#variant-option-ragged)|`0`    |
 |`Records`    |The maximum number of records to process, or `0` for no limit|`0`    |
