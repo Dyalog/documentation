@@ -24,7 +24,7 @@ This function encodes characters as integers in UTF-8, UTF-16, or UTF-32, and de
 
 ## Left Argument
 
-`X` is the name of an encoding, `'UTF-8'`, `'UTF-16'`, or `'UTF-32'`, in upper case. It can also be a 2-item vector of the name and the [range](#integer-ranges) of the integers, `0` or `83`. Any other value signals `DOMAIN ERROR`.
+`X` is the name of an encoding, `'UTF-8'`, `'UTF-16'`, or `'UTF-32'`, in uppercase. It can also be a 2-item vector of the name and the [range](#integer-ranges) of the integers, `0` or `83`. Any other value signals `DOMAIN ERROR`.
 
 |`X`|Integers|
 |---|--------|
