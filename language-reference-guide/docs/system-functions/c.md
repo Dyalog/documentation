@@ -5,7 +5,7 @@ search:
 
 # <span>Case Convert</span> `R←{X}⎕C Y`{{key}}
 
-`⎕C` maps the characters in `Y` to upper case or lower case, or folds them for case-insensitive comparison.
+`⎕C` maps the characters in `Y` to uppercase or lowercase, or folds them for case-insensitive comparison.
 
 <h2 class="example">Examples</h2>
 
@@ -28,8 +28,8 @@ search:
 
 `X` is optional, and is one of:
 
-- `1` – characters are [mapped](#mapping) to upper case.
-- `¯1` – characters are [mapped](#mapping) to lower case.
+- `1` – characters are [mapped](#mapping) to uppercase.
+- `¯1` – characters are [mapped](#mapping) to lowercase.
 - `¯3` – characters are [folded](#folding) for case-insensitive comparison (default).
 
 Any other value signals `DOMAIN ERROR`.
@@ -56,18 +56,18 @@ Pete
 
 ## Mapping
 
-Mapping converts characters to upper case or to lower case. A character that has no case, or that is already in that case, is left as it is, and so is a character for which Unicode gives no simple conversion to that case.
+Mapping converts characters to uppercase or to lowercase. A character that has no case, or that is already in that case, is left as it is, and so is a character for which Unicode gives no simple conversion to that case.
 
 <h3 class="example">Examples</h3>
 
-The full upper case of `ß` is `SS`, but `ß` has no simple upper case:
+The full uppercase form of `ß` is `SS`, but `ß` has no simple uppercase form:
 
 ```apl
       1 ⎕C 'Straße'
 STRAßE
 ```
 
-Mapping does not depend on the language. In Turkish, `ı` and `i` are different letters, whose upper cases are `I` and `İ`, but `⎕C` maps both to `I`, and both `I` and `İ` to `i`:
+Mapping does not depend on the language. In Turkish, `ı` and `i` are different letters, whose uppercase forms are `I` and `İ`, but `⎕C` maps both to `I`, and both `I` and `İ` to `i`:
 
 ```apl
       1 ⎕C 'ıi'
@@ -76,7 +76,7 @@ II
 ii
 ```
 
-Mapping does not depend on the characters around it either. Greek writes lower-case sigma as `ς` at the end of a word and as `σ` elsewhere, but `⎕C` maps `Σ` to `σ` wherever it is:
+Mapping does not depend on the characters around it either. Greek writes lowercase sigma as `ς` at the end of a word and as `σ` elsewhere, but `⎕C` maps `Σ` to `σ` wherever it is:
 
 ```apl
       1 ⎕C 'ίσως'
@@ -87,11 +87,11 @@ Mapping does not depend on the characters around it either. Greek writes lower-c
 
 ## Folding
 
-Folding converts characters to a form in which they can be compared without regard to case. For most characters, it is the same as mapping them to lower case, but it also converts characters that differ only in how they are written to the same character. The [Unicode FAQ on case mappings](https://unicode.org/faq/casemap_charprop.html) explains the difference between case folding and case mapping.
+Folding converts characters to a form in which they can be compared without regard to case. For most characters, it is the same as mapping them to lowercase, but it also converts characters that differ only in how they are written to the same character. The [Unicode FAQ on case mappings](https://unicode.org/faq/casemap_charprop.html) explains the difference between case folding and case mapping.
 
 <h3 class="example">Examples</h3>
 
-Mapping `ίσως` to lower case leaves both of its sigmas as they are, while folding converts both to `σ`:
+Mapping `ίσως` to lowercase leaves both of its sigmas as they are, while folding converts both to `σ`:
 
 ```apl
       ¯1 ⎕C 'ίσως'
