@@ -25,16 +25,19 @@ This function reports or sets the properties of a component file. `⎕FPROPS` re
 |A two-element vector of an identifier and a value|Sets the property to the value|
 |A vector of two-element vectors of an identifier and a value|Sets each property to its value|
 
-The identifiers are upper-case letters:
+The identifiers are uppercase letters:
 
 |Identifier|Property|Values|
 |----------|--------|------|
-|`S`|Span, which cannot be set|`32` for a small-span (32-bit) file, or `64` for a large-span (64-bit) file|
+|`S`|Span, which cannot be set|`32` for a small-span file, or `64` for a large-span file|
 |`E`|Byte order, which cannot be set|`0` for little-endian, or `1` for big-endian|
 |`U`|[Unicode](#unicode)|`0` or `1`|
 |`J`|[Journaling level](#journaling)|`0`, `1`, `2`, or `3`|
 |`C`|[Checksums](#checksums)|`0` or `1`|
 |`Z`|[Compression](#compression)|`0` or `1`|
+
+!!! Hint "Hints and Recommendations"
+    Each identifier is the first letter of its property: `S` for span, `E` for endianness (the byte order), `U` for Unicode, `J` for journaling, `C` for checksums, and `Z` for zipping (compression).
 
 Small-span files are read-only, and [`⎕FCOPY`](fcopy.md) can convert them to large-span files. The [variant options](fcreate.md#variant-options) of [`⎕FCREATE`](fcreate.md) set the properties of a new file, and give their defaults.
 
@@ -94,7 +97,7 @@ Setting `C` to `1` for a file that already has components gives a checksum to ea
 
 ## Compression
 
-While `Z` is `1`, components are compressed with the LZ4 algorithm as they are written. LZ4 is fast, and compresses moderately. Only components are compressed, not the access matrix or other information about the file.
+While `Z` is `1`, components are compressed with the LZ4 algorithm as they are written. LZ4 is fast, and compresses moderately. Only components are compressed, not the access matrix or other information in the file.
 
 Changing `Z` does not change the components that are already in the file. This means that a file can have both compressed and uncompressed components, and reading a component decompresses it if necessary. The `Z` property can be set while the file is tied with [`⎕FSTIE`](fstie.md).
 

@@ -5,7 +5,7 @@ search:
 
 # <span>Check/Repair Component File</span> `R←{X}⎕FCHK Y`{{key}}
 
-This function checks a component file for damage, and can repair it, for example after the APL process or the operating system has ended abnormally. `⎕FCHK` is not subject to access control.
+This function checks a component file for damage, and can repair it, for example after an abnormal shutdown of the APL process or the operating system. `⎕FCHK` is not subject to access control.
 
 <h2 class="example">Example</h2>
 
@@ -21,15 +21,9 @@ An empty result means that the file is not damaged:
 
 ## Left Argument
 
-`X` is an alternative to the [variant options](#variant-options), as a character vector or a vector of character vectors, in upper or lower case:
+`X` is optional, and specifies [variant options](#variant-options) as a character vector or a vector of character vectors. The [`⍠`](../primitive-operators/variant.md) operator is the recommended way to set these options; `X` is retained for backwards compatibility.
 
-|`X`|Variant option|
-|---|--------------|
-|`'force'`|`('Force' 1)`|
-|`'repair'`|`('Repair' 1)`|
-|`'rebuild'`|`('Task' 'Rebuild')`|
-
-Dyalog Ltd recommends using the variant options.
+Each item of `X` sets a variant option. `'repair'` sets [`Repair`](#variant-option-repair) to `1`, `'force'` sets [`Force`](#variant-option-force) to `1`, and `'rebuild'` sets [`Task`](#variant-option-task) to `'Rebuild'`. The items are case-insensitive.
 
 ## Right Argument
 
@@ -44,7 +38,7 @@ The user needs write access to the file under the operating system, even to chec
 
 ## Result
 
-`R` is an integer vector of the numbers of the damaged components. After a [repair](#variant-option-repair), `R` is the numbers of the components that the repair could not recover, which [Unrecovered Components](#unrecovered-components) describes. If there are none, `R` is empty.
+`R` is an integer vector of the numbers of the damaged components. After a [repair](#variant-option-repair), `R` is the numbers of [the components that the repair could not recover](#unrecovered-components). If there are none, `R` is empty.
 
 `R` can also include these numbers for damage to other parts of the file:
 
@@ -54,19 +48,28 @@ The user needs write access to the file under the operating system, even to chec
 |`¯1`|Free-block tree|
 |`¯2`|Component index tree|
 
-Other negative numbers are for damage to other information about the file.
+Other negative numbers are for damage to other information in the file.
 
 ## Variant Options
 
-`⎕FCHK` supports three variant options, `Task`, `Repair`, and `Force`, specified using the _variant_ operator [`⍠`](../primitive-operators/variant.md), summarised in [](#variantoptionsforfchk), and described in detail beneath it. The principal option is `Repair`.
+`⎕FCHK` supports three variant options, `Repair`, `Task`, and `Force`, specified using the _variant_ operator [`⍠`](../primitive-operators/variant.md), summarised in [](#variantoptionsforfchk), and described in detail beneath it. The principal option is `Repair`.
 
 Table: Variant options for `⎕FCHK` { #variantoptionsforfchk }
 
-|Variant Option|Valid Values|Default|Effect|
-|---|---|---|---|
-|[`Task`](#variant-option-task)|`'Scan'` or `'Rebuild'`|`'Scan'`|Whether to check the file, or rebuild it|
-|[`Repair`](#variant-option-repair)<br><small>principal</small>|`0` or `1`|`0`|Whether a damaged file is repaired|
-|[`Force`](#variant-option-force)|`0` or `1`|`0`|Whether to check a file that appears to have been untied properly|
+|Variant Option|Value|Effect|
+|---|:---:|---|
+|[`Repair`](#variant-option-repair)<br><small>principal</small>|`0`<br><small>(default)</small>|A damaged file is not repaired|
+|_-  -_|`1`|A damaged file is repaired|
+|[`Task`](#variant-option-task)|`'Scan'`<br><small>(default)</small>|The file is checked, and repaired if `Repair` is `1`|
+|_-  -_|`'Rebuild'`|The indexes of the file are rebuilt|
+|[`Force`](#variant-option-force)|`0`<br><small>(default)</small>|A file with journaling level `3` that appears to have been untied properly is not checked|
+|_-  -_|`1`|The file is checked, whatever its journaling level|
+
+### Variant Option: `Repair`
+
+The `Repair` variant option (a Boolean) specifies whether a damaged file is repaired. The default is `0`.
+
+A repair recovers only components that have checksums. If the [`C` property](fprops.md#checksums) of the file is `0`, `DOMAIN ERROR` is signalled. After a failure of the operating system, whether the repair recovers every component depends on the [journaling level](fprops.md#journaling) of the file.
 
 ### Variant Option: `Task`
 
@@ -76,12 +79,6 @@ The `Task` variant option specifies what `⎕FCHK` does:
 - `'Rebuild'` – rebuilds the indexes of the file, whether it is damaged or not, and recovers all the components that it can.
 
 The default is `'Scan'`. The `Repair` and [`Force`](#variant-option-force) variant options apply only if `Task` is `'Scan'`. If the [`C` property](fprops.md#checksums) of the file is `0`, a rebuild signals `DOMAIN ERROR`, as a repair does.
-
-### Variant Option: `Repair`
-
-The `Repair` variant option (a Boolean) specifies whether a damaged file is repaired. The default is `0`.
-
-A repair recovers only components that have checksums. If the [`C` property](fprops.md#checksums) of the file is `0`, `DOMAIN ERROR` is signalled. After a failure of the operating system, whether the repair recovers every component depends on the [journaling level](fprops.md#journaling) of the file.
 
 ### Variant Option: `Force`
 
