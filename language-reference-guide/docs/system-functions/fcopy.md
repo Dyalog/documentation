@@ -66,8 +66,8 @@ Table: Variant options for `⎕FCOPY` { #variantoptionsforfcopy }
 |---|:---:|---|
 |[Principal option](#principal-option)|`1`, `2`, or `3`|`J` is the value, and `C` is `1`|
 |[`J`](#variant-option-j)|`0`|No journaling|
-|_-  -_|`1`|Journaling level `1`|
-|_-  -_|`2`|Journaling level `2`|
+|   |`1`|Journaling level `1`|
+|   |`2`|Journaling level `2`|
 |_-  -_|`3`|Journaling level `3`|
 |[`C`](#variant-option-c)|`0`|No checksums|
 |_-  -_|`1`<br><small>(default)</small>|Checksums|
