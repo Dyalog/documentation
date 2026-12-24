@@ -96,7 +96,7 @@ Table: Variant options for `⎕XML` { #variantoptionsforxml }
 |Variant Option|Value|Effect|
 |---|:---:|---|
 |[`Whitespace`](#variant-option-whitespace)|`'Strip'`<br><small>(default)</small>|Leading and trailing whitespace sequences are removed; remaining whitespace sequences are replaced by a single space|
-|_-  -_|`'Trim'`|Leading and trailing whitespace sequences are removed; all remaining whitespace sequences are handled as for `'Preserve'`|
+|   |`'Trim'`|Leading and trailing whitespace sequences are removed; all remaining whitespace sequences are handled as for `'Preserve'`|
 |_-  -_|`'Preserve'`|Whitespace is preserved as given, except that line endings are represented by Linefeed (`⎕UCS 10`)|
 |[`Markup`](#variant-option-markup)|`'Strip'`<br><small>(default)</small>|Markup data is not included in `R`|
 |_-  -_|`'Preserve'`|Markup text appears in `R`, without the leading `<` and trailing `>` of the tag, in the second column|

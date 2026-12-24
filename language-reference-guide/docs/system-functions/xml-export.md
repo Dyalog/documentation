@@ -65,7 +65,7 @@ Table: Variant options for `⎕XML` { #variantoptionsforxml }
 |Variant Option|Value|Effect|
 |---|:---:|---|
 |[`Whitespace`](#variant-option-whitespace)|`'Strip'`<br><small>(default)</small>|Leading and trailing whitespace sequences are removed; remaining whitespace sequences within the data are replaced by a single space. `R` is formatted and indented to show the data structure|
-|_-  -_|`'Trim'`|Synonymous with `'Strip'`|
+|   |`'Trim'`|Synonymous with `'Strip'`|
 |_-  -_|`'Preserve'`|Whitespace in the data is preserved as given, except that line endings are represented by Linefeed (`⎕UCS 10`). `R` has no formatting or indentation other than that contained within the data|
 |[`UnknownEntity`](#variant-option-unknownentity)|`'Replace'`<br><small>(default)</small>|Esc (`⎕UCS 27`) in data is rejected|
 |_-  -_|`'Preserve'`|Esc (`⎕UCS 27`) in data is replaced by `&`|
