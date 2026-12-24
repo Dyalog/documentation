@@ -11,9 +11,8 @@ This function reports the access matrix of a component file. `⎕FRDAC` requires
 
 ```apl
       'sales' ⎕FCREATE 1
-      M←[   0  1  0
-         1001 ¯1 42]
-      M ⎕FSTAC 1
+      [   0  1  0
+       1001 ¯1 42] ⎕FSTAC 1
       ⎕FRDAC 1
    0  1  0
 1001 ¯1 42
@@ -30,7 +29,15 @@ This function reports the access matrix of a component file. `⎕FRDAC` requires
 
 ## Result
 
-`R` is the access matrix, a simple integer matrix with three columns, as the [left argument](fstac.md#left-argument) of [`⎕FSTAC`](fstac.md) describes. A file whose access matrix has not been set has one with no rows.
+`R` is the access matrix, a simple integer matrix with three columns. Each row allows a user, or all users, to perform a set of operations after tying the file with a passnumber:
+
+|Column|Content|
+|------|-------|
+|`R[;1]`|The [user number](../../programming-reference-guide/component-files/component-files.md#user-number), or `0` for all users|
+|`R[;2]`|The [permission code](../../programming-reference-guide/component-files/component-files.md#permission-code) of the operations, or `¯1` for all operations|
+|`R[;3]`|The passnumber, or `0` for none|
+
+A file whose access matrix has not been set with [`⎕FSTAC`](fstac.md) has one with no rows.
 
 <h3 class="example">Example</h3>
 

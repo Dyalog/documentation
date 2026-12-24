@@ -7,6 +7,9 @@ search:
 
 This function holds component files and external variables, so that processes that hold a file before they update it make their updates one at a time. `⎕FHOLD` requires [access code](../../programming-reference-guide/component-files/component-files.md#permission-code) 2048 for each component file.
 
+!!! Info "Information"
+    External variables have been deprecated, and are scheduled for removal in a future release. Dyalog Ltd recommends using [`⎕MAP`](map.md) or [component files](../../programming-reference-guide/introduction/component-files.md) instead. Support for external variables is enabled by default. Setting the [`DYALOG_EXTVAR_SUPPORTED`](../../windows-installation-and-configuration-guide/configuration-parameters/dyalog-extvar-supported.md) configuration parameter to `0` disables it, and `⎕XT` then signals `SYNTAX ERROR`. The [Release Notes](../../release-notes/announcements/deprecated-functionality.md) describe how to find uses of external variables in existing code.
+
 Each call first releases all the holds that the process has, including those on files and variables that `Y` does not name. `⎕FHOLD` then waits until no other process holds any of the files and variables that `Y` names, and holds them all.
 
 A hold makes only other calls to `⎕FHOLD` wait, and does not stop another process from reading or writing a held file. This means that a hold protects updates only between processes that all call `⎕FHOLD` first.
@@ -68,7 +71,7 @@ This function makes the deposit only if no other process holds the file:
 
 Only the two-row form can give passnumbers, which a file tied with a passnumber needs. For example, `⎕FHOLD 5 42` holds the files with tie numbers `5` and `42`, not the file with tie number `5` and passnumber `42`.
 
-The names in `Y` are those of external variables, not those of their files. A hold on an external variable holds its file. This means that a process that has associated another name with the same file waits too. External variables are deprecated.
+The names in `Y` are those of external variables, not those of their files. A hold on an external variable holds its file. This means that a process that has associated another name with the same file waits too.
 
 If a tie number is not in use, or a name is not that of an external variable, `FILE TIE ERROR` is signalled.
 

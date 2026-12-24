@@ -33,9 +33,8 @@ Each element must be in the range `¯2147483648` to `2147483647`. A matrix with 
 With this access matrix, every user can tie the file with [`⎕FSTIE`](fstie.md) and read its components, and user 1001 can perform all operations after tying the file with passnumber 42:
 
 ```apl
-      M←[   0  1  0
-         1001 ¯1 42]
-      M ⎕FSTAC 1
+      [   0  1  0
+       1001 ¯1 42] ⎕FSTAC 1
       ⎕FRDAC 1
    0  1  0
 1001 ¯1 42
