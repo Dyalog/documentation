@@ -46,7 +46,7 @@ The following validations are performed on the data in the array:
 
 `X` is optional, and specifies [variant options](#variant-options) as a set of option/value pairs, each a character vector. `X` can be a 2-element vector, or a vector of 2-element character vectors. The [`⍠`](../primitive-operators/variant.md) operator is the recommended way to set these options; `X` is retained for backwards compatibility.
 
-An option name or value is spelled differently from its `⍠` form. It is in lower case throughout, with a dash before a capital that is not the first letter. `UnknownEntity` is, therefore, `unknown-entity`, and `Preserve` is `preserve`. The names and values are case-sensitive either way.
+An option name or value is spelled differently from its `⍠` form. It is in lowercase throughout, with a dash before a capital that is not the first letter. `UnknownEntity` is, therefore, `unknown-entity`, and `Preserve` is `preserve`. The names and values are case-sensitive either way.
 
 ## Result
 
@@ -65,7 +65,7 @@ Table: Variant options for `⎕XML` { #variantoptionsforxml }
 |Variant Option|Value|Effect|
 |---|:---:|---|
 |[`Whitespace`](#variant-option-whitespace)|`'Strip'`<br><small>(default)</small>|Leading and trailing whitespace sequences are removed; remaining whitespace sequences within the data are replaced by a single space. `R` is formatted and indented to show the data structure|
-||`'Trim'`|Synonymous with `'Strip'`|
+|_-  -_|`'Trim'`|Synonymous with `'Strip'`|
 |_-  -_|`'Preserve'`|Whitespace in the data is preserved as given, except that line endings are represented by Linefeed (`⎕UCS 10`). `R` has no formatting or indentation other than that contained within the data|
 |[`UnknownEntity`](#variant-option-unknownentity)|`'Replace'`<br><small>(default)</small>|Esc (`⎕UCS 27`) in data is rejected|
 |_-  -_|`'Preserve'`|Esc (`⎕UCS 27`) in data is replaced by `&`|

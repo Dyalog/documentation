@@ -29,7 +29,7 @@ This function converts XML text to an APL array. To convert an APL array to XML 
 
 `X` is optional, and specifies [variant options](#variant-options) as a set of option/value pairs, each a character vector. `X` can be a 2-element vector, or a vector of 2-element character vectors. The [`⍠`](../primitive-operators/variant.md) operator is the recommended way to set these options; `X` is retained for backwards compatibility.
 
-An option name or value is spelled differently from its `⍠` form. It is in lower case throughout, with a dash before a capital that is not the first letter. `UnknownEntity` is, therefore, `unknown-entity`, and `Preserve` is `preserve`. The names and values are case-sensitive either way.
+An option name or value is spelled differently from its `⍠` form. It is in lowercase throughout, with a dash before a capital that is not the first letter. `UnknownEntity` is, therefore, `unknown-entity`, and `Preserve` is `preserve`. The names and values are case-sensitive either way.
 
 ## Result
 
@@ -96,7 +96,7 @@ Table: Variant options for `⎕XML` { #variantoptionsforxml }
 |Variant Option|Value|Effect|
 |---|:---:|---|
 |[`Whitespace`](#variant-option-whitespace)|`'Strip'`<br><small>(default)</small>|Leading and trailing whitespace sequences are removed; remaining whitespace sequences are replaced by a single space|
-||`'Trim'`|Leading and trailing whitespace sequences are removed; all remaining whitespace sequences are handled as for `'Preserve'`|
+|_-  -_|`'Trim'`|Leading and trailing whitespace sequences are removed; all remaining whitespace sequences are handled as for `'Preserve'`|
 |_-  -_|`'Preserve'`|Whitespace is preserved as given, except that line endings are represented by Linefeed (`⎕UCS 10`)|
 |[`Markup`](#variant-option-markup)|`'Strip'`<br><small>(default)</small>|Markup data is not included in `R`|
 |_-  -_|`'Preserve'`|Markup text appears in `R`, without the leading `<` and trailing `>` of the tag, in the second column|
