@@ -3,27 +3,50 @@ search:
   boost: 2
 ---
 
-# <span>File Erase</span> `{R}←X ⎕FERASE Y`{{key}}
+# <span>Erase Component File</span> `{R}←X ⎕FERASE Y`{{key}}
 
-## Access code 4
+This function erases a component file and unties it. `⎕FERASE` requires [access code](../../programming-reference-guide/component-files/component-files.md#permission-code) 4.
 
-`Y` must be a simple integer scalar or 1 or 2 element vector containing the file tie number followed by an optional passnumber.  If the passnumber is omitted it is assumed to be zero.  `X` must be a character scalar or vector containing the name of the file associated with the tie number `Y`.  This name must be identical with the name used to tie the file (except that the directory delimiters `/` and `\` are treated as being the same) and the file must be exclusively tied.  The file named in `X` is erased and untied.
+<h2 class="example">Example</h2>
 
-The [shy](../../programming-reference-guide/introduction/results.md#shy-results) result of `⎕FERASE` is the tie number of the erased file.
-
-<h1 class="example">Examples</h1>
 ```apl
-
-      'SALES'⎕FERASE 'SALES' ⎕FTIE 0
-
-      './temp' ⎕FCREATE 1
+      'temp' ⎕FCREATE 1
       'temp' ⎕FERASE 1
-FILE NAME ERROR
-      'temp'⎕FERASE 1
-      
-      ⎕←'.\temp'⎕FERASE 1 ⍝ Works with / or \
-1
+      ⎕NEXISTS 'temp.dcf'
+0
 ```
+
+## Left Argument
+
+`X` is the name that was used to tie the file, as [`⎕FNAMES`](fnames.md) reports it, as a character scalar or vector. Any other name signals `FILE NAME ERROR`, even one that refers to the same file. Under Microsoft Windows, the directory separators `/` and `\` are treated as the same.
+
+<h3 class="example">Example</h3>
+
+```apl
+      'temp' ⎕FCREATE 1
+      'temp.dcf' ⎕FERASE 1
+FILE NAME ERROR: temp.dcf: File name mismatch
+      'temp.dcf'⎕FERASE 1
+                ∧
+```
+
+## Right Argument
+
+`Y` is a simple integer scalar or vector:
+
+|Element|Content|
+|-------|-------|
+|`⊃Y`|The [tie number](../../programming-reference-guide/component-files/component-files.md#tie-numbers) of the file|
+|`2⊃Y` (optional)|The [passnumber](../../programming-reference-guide/component-files/component-files.md#file-access-control); the default is `0`|
+
+The file must be tied [exclusively](ftie.md), or `FILE ACCESS ERROR` is signalled.
+
+## Result
+
+`R` is the tie number of the file, and is [shy](../../programming-reference-guide/introduction/results.md#shy-results).
+
+!!! Hint "Hints and Recommendations"
+    `X ⎕FERASE X ⎕FTIE 0` erases a component file that is not tied, because [`⎕FTIE`](ftie.md) with a tie number of `0` returns the tie number that it allocates. [`⎕NDELETE`](ndelete.md) can delete several files that are not tied at once, given their names with extensions.
 
 <!-- Hidden search keywords -->
 <div style="display: none;">

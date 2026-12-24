@@ -46,34 +46,34 @@ search:
 |[`⎕EX`](../ex.md)     |Expunge objects         |Monadic function|
 |[`⎕EXCEPTION`](../exception.md)|Reports the most recent Microsoft .NET Exception|Reference|
 |[`⎕EXPORT`](../export.md)|Export objects       |Ambivalent function|
-|[`⎕FAPPEND`](../fappend.md) |Append a component to File |Dyadic function|
+|[`⎕FAPPEND`](../fappend.md) |Append Component to File   |Dyadic function|
 |[`⎕FAVAIL`](../favail.md)  |File system Availability   |Constant|
 |[`⎕FCHK`](../fchk.md)    |File Check and Repair      |Ambivalent function|
-|[`⎕FCOPY`](../fcopy.md)   |Copy a File                |Dyadic function|
-|[`⎕FCREATE`](../fcreate.md) |Create a File              |Dyadic function|
-|[`⎕FDROP`](../fdrop.md)   |Drop a block of components |Dyadic function|
-|[`⎕FERASE`](../ferase.md)  |Erase a File               |Dyadic function|
-|[`⎕FHIST`](../fhist.md)   |File History               |Monadic function|
+|[`⎕FCOPY`](../fcopy.md)   |Copy Component File        |Dyadic function|
+|[`⎕FCREATE`](../fcreate.md) |Create Component File      |Dyadic function|
+|[`⎕FDROP`](../fdrop.md)   |Drop Components            |Monadic function|
+|[`⎕FERASE`](../ferase.md)  |Erase Component File       |Dyadic function|
+|[`⎕FHIST`](../fhist.md)   |Component File History     |Monadic function|
 |[`⎕FHOLD`](../fhold.md)   |File Hold                  |Ambivalent function|
 |[`⎕FIX`](../fix.md)      |Fix           |Ambivalent function|
-|[`⎕FLIB`](../flib.md)    |List File Library          |Monadic function|
+|[`⎕FLIB`](../flib.md)    |List Component Files       |Monadic function|
 |[`⎕FMT`](../format-dyadic.md)  |Format array                               |Dyadic function|
 |[`⎕FMT`](../format-monadic.md)  |Resolve display                           |Monadic function|
-|[`⎕FNAMES`](../fnames.md)  |Names of tied Files        |Constant|
-|[`⎕FNUMS`](../fnums.md)   |Tie Numbers of tied Files  |Constant|
+|[`⎕FNAMES`](../fnames.md)  |Tied Component File Names  |Constant|
+|[`⎕FNUMS`](../fnums.md)   |Component File Tie Numbers |Constant|
 |[`⎕FPROPS`](../fprops.md)  |File Properties            |Dyadic function|
 |[`⎕FR`](../fr.md) |Floating-Point Representation|Variable|
 |[`⎕FRDAC`](../frdac.md)   |Read File Access matrix    |Monadic function|
 |[`⎕FRDCI`](../frdci.md)   |Read Component Information |Monadic function|
-|[`⎕FREAD`](../fread.md)   |Read a component from File |Monadic function|
-|[`⎕FRENAME`](../frename.md) |Rename a File              |Dyadic function|
-|[`⎕FREPLACE`](../freplace.md)|Replace a component on File|Dyadic function|
+|[`⎕FREAD`](../fread.md)   |Read Component             |Monadic function|
+|[`⎕FRENAME`](../frename.md) |Rename Component File      |Dyadic function|
+|[`⎕FREPLACE`](../freplace.md)|Replace Component          |Dyadic function|
 |[`⎕FRESIZE`](../fresize.md) |File Resize                |Ambivalent function|
-|[`⎕FSIZE`](../fsize.md)   |File Size                  |Monadic function|
+|[`⎕FSIZE`](../fsize.md)   |Component File Size        |Monadic function|
 |[`⎕FSTAC`](../fstac.md)   |Set File Access matrix     |Dyadic function|
-|[`⎕FSTIE`](../fstie.md)   |Share-Tie a File           |Dyadic function|
-|[`⎕FTIE`](../ftie.md)    |Tie a File exclusively     |Dyadic function|
-|[`⎕FUNTIE`](../funtie.md)  |Untie Files                |Monadic function|
+|[`⎕FSTIE`](../fstie.md)   |Share-Tie Component File   |Dyadic function|
+|[`⎕FTIE`](../ftie.md)    |Exclusive-Tie Component File|Dyadic function|
+|[`⎕FUNTIE`](../funtie.md)  |Untie Component Files      |Monadic function|
 |[`⎕FX`](../fx.md)     |Fix definition          |Monadic function|
 |[`⎕INSTANCES`](../instances.md)|Instances|Monadic function|
 |[`⎕IO`](../io.md) |Index Origin                 |Variable|
