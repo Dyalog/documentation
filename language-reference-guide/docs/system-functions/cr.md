@@ -15,8 +15,8 @@ If `Y` is a name of a defined function or operator, `R` is a simple character ma
 [1]  R←(+/X)÷⍴X
 [2]  ∇
       +F←⎕CR'MEAN'
-R←MEAN X    ⍝ Arithmetic mean
-R←(+/X)÷⍴X
+ R←MEAN X    ⍝ Arithmetic mean
+ R←(+/X)÷⍴X
  
       ⍴F
 2 30
@@ -69,11 +69,11 @@ If `Y` is a name assigned to a derived function, `R` is a vector whose elements 
       ⍴F
 3
       ]Display F
-.→----------.
-| .→--.     |
-| |2 2| ∘ ⍴ |
-| '~--' - - |
-'∊----------'
+┌→──────────┐
+│ ┌→──┐     │
+│ │2 2│ ∘ ⍴ │
+│ └~──┘ - - │
+└∊──────────┘
 ```
 
 If `Y` is a name assigned to a defined function, `R` is the `⎕CR` of the defined function.  In particular, the name that appears in the function header is the name of the original defined function, not the assigned name `Y`.

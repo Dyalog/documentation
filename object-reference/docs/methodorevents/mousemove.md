@@ -1,6 +1,6 @@
 # <span>MouseMove</span> <span>Event 3</span>
 
-If enabled, this event is reported when the user moves the mouse. The event message reported as the result of [`⎕DQ`](../../../language-reference-guide/system-functions/dq), or supplied as the right argument to your callback function, is a 6-element vector as follows :
+If enabled, this event is reported when the user moves the mouse. The event message reported as the result of [`⎕DQ`](../../language-reference-guide/system-functions/dq.md), or supplied as the right argument to your callback function, is a 6-element vector as follows :
 
 |-----|-----------|---------------------------------------------------------------------------|
 |`[1]`|Object     |ref or character vector                                                    |
@@ -12,7 +12,7 @@ If enabled, this event is reported when the user moves the mouse. The event mess
 
 In a graphical object ([Circle](../objects/circle.md), [Ellipse](../objects/ellipse.md), [Image](../objects/image.md), [Marker](../objects/marker.md), [Poly](../objects/poly.md) and [Rect](../objects/rect.md)), the position of the mouse is reported relative to the top-left corner of its bounding rectangle.
 
-Note that rapid movement of the mouse will not necessarily cause an overwhelming number of MouseMove events to be reported, as several small movements are automatically combined into one large one.
+Rapid movement of the mouse does not necessarily cause an overwhelming number of MouseMove events to be reported, as several small movements are automatically combined into one large one.
 
 ## Application
 

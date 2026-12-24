@@ -32,19 +32,17 @@ Table: Implicit arguments { #implicitargs }
 |------|-----------------|-----------------------|
 |`⎕CT`, `⎕DCT`| [`⌈`](ceiling.md) [`⌊`](floor.md) [`∪`](unique.md) [`≠`](unique-mask.md) |[`~`](without.md) [`<`](less-than.md) [`≤`](less-than-or-equal-to.md) [`=`](equal-to.md) [`≥`](greater-than-or-equal-to.md) [`>`](greater-than.md) [`≠`](not-equal-to.md) [`≡`](match.md) [`≢`](not-match.md) [`⍳`](index-of.md) [`∊`](membership.md) [`∪`](union.md) [`∩`](intersection.md) [`⍷`](find.md) [`|`](magnitude.md) [`∨`](greatest-common-divisor-or.md) [`∧`](lowest-common-multiple-and.md)|
 |`⎕DIV`       | [`÷`](reciprocal.md)        | [`÷`](divide.md)|
-|`⎕FR`<sup>1</sup>  | [`÷`](reciprocal.md) [`*`](exponential.md) [`⍟`](natural-logarithm.md) [`!`](factorial.md) [`○`](pi-times.md) [`⌹`](matrix-inverse.md)| [`+`](plus.md) [`-`](minus.md) [`×`](times.md) [`÷`](divide.md) [`*`](power.md) [`⍟`](logarithm.md) [`|`](magnitude.md) [`!`](binomial.md) [`○`](circular-functions.md) [`∨`](greatest-common-divisor-or.md) [`∧`](lowest-common-multiple-and.md) [`⊥`](decode.md) [`⊤`](encode.md) [`⌹`](matrix-divide.md)|
-|`⎕FR`<sup>2</sup>  | [`⌈`](ceiling.md) [`⌊`](floor.md) [`∪`](unique.md)| [`~`](without.md) [`<`](less-than.md) [`≤`](less-than-or-equal-to.md) [`=`](equal-to.md) [`≥`](greater-than-or-equal-to.md) [`>`](greater-than.md) [`≠`](not-equal-to.md) [`≡`](match.md) [`≢`](not-match.md) [`⍳`](index-of.md) [`∊`](membership.md) [`∪`](union.md) [`∩`](intersection.md) [`⍷`](find.md)|
-|`⎕FR`<sup>3</sup>  | [`⍒`](grade-down.md) [`⍋`](grade-up.md)| [`⌈`](maximum.md) [`⌊`](minimum.md) [`⍒`](dyadic-grade-down.md) [`⍋`](dyadic-grade-up.md) [`⍸`](interval-index.md)|
+|`⎕FR`[^1]  | [`÷`](reciprocal.md) [`*`](exponential.md) [`⍟`](natural-logarithm.md) [`!`](factorial.md) [`○`](pi-times.md) [`⌹`](matrix-inverse.md)| [`+`](plus.md) [`-`](minus.md) [`×`](times.md) [`÷`](divide.md) [`*`](power.md) [`⍟`](logarithm.md) [`|`](magnitude.md) [`!`](binomial.md) [`○`](circular-functions.md) [`∨`](greatest-common-divisor-or.md) [`∧`](lowest-common-multiple-and.md) [`⊥`](decode.md) [`⊤`](encode.md) [`⌹`](matrix-divide.md)|
+|`⎕FR`[^2]  | [`⌈`](ceiling.md) [`⌊`](floor.md) [`∪`](unique.md)| [`~`](without.md) [`<`](less-than.md) [`≤`](less-than-or-equal-to.md) [`=`](equal-to.md) [`≥`](greater-than-or-equal-to.md) [`>`](greater-than.md) [`≠`](not-equal-to.md) [`≡`](match.md) [`≢`](not-match.md) [`⍳`](index-of.md) [`∊`](membership.md) [`∪`](union.md) [`∩`](intersection.md) [`⍷`](find.md)|
+|`⎕FR`[^3]  | [`⍒`](grade-down.md) [`⍋`](grade-up.md)| [`⌈`](maximum.md) [`⌊`](minimum.md) [`⍒`](dyadic-grade-down.md) [`⍋`](dyadic-grade-up.md) [`⍸`](interval-index.md)|
 |`⎕IO`        | [`⍳`](index-generator.md) [`?`](roll.md) [`⍒`](grade-down.md) [`⍋`](grade-up.md) [`⍸`](where.md)| [`⍳`](index-of.md) [`?`](deal.md) [`⍒`](dyadic-grade-down.md) [`⍋`](dyadic-grade-up.md) [`⍉`](dyadic-transpose.md) [`⊃`](pick.md) [`⌷`](index-function/index.md) [`⍸`](interval-index.md)|
 |`⎕ML`        | [`∊`](enlist.md) [`↑`](mix.md) [`⊃`](first.md) [`≡`](depth.md)| [`⊂`](partitioned-enclose.md)|
 |`⎕PP`        | [`⍕`](format.md)|  |
 |`⎕RL`        | [`?`](roll.md)| [`?`](deal.md)|
 
-In [](#implicitargs):
-
-- `⎕FR`<sup>1</sup> indicates functions that compute real numbers and whose precision depends on `⎕FR`
-- `⎕FR`<sup>2</sup> indicates functions that perform tolerant comparisons
-- `⎕FR`<sup>3</sup> indicates functions that perform intolerant comparisons.
+[^1]: Functions that compute real numbers and whose precision depends on `⎕FR`.
+[^2]: Functions that perform tolerant comparisons.
+[^3]: Functions that perform intolerant comparisons.
 
 !!! Info "Information"
     Tolerant comparisons depend on `⎕FR` to select which of `⎕CT` and `⎕DCT` is used; `⎕FR` also determines the precision of the comparison computation that can affect results. However, even primitives involving intolerant comparison (including the tolerant ones with all comparison tolerances set to `0`) can depend on `⎕FR` if the argument contains DECFs. This is because DECFs must be converted to doubles for comparison. If two DECFs are different but correspond to the same double, then they will be treated as intolerantly unequal when `⎕FR` is `1287` but equal when it is `645`.
@@ -69,9 +67,9 @@ In [](#implicitargs):
 
 ## Conformability
 
-The arguments of a dyadic function _conform_ if the shape of each argument meets the requirements of the function, possibly after [singleton extension](#singleton-extension).
+The arguments of a dyadic function _conform_ if the shape of each argument meets the requirements of the function, possibly after [singleton extension](#scalar-and-singleton-extension).
 
-For a [dyadic scalar function](primitive-functions-by-category/#dyadic-scalar-functions), the arguments conform if they have the same shape, or if one of them is a [singleton](#singleton-extension) (in particular, a scalar), which is then extended to the shape of the other. Otherwise, the function signals a `RANK ERROR` if the arguments have different ranks, or a `LENGTH ERROR` if they have the same rank but different shapes.
+For a [dyadic scalar function](primitive-functions-by-category.md#dyadic-scalar-functions), the arguments conform if they have the same shape, or if one of them is a [singleton](#scalar-and-singleton-extension) (in particular, a scalar), which is then extended to the shape of the other. Otherwise, the function signals a `RANK ERROR` if the arguments have different ranks, or a `LENGTH ERROR` if they have the same rank but different shapes.
 
 Mixed (non-scalar) primitive functions impose their own conformance requirements, which are described with each function.
 
@@ -96,7 +94,7 @@ LENGTH ERROR: Mismatched left and right argument shapes
 
 ## Scalar and Singleton Extension
 
-A _singleton_ is an array with exactly one element, of any rank: a scalar, a one-element vector, a one-by-one matrix, and so on. An array `Y` is a singleton if `1=×/⍴Y`. When a dyadic scalar function is applied to a singleton and a non-singleton, the singleton is extended to conform with the other argument, and the result takes the shape of the non-singleton argument.
+A _singleton_ is an array with exactly one element, of any rank: a scalar, a one-element vector, a one-by-one matrix, and so on. An array `Y` is a singleton if `1=≢,Y`. When a dyadic scalar function is applied to a singleton and a non-singleton, the singleton is extended to conform with the other argument, and the result takes the shape of the non-singleton argument.
 
 <h2 class="example">Examples</h2>
 ```apl
@@ -169,7 +167,7 @@ DE
 0 0 1
 ```
 
-!!! Warning "Warning"
+!!! Info "Information"
     The fill element only replaces simple scalars, but does not change lengths. For example, a vector of vectors fills with elements of the same length as the first element, not with empty vectors:
     ```apl
           4↑'Anna' 'Bob'
@@ -187,7 +185,7 @@ DE
 
 ## Axis Specification
 
-Axis specification can be applied to certain mixed primitive functions and to all [dyadic scalar functions](primitive-functions-by-category/#dyadic-scalar-functions). An integer axis identifies a specific axis along which the function is to be applied to one or both of its arguments. Mixed primitive functions have a default axis, either the first or last.
+Axis specification can be applied to certain mixed primitive functions and to all [dyadic scalar functions](primitive-functions-by-category.md#dyadic-scalar-functions). An integer axis identifies a specific axis along which the function is to be applied to one or both of its arguments. Mixed primitive functions have a default axis, either the first or last.
 
 <h2 class="example">Example</h2>
 ```apl
@@ -222,7 +220,7 @@ Some mixed primitive functions allow a vector axis value, indicating an operatio
 `⎕IO` is an [implicit argument](#implicit-arguments) of axis specification.
 
 !!! Hint "Hints and Recommendations"
-    Axis specification only applies to a specific set of primitives and never to defined functions. The [_rank_ operator](../primitive-operators/rank.md) is a more general mechanism. If the function operates along the leading axis, then it can substitute for most axis specifications, particularly in combination with [`⍉`](transpose.md). For example:
+    Axis specification only applies to a specific set of primitives and never to defined functions. The [_rank_ operator](../primitive-operators/rank.md) is a more general mechanism. If the function operates along the leading axis, then it can substitute for most axis specifications, particularly in combination with _transpose_ ([`⍉`](transpose.md)). For example:
     ```apl
           1 0 1(⌿⍤1) 2 3⍴⍳6
     1 3

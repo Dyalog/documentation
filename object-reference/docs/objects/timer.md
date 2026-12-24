@@ -10,7 +10,8 @@ The [Active](../properties/active.md) property determines whether or not the Tim
 
 The [FireOnce](../properties/fireonce.md) property may be used to implement a once-off Timer event and has the value 0, 1 or 2.
 
-Note that if you create a Timer object whose [Timer](../methodorevents/timer.md) event generates an error (for example by attaching it to a non-existent callback) it may be very difficult or even impossible to type into the Session, because the error will be displayed over and over again. Care is therefore recommended.
+!!! Warning "Warning"
+    If you create a Timer object whose [Timer](../methodorevents/timer.md) event generates an error (for example, by attaching it to a non-existent callback), it could be very difficult or even impossible to type into the Session, because the error is displayed repeatedly. Care is, therefore, recommended.
 
 ## Application
 
@@ -18,7 +19,9 @@ Parents: [ActiveXControl](../objects/activexcontrol.md), [Animation](../objects/
 
 Children: [Timer](../objects/timer.md)
 
-Properties: [Active](../properties/active.md), [ChildList](../properties/childlist.md), [Data](../properties/data.md), [Event](../properties/event.md), [EventList](../properties/eventlist.md), [FireOnce](../properties/fireonce.md), [Interval](../properties/interval.md), [KeepOnClose](../properties/keeponclose.md), [MethodList](../properties/methodlist.md), [PropList](../properties/proplist.md), [Type](../properties/type.md)
+Properties (default order): [Type](../properties/type.md), [Interval](../properties/interval.md), [Active](../properties/active.md), [Event](../properties/event.md), [Data](../properties/data.md), [KeepOnClose](../properties/keeponclose.md), [FireOnce](../properties/fireonce.md), [MethodList](../properties/methodlist.md), [ChildList](../properties/childlist.md), [EventList](../properties/eventlist.md), [PropList](../properties/proplist.md)
+
+Properties (alphabetical order): [Active](../properties/active.md), [ChildList](../properties/childlist.md), [Data](../properties/data.md), [Event](../properties/event.md), [EventList](../properties/eventlist.md), [FireOnce](../properties/fireonce.md), [Interval](../properties/interval.md), [KeepOnClose](../properties/keeponclose.md), [MethodList](../properties/methodlist.md), [PropList](../properties/proplist.md), [Type](../properties/type.md)
 
 Methods: [Detach](../methodorevents/detach.md), [Wait](../methodorevents/wait.md)
 

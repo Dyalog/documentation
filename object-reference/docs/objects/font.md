@@ -7,7 +7,7 @@ This object loads a Windows font into memory ready for use by another object.
 The characteristics of the font are specified by its properties as follows :
 
 |---|---|
-|[PName](../properties/pname.md)|A character vector containing the name of the font face.       The default is `'System'` . Note that       case is ignored when you specify the name, although it will be returned       correctly by [`⎕WG`](../../../language-reference-guide/system-functions/wg) .|
+|[PName](../properties/pname.md)|A character vector containing the name of the font face. The default is `'System'`. Case is ignored when you specify the name, although it is returned correctly by [`⎕WG`](../../language-reference-guide/system-functions/wg.md).|
 |[Size](../properties/size.md)|An integer that specifies the character height of the font in pixels.|
 |[Fixed](../properties/fixed.md)|A Boolean value that specifies whether the font is fixed-width (1) or       proportional (0).|
 |[Italic](../properties/italic.md)|A Boolean value that specifies whether the font is italicised (1) or not       (0).|
@@ -18,7 +18,7 @@ The characteristics of the font are specified by its properties as follows :
 
 The [Coord](../properties/coord.md) property may be set to  `'Pixel'`, `'ScaledPixel'` or `'RealPixel'` when the object is created, but [Coord](../properties/coord.md) may not subsequently be changed.
 
-If Coord is `'Pixel'`, it is interpreted as either `'RealPixel'` or `'ScaledPixel'` according to the value of the **Dyalog_Pixel_Type** parameter, which is either ScaledPixel or RealPixel. See [Dyalog_Pixel_Type](../../../windows-installation-and-configuration-guide/configuration-parameters/dyalog-pixel-type).
+If Coord is `'Pixel'`, it is interpreted as either `'RealPixel'` or `'ScaledPixel'` according to the value of the **Dyalog_Pixel_Type** parameter, which is either ScaledPixel or RealPixel. See [Dyalog_Pixel_Type](../../windows-installation-and-configuration-guide/configuration-parameters/dyalog-pixel-type.md).
 
 **If this parameter is not specified, the default is RealPixel. So by default, when you set Coord to Pixel, it will be treated as RealPixel.**
 
@@ -26,7 +26,7 @@ If you are using `'ScaledPixel'`, this means that your fonts will also be scaled
 
 When you ask Windows to allocate a font, you may specify as many or as few of these properties as you wish. Windows actually supplies the font that most closely matches the attributes you have specified. The matching rules it uses are complex, and may be found in the appropriate Windows documentation.
 
-The values of the above properties after [`⎕WC`](../../../language-reference-guide/system-functions/wc) or [`⎕WS`](../../../language-reference-guide/system-functions/ws) reflect the attributes of the font which has been allocated by Windows, and not necessarily the values you have specified. Furthermore, it is possible that changing the value of one property will cause the values of others to be changed.
+The values of the above properties after [`⎕WC`](../../language-reference-guide/system-functions/wc.md) or [`⎕WS`](../../language-reference-guide/system-functions/ws.md) reflect the attributes of the font which has been allocated by Windows, and not necessarily the values you have specified. Furthermore, it is possible that changing the value of one property will cause the values of others to be changed.
 
 ## Application
 
@@ -34,7 +34,9 @@ Parents: [ActiveXControl](../objects/activexcontrol.md), [Animation](../objects/
 
 Children: [Timer](../objects/timer.md)
 
-Properties: [CharSet](../properties/charset.md), [ChildList](../properties/childlist.md), [Coord](../properties/coord.md), [Data](../properties/data.md), [EventList](../properties/eventlist.md), [Fixed](../properties/fixed.md), [Handle](../properties/handle.md), [Italic](../properties/italic.md), [KeepOnClose](../properties/keeponclose.md), [MethodList](../properties/methodlist.md), [PName](../properties/pname.md), [PropList](../properties/proplist.md), [Rotate](../properties/rotate.md), [Size](../properties/size.md), [Type](../properties/type.md), [Underline](../properties/underline.md), [Weight](../properties/weight.md)
+Properties (default order): [Type](../properties/type.md), [PName](../properties/pname.md), [Size](../properties/size.md), [Fixed](../properties/fixed.md), [Italic](../properties/italic.md), [Underline](../properties/underline.md), [Weight](../properties/weight.md), [Rotate](../properties/rotate.md), [CharSet](../properties/charset.md), [Coord](../properties/coord.md), [Data](../properties/data.md), [Handle](../properties/handle.md), [KeepOnClose](../properties/keeponclose.md), [MethodList](../properties/methodlist.md), [ChildList](../properties/childlist.md), [EventList](../properties/eventlist.md), [PropList](../properties/proplist.md)
+
+Properties (alphabetical order): [CharSet](../properties/charset.md), [ChildList](../properties/childlist.md), [Coord](../properties/coord.md), [Data](../properties/data.md), [EventList](../properties/eventlist.md), [Fixed](../properties/fixed.md), [Handle](../properties/handle.md), [Italic](../properties/italic.md), [KeepOnClose](../properties/keeponclose.md), [MethodList](../properties/methodlist.md), [PName](../properties/pname.md), [PropList](../properties/proplist.md), [Rotate](../properties/rotate.md), [Size](../properties/size.md), [Type](../properties/type.md), [Underline](../properties/underline.md), [Weight](../properties/weight.md)
 
 Methods: [ChooseFont](../methodorevents/choosefont.md), [Detach](../methodorevents/detach.md)
 

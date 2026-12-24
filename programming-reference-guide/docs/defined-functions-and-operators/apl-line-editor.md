@@ -1,10 +1,10 @@
 # APL Line Editor
 
-The APL Line Editor described herein is included for completeness and for adherence to the ISO APL standard. Dyalog recommends the use of the more powerful Editor and Tracer in preference to the APL Line Editor. Full details of these facilities can be found in the UI Guides for your version of Dyalog APL, as well as in the descriptions of `⎕ED` and `)ED` which appear in the *Dyalog APL Language Reference Guide.*
+The APL Line Editor described herein is included for completeness and for adherence to the ISO APL standard. Dyalog recommends the use of the more powerful Editor and Tracer in preference to the APL Line Editor. Full details of these facilities are given in the descriptions of the [Editor](../../windows-ui-guide/editor.md) and [Tracer](../../windows-ui-guide/tracer.md) under Microsoft Windows, the [Editor under Unix](../../unix-user-guide/configuring-the-editor.md), and [`⎕ED`](../../language-reference-guide/system-functions/ed.md) and [`)ED`](../../language-reference-guide/system-commands/ed.md).
 
 Using the APL Line Editor, functions and operators are defined by entering Definition Mode. This mode is opened and closed by the Del symbol, `∇`. Within this mode, all evaluation of input is deferred. The standard APL line editor (described below) is used to create and edit operations within definition mode.
 
-Operations may also be defined using the system function `⎕FX` (implicit in a `⎕ED` fix) which acts upon the canonical (character), vector, nested or object representation form of an operation. (See [Fix Definition ](../../../language-reference-guide/system-functions/fx) for details.)
+Operations may also be defined using the system function `⎕FX` (implicit in a `⎕ED` fix) which acts upon the canonical (character), vector, nested or object representation form of an operation. (See [Fix Definition ](../../language-reference-guide/system-functions/fx.md) for details.)
 
 Functions may also be created dynamically or by function assignment.
 
@@ -200,7 +200,7 @@ warning unmatched brackets
 [5]
 ```
 
-Note that there is an imbalance in the number of quotes. This will result in a `SYNTAX ERROR` when this operation is executed.
+There is an imbalance in the number of quotes. This will result in a `SYNTAX ERROR` when this operation is executed.
 
 ### Traditional Functions and Operators
 

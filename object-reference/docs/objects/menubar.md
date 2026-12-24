@@ -22,7 +22,7 @@ The following example illustrates how a menu structure can be built up from a Me
       'F.M.MAT.W.M' ⎕WC 'MenuItem' '&Mahogany'
 ```
 
-Note that putting a [Separator](separator.md) (either [Style](../properties/style.md)) in a MenuBar has the effect of breaking the bar vertically, that is, the next [Menu](menu.md) or [MenuItem](menuitem.md) you add will appear on the left-hand side on the line below.
+Putting a [Separator](separator.md) (either [Style](../properties/style.md)) in a MenuBar has the effect of breaking the bar vertically, that is, the next [Menu](menu.md) or [MenuItem](menuitem.md) you add appears on the left-hand side on the line below.
 
 The [EdgeStyle](../properties/edgestyle.md) property has no effect on the appearance of a MenuBar or of a direct child of a MenuBar. However, if you want the sub-menus to have a 3-dimensional appearance, you **must** set the [EdgeStyle](../properties/edgestyle.md) property of the MenuBar to something other than `'None'`.
 
@@ -34,7 +34,9 @@ Parents: [ActiveXControl](../objects/activexcontrol.md), [Form](../objects/form.
 
 Children: [Bitmap](../objects/bitmap.md), [Menu](../objects/menu.md), [MenuItem](../objects/menuitem.md), [Separator](../objects/separator.md), [Timer](../objects/timer.md)
 
-Properties: [ChildList](../properties/childlist.md), [Data](../properties/data.md), [EdgeStyle](../properties/edgestyle.md), [Event](../properties/event.md), [EventList](../properties/eventlist.md), [FontObj](../properties/fontobj.md), [Handle](../properties/handle.md), [KeepOnClose](../properties/keeponclose.md), [MDIMenu](../properties/mdimenu.md), [MethodList](../properties/methodlist.md), [PropList](../properties/proplist.md), [Translate](../properties/translate.md), [Type](../properties/type.md), [Visible](../properties/visible.md)
+Properties (default order): [Type](../properties/type.md), [Visible](../properties/visible.md), [Event](../properties/event.md), [FontObj](../properties/fontobj.md), [Data](../properties/data.md), [EdgeStyle](../properties/edgestyle.md), [MDIMenu](../properties/mdimenu.md), [Handle](../properties/handle.md), [Translate](../properties/translate.md), [KeepOnClose](../properties/keeponclose.md), [MethodList](../properties/methodlist.md), [ChildList](../properties/childlist.md), [EventList](../properties/eventlist.md), [PropList](../properties/proplist.md)
+
+Properties (alphabetical order): [ChildList](../properties/childlist.md), [Data](../properties/data.md), [EdgeStyle](../properties/edgestyle.md), [Event](../properties/event.md), [EventList](../properties/eventlist.md), [FontObj](../properties/fontobj.md), [Handle](../properties/handle.md), [KeepOnClose](../properties/keeponclose.md), [MDIMenu](../properties/mdimenu.md), [MethodList](../properties/methodlist.md), [PropList](../properties/proplist.md), [Translate](../properties/translate.md), [Type](../properties/type.md), [Visible](../properties/visible.md)
 
 Methods: [Detach](../methodorevents/detach.md)
 

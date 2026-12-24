@@ -16,6 +16,7 @@ search:
 |[AnimOpen](../methodorevents/animopen.md)|290|opens an AVI file  in an [Animation](../objects/animation.md) object.|
 |[AnimPlay](../methodorevents/animplay.md)|292|plays an AVI clip in an in an [Animation](../objects/animation.md) object.|
 |[AnimStop](../methodorevents/animstop.md)|293|stops an AVI clip that is playing in an in an [Animation](../objects/animation.md) object.|
+|[Bind](../methodorevents/bind.md)|&nbsp;|packages the active workspace as a file, such as a .NET assembly|
 |[Browse](../methodorevents/browse.md)|585|retained for compatibility with previous versions of Dyalog, but is no longer relevant and has no effect|
 |[CancelToClose](../methodorevents/canceltoclose.md)|367|changes the buttons in a [PropertySheet](../objects/propertysheet.md)|
 |[CellFromPoint](../methodorevents/cellfrompoint.md)|200|converts from [Grid](../objects/grid.md) coordinates to cell coordinates|
@@ -94,6 +95,7 @@ search:
 |[SetPropertyInfo](../methodorevents/setpropertyinfo.md)|554|Used to describe a property that is exported by a COM object|
 |[Setup](../methodorevents/setup.md)|101|displays printer setup dialog box|
 |[SetVarInfo](../methodorevents/setvarinfo.md)|546|Used to describe an APL variable that is to be exported as a property of an [ActiveXControl](../objects/activexcontrol.md) object|
+|[SetWizard](../methodorevents/setwizard.md)|365|reports the state of the page-changing buttons when the user has clicked Next or Back in a Wizard-style [PropertySheet](../objects/propertysheet.md)|
 |[SetZoomLevel](../methodorevents/setzoomlevel.md)|&nbsp;|sets the CEF ZoomLevel of the [HTMLRenderer](../objects/htmlrenderer.md)|
 |[ShowBalloonTip](../methodorevents/showballoontip.md)|860|displays a BalloonTip|
 |[ShowDevTools](../methodorevents/showdevtools.md)|&nbsp;|shows or hides the CEF development tools window that displays information about [HTMLRenderer](../objects/htmlrenderer.md) content|
@@ -105,4 +107,5 @@ search:
 |[TCPSendPicture](../methodorevents/tcpsendpicture.md)|380|Transmits a picture represented by a [Bitmap](../objects/bitmap.md) object to a TCP/IP socket|
 |[Undo](../methodorevents/undo.md)|170|reverses last change made to a [Grid](../objects/grid.md) object|
 |[Wait](../methodorevents/wait.md)|147|same as executing `⎕DQ` on the object|
+|[WebSocketClose](../methodorevents/websocketclose.md)|843|closes a WebSocket; reported as a notification when the [HTMLRenderer](../objects/htmlrenderer.md) client closes it|
 |[WebSocketSend](../methodorevents/websocketsend.md)|847|sends data to a WebSocket|

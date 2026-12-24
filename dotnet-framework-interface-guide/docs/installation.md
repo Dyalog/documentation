@@ -54,7 +54,7 @@ The components used to support the .NET Framework interface are:
 
 Different versions of each component are supplied according to the target platform.
 
-For a list of the files associated with each of these components, see the _Dyalog for Microsoft Windows Installation and Configuration Guide_.
+For a [list of the files associated with each of these components](../windows-installation-and-configuration-guide/files-and-directories.md#files), see the _Dyalog for Microsoft Windows Installation and Configuration Guide_.
 
 The **[DYALOG]/Samples** directory contains several sub-directories relating to the .NET Framework interface:
 
