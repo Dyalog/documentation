@@ -3,65 +3,83 @@ search:
   boost: 2
 ---
 
-# <span>File Share Tie</span> `{R}←X ⎕FSTIE Y`{{key}}
+# <span>Share-Tie Component File</span> `{R}←X ⎕FSTIE Y`{{key}}
 
-`Y` must be 0 or a simple 1 or 2 element integer vector containing an available file tie number to be associated with the file for further file operations, and an optional passnumber.  If the passnumber is omitted it is assumed to be zero.  The tie number must not already be associated with a tied file.
+This function ties a component file for shared use, which lets other tasks share-tie it at the same time. `⎕FSTIE` requires any non-zero [access code](../../programming-reference-guide/component-files/component-files.md#permission-code).
 
-`X` must be a simple character scalar or vector which specifies the name of the file to be tied.  The file must be named in accordance with the operating system's conventions, and can be specified with a relative or absolute pathname. If no file extension is supplied, the set of extensions specified by the  **CFEXT** parameter are tried one after another until the file is found or the set of extensions is exhausted. See [ CFEXT](../../windows-installation-and-configuration-guide/configuration-parameters/configuration-parameters.md).
-
-The file must exist and be accessible by the user.  If it is already tied by another task, it must not be tied exclusively.
-
-The [shy](../../programming-reference-guide/introduction/results.md#shy-results) result of `⎕FSTIE` is the tie number of the file.
-
-!!! Info "Information"
-    Small-span (32-bit) component files are currently read-only; this support is scheduled for removal in a future release, after which it will not be possible to tie small-span component files. Dyalog Ltd recommends using `⎕FCOPY` to convert any such files to large-span (64-bit). For information on how to identify calls to small-span component files in your existing codebase, see the [Release Notes](../../release-notes/announcements/deprecated-functionality.md).
-
-## Automatic Tie Number Allocation
-
-A tie number of 0 as argument to a create, share tie or exclusive tie operation, allocates the first (closest to zero) available tie number and returns it as an explicit result. This allows you to simplify code. For example:
-
-from:
-```apl
-      tie←1+⌈/0,⎕FNUMS  ⍝ With next available number,
-      file ⎕FSTIE tie   ⍝ ... share tie file.
-```
-
-to:
-```apl
-      tie←file ⎕FSTIE 0 ⍝ Tie with 1st available number.
-```
+Tasks that update a shared file can use [`⎕FHOLD`](fhold.md) to stop their updates from interfering with each other.
 
 <h2 class="example">Example</h2>
+
 ```apl
-      'SALES' ⎕FSTIE 1
- 
-      '../budget/COSTS' ⎕FSTIE 2
+      'sales' ⎕FCREATE 1
+      'January' ⎕FAPPEND 1
+      ⎕FUNTIE 1
+      'sales' ⎕FSTIE 1
+      ⎕FREAD 1 1
+January
+```
+
+## Left Argument
+
+`X` is the name of an existing file, as a character scalar or vector. The name follows the conventions of the operating system, and can be a relative or absolute path. If the name has no extension, the extensions in the [CFEXT](../../windows-installation-and-configuration-guide/configuration-parameters/cfext.md) configuration parameter are tried in turn until the file is found.
+
+If this task has already tied the file, or another task has tied it exclusively, `FILE TIED` is signalled.
+
+## Right Argument
+
+`Y` is a simple integer scalar or vector:
+
+|Element|Content|
+|-------|-------|
+|`⊃Y`|The [tie number](../../programming-reference-guide/component-files/component-files.md#tie-numbers), from `1` to `2147483647`, or `0`|
+|`2⊃Y` (optional)|The [passnumber](../../programming-reference-guide/component-files/component-files.md#file-access-control); the default is `0`|
+
+If `⊃Y` is `0`, the system allocates the available tie number closest to zero. Otherwise, `⊃Y` must not be the tie number of a tied file, or `FILE TIE ERROR` is signalled.
+
+The row of the file's access matrix that matches the user number and the passnumber controls the access that the tie gives, and every later operation on the tie must give the same passnumber.
+
+## Result
+
+`R` is the tie number of the file, and is [shy](../../programming-reference-guide/introduction/results.md#shy-results) unless `⊃Y` is `0`.
+
+<h3 class="example">Example</h3>
+
+```apl
+      ⎕FUNTIE 1
+      'sales' ⎕FSTIE 0
+1
 ```
 
 ## Variant Options
 
-`⎕FSTIE` supports a single variant option, `Mode`, specified using the _variant_ operator [`⍠`](../primitive-operators/variant.md).
+`⎕FSTIE` supports one variant option, `Mode`, specified using the _variant_ operator [`⍠`](../primitive-operators/variant.md), and this is also the principal option.
 
 ### Variant Option: `Mode`
 
-Writing to a component file is not always permitted. For example, restrictions on writing to a component file might be imposed by operating system permissions, the host filesystem, or individual component file property settings.
+The `Mode` variant option specifies whether the file is tied for reading only or must be tied for writing. Writing to a component file is not always permitted, for example because of the permissions of the operating system, the host file system, or the [properties](fprops.md) of the file. The values are:
 
-The `Mode` variant option specifies whether the file that is being tied will only be read or must be writeable. Possible values are:
+- `'P'` – the file is tied for writing if that is permitted, and otherwise for reading only.
+- `'R'` – the file is tied for reading only.
+- `'W'` – the file is tied for writing. If that is not permitted, `FILE ACCESS ERROR` is signalled.
 
-- `P` (tied as **p**ermitted) – the file will be tied for write access if possible, otherwise for read access only. If the file permissions do not allow the file to be written to, any subsequent attempt to write to it will fail. This is the default.
-- `R` (**r**ead mode) – the file will be tied for read access only; any subsequent attempt to write to it will fail.
-- `W` (**w**rite mode) – if the file permissions do not allow the file to be written to, the attempt to tie it will fail.
+The default is `'P'`. An attempt to write to a file that is tied for reading only signals `FILE ACCESS ERROR`.
 
-The `Mode` variant option is independent of any [file access controls managed using an access matrix](../../programming-reference-guide/component-files/component-files.md#file-access-control).
+The `Mode` variant option is independent of the [access matrix](../../programming-reference-guide/component-files/component-files.md#file-access-control).
 
 <h4 class="example">Example</h4>
 
 ```apl
-      'cf' (⎕FSTIE⍠'Mode' 'W') 1
-FILE ACCESS ERROR: cf.dcf: File is not writable
-      'cf'(⎕FSTIE⍠'Mode' 'W')1
+      ⎕FUNTIE 1
+      'sales' (⎕FSTIE⍠'Mode' 'R') 1
+      'February' ⎕FAPPEND 1
+FILE ACCESS ERROR: sales.dcf: File opened read-only
+      'February'⎕FAPPEND 1
                 ∧
 ```
+
+!!! Info "Information"
+    Small-span (32-bit) component files are read-only, and support for them is scheduled for removal in a future release, after which it will not be possible to tie them. Dyalog Ltd recommends using [`⎕FCOPY`](fcopy.md) to convert such files to large-span (64-bit). [Deprecated Functionality](../../release-notes/announcements/deprecated-functionality.md#deprecated-functionality-scheduled-for-removal) in the Release Notes explains how to identify code that uses small-span component files.
 
 <!-- Hidden search keywords -->
 <div style="display: none;">

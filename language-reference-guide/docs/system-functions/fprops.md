@@ -33,7 +33,7 @@ The default properties for a newly created file are as follows:
 - Z = 0
 - E depends upon the computer architecture.
 
-The defaults for C and J can be overridden by calling `⎕FCREATE` using the _variant_ operator `⍠`. For further information, see [File Properties](fcreate.md).
+The [variant options](fcreate.md#variant-options) of `⎕FCREATE` can override the defaults for C and J.
 
 # Journaling Levels
 

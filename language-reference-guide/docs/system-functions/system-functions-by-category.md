@@ -226,30 +226,30 @@ These create, control, and manipulate component files.
 
 |Name       |Description                |Form|
 |-----------|---------------------------|-----|
-|[`⎕FAPPEND`](fappend.md) |Append a component to File |Dyadic function|
+|[`⎕FAPPEND`](fappend.md) |Append Component to File   |Dyadic function|
 |[`⎕FAVAIL`](favail.md)  |File system Availability   |Constant|
 |[`⎕FCHK`](fchk.md)    |File Check and Repair      |Ambivalent function|
-|[`⎕FCOPY`](fcopy.md)   |Copy a File                |Dyadic function|
-|[`⎕FCREATE`](fcreate.md) |Create a File              |Dyadic function|
-|[`⎕FDROP`](fdrop.md)   |Drop a block of components |Dyadic function|
-|[`⎕FERASE`](ferase.md)  |Erase a File               |Dyadic function|
-|[`⎕FHIST`](fhist.md)   |File History               |Monadic function|
-|[`⎕FHOLD`](fhold.md)   |File Hold                  |Ambivalent function|
-|[`⎕FLIB`](flib.md)    |List File Library          |Monadic function|
-|[`⎕FNAMES`](fnames.md)  |Names of tied Files        |Constant|
-|[`⎕FNUMS`](fnums.md)   |Tie Numbers of tied Files  |Constant|
+|[`⎕FCOPY`](fcopy.md)   |Copy Component File        |Dyadic function|
+|[`⎕FCREATE`](fcreate.md) |Create Component File      |Dyadic function|
+|[`⎕FDROP`](fdrop.md)   |Drop Components            |Monadic function|
+|[`⎕FERASE`](ferase.md)  |Erase Component File       |Dyadic function|
+|[`⎕FHIST`](fhist.md)   |Component File History     |Monadic function|
+|[`⎕FHOLD`](fhold.md)   |Component File Hold        |Ambivalent function|
+|[`⎕FLIB`](flib.md)    |List Component Files       |Monadic function|
+|[`⎕FNAMES`](fnames.md)  |Tied Component File Names  |Constant|
+|[`⎕FNUMS`](fnums.md)   |Component File Tie Numbers |Constant|
 |[`⎕FPROPS`](fprops.md)  |File Properties            |Dyadic function|
-|[`⎕FRDAC`](frdac.md)   |Read File Access matrix    |Monadic function|
+|[`⎕FRDAC`](frdac.md)   |Read File Access Matrix    |Monadic function|
 |[`⎕FRDCI`](frdci.md)   |Read Component Information |Monadic function|
-|[`⎕FREAD`](fread.md)   |Read a component from File |Monadic function|
-|[`⎕FRENAME`](frename.md) |Rename a File              |Dyadic function|
-|[`⎕FREPLACE`](freplace.md)|Replace a component on File|Dyadic function|
+|[`⎕FREAD`](fread.md)   |Read Component             |Monadic function|
+|[`⎕FRENAME`](frename.md) |Rename Component File      |Dyadic function|
+|[`⎕FREPLACE`](freplace.md)|Replace Component          |Dyadic function|
 |[`⎕FRESIZE`](fresize.md) |File Resize                |Ambivalent function|
-|[`⎕FSIZE`](fsize.md)   |File Size                  |Monadic function|
-|[`⎕FSTAC`](fstac.md)   |Set File Access matrix     |Dyadic function|
-|[`⎕FSTIE`](fstie.md)   |Share-Tie a File           |Dyadic function|
-|[`⎕FTIE`](ftie.md)    |Tie a File exclusively     |Dyadic function|
-|[`⎕FUNTIE`](funtie.md)  |Untie Files                |Monadic function|
+|[`⎕FSIZE`](fsize.md)   |Component File Size        |Monadic function|
+|[`⎕FSTAC`](fstac.md)   |Set Component File Access Matrix|Dyadic function|
+|[`⎕FSTIE`](fstie.md)   |Share-Tie Component File   |Dyadic function|
+|[`⎕FTIE`](ftie.md)    |Exclusive-Tie Component File|Dyadic function|
+|[`⎕FUNTIE`](funtie.md)  |Untie Component Files      |Monadic function|
 |[`⎕XT`](query-external-variable.md)   |Query External variable[†](#archaic-and-deprecated)|Monadic function|
 |[`⎕XT`](set-external-variable.md)   |Associate External variable[†](#archaic-and-deprecated)|Dyadic function|
 

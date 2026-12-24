@@ -3,32 +3,73 @@ search:
   boost: 2
 ---
 
-# <span>File Append Component</span> `{R}←X ⎕FAPPEND Y`{{key}}
+# <span>Append Component to File</span> `{R}←X ⎕FAPPEND Y`{{key}}
 
-## Access code 8
+This function writes an array to a component file as a new component, after the last one. `⎕FAPPEND` requires [access code](../../programming-reference-guide/component-files/component-files.md#permission-code) 8.
 
-`Y` must be a simple integer scalar or a 1 or 2 element vector containing the file tie number followed by an optional passnumber.  If the passnumber is omitted it is assumed to be zero. Subject to a few restrictions, `X` may be any array.
+<h2 class="example">Example</h2>
 
-The [shy](../../programming-reference-guide/introduction/results.md#shy-results) result `R` is the number of the component to which `X` is written, and is 1 greater than the previously highest component number in the file, or 1 if the file is new.
-
-<h1 class="example">Examples</h1>
 ```apl
-      (1000?1000) ⎕FAPPEND 1
- 
-      ⎕←(2 3⍴⍳6) 'Geoff' (⎕OR'FOO') ⎕FAPPEND 1
-12
- 
-      ⎕←A B C ⎕FAPPEND¨1
-13 14 15
+      'sales' ⎕FCREATE 1
+      'January' ⎕FAPPEND 1
+      ⎕FREAD 1 1
+January
+```
 
-Dump←{
-    tie←⍺ ⎕FCREATE 0              ⍝ create file.
-    (⎕FUNTIE tie){}⍵ ⎕FAPPEND tie ⍝ append and untie.
-}
+## Left Argument
+
+`X` is the array to write. A namespace in `X` is written as a copy of its contents, and reading the component gives a new namespace. A class, or an instance of a class, in `X` signals `DOMAIN ERROR`.
+
+<h3 class="example">Example</h3>
+
+```apl
+      totals←⎕NS ''
+      totals.year←2026
+      totals ⎕FAPPEND 1
+      copy←⎕FREAD 1 2
+      copy.year
+2026
+      copy≡totals
+0
+```
+
+A function or operator cannot be written directly. Write its object representation, which [`⎕OR`](or.md) gives, and use [`⎕FX`](fx.md) to re-create the function or operator from the component.
+
+<h3 class="example">Example</h3>
+
+```apl
+      double←{2×⍵}
+      (⎕OR 'double') ⎕FAPPEND 1
+      ⎕EX 'double'
+      ⎕FX ⎕FREAD 1 3
+      double 21
+42
+```
+
+## Right Argument
+
+`Y` is a simple integer scalar or vector:
+
+|Element|Content|
+|-------|-------|
+|`⊃Y`|The [tie number](../../programming-reference-guide/component-files/component-files.md#tie-numbers) of the file|
+|`2⊃Y` (optional)|The [passnumber](../../programming-reference-guide/component-files/component-files.md#file-access-control); the default is `0`|
+
+If the file is tied for reading only, `FILE ACCESS ERROR` is signalled, as the [`Mode`](ftie.md#variant-option-mode) variant option of [`⎕FTIE`](ftie.md) describes. If the new component would make the file larger than its [maximum size](fresize.md), `FILE FULL` is signalled.
+
+## Result
+
+`R` is the [shy](../../programming-reference-guide/introduction/results.md#shy-results) component number of the new component, which is the second element of the result of [`⎕FSIZE`](fsize.md) before the append.
+
+<h3 class="example">Example</h3>
+
+```apl
+      ⎕←'February' 'March' ⎕FAPPEND¨1
+4 5
 ```
 
 !!! Info "Information"
-    Component files that have both journalling and checksum properties set to `0` have been deprecated, and component files with this combination of properties are read-only. Dyalog Ltd recommends using `⎕FPROPS` to convert any such files to have different properties. For information on how to identify component files that have both journalling and checksum properties set to `0` in your existing codebase, see the [Release Notes](../../release-notes/announcements/deprecated-functionality.md).
+    Component files that have both journaling and checksum properties set to `0` have been deprecated, and component files with this combination of properties are read-only. Dyalog Ltd recommends using [`⎕FPROPS`](fprops.md) to convert any such files to have different properties. [Deprecated Functionality](../../release-notes/announcements/deprecated-functionality.md#identifying-deprecated-files) in the Release Notes explains how to identify such files.
 
 <!-- Hidden search keywords -->
 <div style="display: none;">
