@@ -327,10 +327,10 @@ nav:
           - '<code>⎕DR</code>: Data Representation Dyadic': system-functions/data-representation-dyadic.md
           - '<code>⎕DT</code>: Datetime': system-functions/dt.md
           - '<code>⎕ED</code>: Edit Object': system-functions/ed.md
-          - '<code>⎕EM</code>: Event Message': system-functions/em.md
+          - '<code>⎕EM</code>: Event Messages': system-functions/em.md
           - '<code>⎕EN</code>: Event Number': system-functions/en.md
           - '<code>⎕EX</code>: Expunge Object': system-functions/ex.md
-          - '<code>⎕EXCEPTION</code>: Exception': system-functions/exception.md
+          - '<code>⎕EXCEPTION</code>: .NET Exception': system-functions/exception.md
           - '<code>⎕EXPORT</code>: Export Object': system-functions/export.md
           - '<code>⎕FAPPEND</code>: File Append Component': system-functions/fappend.md
           - '<code>⎕FAVAIL</code>: File System Available': system-functions/favail.md
@@ -427,7 +427,9 @@ nav:
           - '<code>⎕SHADOW</code>: Shadow Name': system-functions/shadow.md
           - '<code>⎕SHELL</code>: Execute external program': system-functions/shell.md
           - '<code>⎕SI</code>: State Indicator': system-functions/si.md
-          - '<code>⎕SIGNAL</code>: Signal Event': system-functions/signal.md
+          - '<code>⎕SIGNAL</code>: Reset Event Constants': system-functions/signal-reset.md
+          - '<code>⎕SIGNAL</code>: Signal Default Event': system-functions/signal-default.md
+          - '<code>⎕SIGNAL</code>: Signal Extended Event': system-functions/signal-extended.md
           - '<code>⎕SIZE</code>: Size of Object': system-functions/size.md
           - '<code>⎕SM</code>: Screen Map': system-functions/sm.md
           - '<code>⎕SR</code>: Screen Read': system-functions/sr.md
