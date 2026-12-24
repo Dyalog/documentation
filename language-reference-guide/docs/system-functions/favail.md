@@ -3,9 +3,16 @@ search:
   boost: 2
 ---
 
-# <span>File System Available</span> `R←⎕FAVAIL`{{key}}
+# <span>Component File System Availability</span> `R←⎕FAVAIL`{{key}}
 
-`⎕FAVAIL` returns the Boolean scalar value 1. This function is provided only for compatibility with other implementations of APL.
+This is a system constant, the Boolean scalar `1`, which reports that the component file system is available. `⎕FAVAIL` is provided for compatibility with other implementations of APL.
+
+<h2 class="example">Example</h2>
+
+```apl
+      ⎕FAVAIL
+1
+```
 
 <!-- Hidden search keywords -->
 <div style="display: none;">

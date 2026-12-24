@@ -47,8 +47,8 @@ search:
 |[`⎕EXCEPTION`](../exception.md)|Reports the most recent Microsoft .NET Exception|Reference|
 |[`⎕EXPORT`](../export.md)|Export objects       |Ambivalent function|
 |[`⎕FAPPEND`](../fappend.md) |Append Component to File   |Dyadic function|
-|[`⎕FAVAIL`](../favail.md)  |File system Availability   |Constant|
-|[`⎕FCHK`](../fchk.md)    |File Check and Repair      |Ambivalent function|
+|[`⎕FAVAIL`](../favail.md)  |Component File System Availability|Constant|
+|[`⎕FCHK`](../fchk.md)    |Check/Repair Component File|Ambivalent function|
 |[`⎕FCOPY`](../fcopy.md)   |Copy Component File        |Dyadic function|
 |[`⎕FCREATE`](../fcreate.md) |Create Component File      |Dyadic function|
 |[`⎕FDROP`](../fdrop.md)   |Drop Components            |Monadic function|
@@ -61,7 +61,7 @@ search:
 |[`⎕FMT`](../format-monadic.md)  |Resolve display                           |Monadic function|
 |[`⎕FNAMES`](../fnames.md)  |Tied Component File Names  |Constant|
 |[`⎕FNUMS`](../fnums.md)   |Component File Tie Numbers |Constant|
-|[`⎕FPROPS`](../fprops.md)  |File Properties            |Dyadic function|
+|[`⎕FPROPS`](../fprops.md)  |Component File Properties  |Dyadic function|
 |[`⎕FR`](../fr.md) |Floating-Point Representation|Variable|
 |[`⎕FRDAC`](../frdac.md)   |Read File Access Matrix    |Monadic function|
 |[`⎕FRDCI`](../frdci.md)   |Read Component Information |Monadic function|
