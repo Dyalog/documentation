@@ -3,39 +3,47 @@ search:
   boost: 2
 ---
 
-# <span>File Read Components</span> `R←⎕FREAD Y`{{key}}
+# <span>Read Component</span> `R←⎕FREAD Y`{{key}}
 
-## Access code 1
+This function reads the arrays in one or more components of a component file. `⎕FREAD` requires [access code](../../programming-reference-guide/component-files/component-files.md#permission-code) 1.
 
-`Y` is a  2 or 3 item  vector containing the file tie number, the component number(s), and an optional passnumber.  If the passnumber is omitted it is assumed to be zero. All elements of `Y` must be integers.
+<h2 class="example">Example</h2>
 
-The second item in `Y` may be scalar which specifies a single component number or a vector of component numbers. If it is a scalar, the result is the value of the array that is stored in the specified component on the tied file. If it is a vector, the result is a vector of such arrays.
-
-Any invocation of `⎕FREAD` is an atomic operation. This means that, if `compnos` is a vector, the statement:
 ```apl
-      ⎕FREAD tie compnos passno
+      'sales' ⎕FCREATE 1
+      'Jan' 'Feb' 'Mar' ⎕FAPPEND¨1
+      ⎕FREAD 1 2
+Feb
 ```
 
-will return the same result as:
+## Right Argument
+
+`Y` is a two- or three-element vector of integers:
+
+|Element|Content|
+|-------|-------|
+|`1⊃Y`|The [tie number](../../programming-reference-guide/component-files/component-files.md#tie-numbers) of the file|
+|`2⊃Y`|A component number, or a vector of component numbers|
+|`3⊃Y` (optional)|The [passnumber](../../programming-reference-guide/component-files/component-files.md#file-access-control); the default is `0`|
+
+If the file has no component with one of the numbers in `2⊃Y`, `FILE INDEX ERROR` is signalled, and no components are read.
+
+## Result
+
+If `2⊃Y` is a scalar, `R` is the array in the component. If `2⊃Y` is a vector, `R` is a vector of the arrays in the components, in the order of `2⊃Y`.
+
+<h3 class="example">Example</h3>
+
 ```apl
-      {⎕FREAD tie ⍵ passno}¨compnos
+      ⎕FREAD 1 (3 1)
+┌───┬───┐
+│Mar│Jan│
+└───┴───┘
 ```
 
-However, the first statement will, in the case of a share-tied file,  prevent any potential intervening file access from another user (without the need for a  `⎕FHOLD`). It will also perform slightly faster, especially when reading from a share-tied file.
+## Reading Several Components
 
-<h2 class="example">Examples</h2>
-```apl
-      ⍴SALES←⎕FREAD 1 241
-3 2 12
- 
-GetFile←{⎕IO←0                ⍝ Extract contents.
-    tie←⍵ ⎕FSTIE 0            ⍝ new tie number.
-    fm to←2↑⎕FSIZE tie        ⍝ first and next component.
-    cnos←fm+⍳to-fm            ⍝ vector of component nos.
-    cvec←⎕FREAD tie cnos      ⍝ vector of components.
-    cvec⊣⎕FUNTIE tie        ⍝ ... untie and return.
-}
-```
+Reading a vector of components with one `⎕FREAD` is a single operation. When the file is [share-tied](fstie.md), another task cannot update the file between the reads of the individual components, without the need for [`⎕FHOLD`](fhold.md). A single `⎕FREAD` is also faster than reading the components one at a time, especially when the file is share-tied.
 
 <!-- Hidden search keywords -->
 <div style="display: none;">
