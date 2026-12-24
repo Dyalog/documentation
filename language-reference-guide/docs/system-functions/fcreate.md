@@ -77,13 +77,20 @@ The new file has an empty [access matrix](../../programming-reference-guide/comp
 
 Table: Variant options for `⎕FCREATE` { #variantoptionsforfcreate }
 
-|Variant Option|Valid Values|Default|Effect|
-|---|---|---|---|
-|[`J`](#variant-option-j)|`0`, `1`, `2`, or `3`|`1`|Sets the journaling level|
-|[`C`](#variant-option-c)|`0` or `1`|`1`|Sets the checksum option|
-|[`Z`](#variant-option-z)|`0` or `1`|`0`|Sets compression|
-|[`U`](#variant-option-u)|`0` or `1`|`1`|Sets Unicode support|
-|[`S`](#variant-option-s)|`64`|`64`|Sets the span|
+|Variant Option|Value|Effect|
+|---|:---:|---|
+|[Principal option](#principal-option)|`1`, `2`, or `3`|`J` is the value, and `C` is `1`|
+|[`J`](#variant-option-j)|`0`|No journaling|
+|_-  -_|`1`<br><small>(default)</small>|Journaling level `1`|
+|_-  -_|`2`|Journaling level `2`|
+|_-  -_|`3`|Journaling level `3`|
+|[`C`](#variant-option-c)|`0`|No checksums|
+|_-  -_|`1`<br><small>(default)</small>|Checksums|
+|[`Z`](#variant-option-z)|`0`<br><small>(default)</small>|No compression|
+|_-  -_|`1`|Compression|
+|[`U`](#variant-option-u)|`0`|Characters are written as arrays of type 82|
+|_-  -_|`1`<br><small>(default)</small>|Characters are written as Unicode arrays|
+|[`S`](#variant-option-s)|`64`<br><small>(default)</small>|Large span|
 
 !!! Info "Information"
     Component files that have both journaling and checksum properties set to `0` have been deprecated, and it is no longer possible to create files with this combination of properties. [Deprecated Functionality](../../release-notes/announcements/deprecated-functionality.md#deprecated-functionality-scheduled-for-removal) in the Release Notes explains how to identify code that creates such files in an existing codebase.
