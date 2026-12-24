@@ -62,13 +62,22 @@ The copy is atomic. If an error occurs, such as a full disk, or a strong interru
 
 Table: Variant options for `⎕FCOPY` { #variantoptionsforfcopy }
 
-|Variant Option|Valid Values|Effect|
-|---|---|---|
-|[`J`](#variant-option-j)|`0`, `1`, `2`, or `3`|Sets the journaling level|
-|[`C`](#variant-option-c)|`0` or `1`|Sets the checksum option|
-|[`Z`](#variant-option-z)|`0` or `1`|Sets compression|
-|[`U`](#variant-option-u)|`0` or `1`|Sets Unicode support|
-|[`S`](#variant-option-s)|`64`|Sets the span|
+|Variant Option|Value|Effect|
+|---|:---:|---|
+|[Principal option](#principal-option)|`1`, `2`, or `3`|`J` is the value, and `C` is `1`|
+|[`J`](#variant-option-j)|`0`|No journaling|
+|_-  -_|`1`|Journaling level `1`|
+|_-  -_|`2`|Journaling level `2`|
+|_-  -_|`3`|Journaling level `3`|
+|[`C`](#variant-option-c)|`0`|No checksums|
+|_-  -_|`1`<br><small>(default)</small>|Checksums|
+|[`Z`](#variant-option-z)|`0`|No compression|
+|_-  -_|`1`|Compression|
+|[`U`](#variant-option-u)|`0`|Characters are written as arrays of type 82|
+|_-  -_|`1`|Characters are written as Unicode arrays|
+|[`S`](#variant-option-s)|`64`<br><small>(default)</small>|Large span|
+
+The defaults of `J`, `Z`, and `U` are taken from the original file, as their sections describe.
 
 !!! Hint "Hints and Recommendations"
     Setting `('U' 0)` (no Unicode support) is discouraged, as it might cause the copy to fail with `TRANSLATION ERROR`. Similarly, using a Classic interpreter to copy files might result in `TRANSLATION ERROR`.
