@@ -3,61 +3,94 @@ search:
   boost: 2
 ---
 
-# <span>File Hold</span> `{R}←{X} ⎕FHOLD Y`{{key}}
+# <span>Component File Hold</span> `{R}←{X}⎕FHOLD Y`{{key}}
 
-## Access code 2048
+This function holds component files and external variables, so that processes that hold a file before they update it make their updates one at a time. `⎕FHOLD` requires [access code](../../programming-reference-guide/component-files/component-files.md#permission-code) 2048 for each component file.
 
-This function holds component file(s) and/or external variable(s). It is used  to synchronise access to resources shared between multiple cooperating Dyalog processes. It is not intended to synchronise access between Dyalog threads; for this purpose you should use  `:Hold`.
+Each call first releases all the holds that the process has, including those on files and variables that `Y` does not name. `⎕FHOLD` then waits until no other process holds any of the files and variables that `Y` names, and holds them all.
 
-For a  multi-threaded and multi-process application, a single `⎕FHOLD` is used to synchronise inter-process access, while `:Hold` is used in multiple threads to synchronise access between  threads in the same process. See also [Hold Statement](../../programming-reference-guide/defined-functions-and-operators/traditional-functions-and-operators/control-structures/hold.md).
+A hold makes only other calls to `⎕FHOLD` wait, and does not stop another process from reading or writing a held file. This means that a hold protects updates only between processes that all call `⎕FHOLD` first.
 
-If applied to component files, then `Y` is an integer scalar, vector, or one-row matrix of file tie numbers, or a two-row matrix whose first row contains file tie numbers and whose second row contains passnumbers.
+<h2 class="example">Example</h2>
 
-If applied to external variables, then `Y` is a simple scalar character, a character vector, a non-simple scalar character vector, or a vector of character vectors that specifies one or more names of external variable(s) (NOT the file names associated with those variables). When `Y` is simple, each character in `Y` is interpreted as a variable name. If applied to component files **and** external variables, `Y` is a vector whose elements are either integer scalars representing tie numbers, or character scalars or vectors containing names of external variables.
+If every process changes the balance in component 1 with this function, each read and replace is one update:
 
-The effect is as follows:
-
-1. **All** of the user's preceding holds (if any) are released, whether referenced in `Y` or not.
-2. Execution is suspended until the designated files are free of holds by any other task.
-3. When all the designated files are free, execution proceeds.  Until the hold is released, other tasks using `⎕FHOLD` on any of the designated files will wait.
-
-The optional left argument `X` is a non-negative integer that specifies a time-out in milliseconds. If step 2 (see above) does not complete before the time-out value specified by `X`, `⎕FHOLD` times out and signals a `TIMEOUT` error (1006) after releasing any holds that have succeeded.
-
-A time-out value of 0 indicates that the `⎕FHOLD` should time out at once without waiting if it cannot immediately acquire all holds. If `X` is `¯1`, `⎕FHOLD` behaves as the monadic case, and does not time out.
-
-If `Y` is empty, all of the user's preceding holds (if any) are released, and execution continues.
-
-A hold is released by any of the following:
-
-- Another `⎕FHOLD`
-- Untying or retying all the designated files.  If some but not all are untied or retied, they become free for another task but the hold persists for those that remain tied.
-- Termination of APL.
-- Any untrapped error or interrupt.
-- A return to immediate execution mode.
-
-A hold is not released by a request for input through `⎕` or `⍞`.
-
-`⎕FHOLD` is generally useful only when called from a defined function, as holds set in immediate execution (desk calculator) mode are released immediately.
-
-If `Y` is a matrix, the [shy](../../programming-reference-guide/introduction/results.md#shy-results) result `R` is `Y[1;]`. Otherwise, the  shy result `R` is `Y`.
-
-<h1 class="example">Examples</h1>
 ```apl
-      ⎕FHOLD 1
- 
-      ⎕FHOLD ⍬
- 
-      ⎕FHOLD ⊂'XTVAR'
- 
-      ⎕FHOLD 1 2,[0.5]0 16385
- 
-      ⎕FHOLD 1 'XTVAR'
-
-      3000 ⎕FHOLD 1
-TIMEOUT
-      3000 ⎕FHOLD 1
-           ∧
+      'accounts' ⎕FCREATE 1
+      100 ⎕FAPPEND 1
+      ∇ Deposit amount
+        ⎕FHOLD 1
+        ((⎕FREAD 1 1)+amount) ⎕FREPLACE 1 1
+      ∇
+      Deposit 50
+      ⎕FREAD 1 1
+150
 ```
+
+## Left Argument
+
+`X` is a non-negative integer time-out in milliseconds, or `¯1` for no time-out, which is the default. If `⎕FHOLD` cannot hold all the files and variables within that time, it signals `TIMEOUT` and holds none of them. With a time-out of `0`, it does not wait.
+
+`TIMEOUT` has event number 1006, which a trap with event number `0` does not include. To trap it with [`:Trap`](../../programming-reference-guide/defined-functions-and-operators/traditional-functions-and-operators/control-structures/trap.md) or [`⎕TRAP`](trap.md), use `1006`, or `1000` for all events from 1001 to 1008.
+
+<h3 class="example">Example</h3>
+
+This function makes the deposit only if no other process holds the file:
+
+```apl
+      ∇ ok←TryDeposit amount
+        :Trap 1006
+            0 ⎕FHOLD 1
+            ((⎕FREAD 1 1)+amount) ⎕FREPLACE 1 1
+            ok←1
+        :Else
+            ok←0
+        :EndTrap
+      ∇
+      TryDeposit 25
+1
+      ⎕FREAD 1 1
+175
+```
+
+## Right Argument
+
+`Y` names the component files and external variables to hold:
+
+|`Y`|Holds|
+|---|-----|
+|An integer scalar or vector, or a matrix with one row|The component files with these [tie numbers](../../programming-reference-guide/component-files/component-files.md#tie-numbers)|
+|A two-row integer matrix|The component files with the tie numbers in `Y[1;]`, which were tied with the [passnumbers](../../programming-reference-guide/component-files/component-files.md#file-access-control) in `Y[2;]`|
+|A character scalar or simple character vector|The [external variables](xt.md) whose one-character names are the characters of `Y`|
+|An enclosed character vector, or a vector of character vectors|The external variables with these names|
+|A vector of integer scalars and character scalars or vectors|The component files and external variables that its items name|
+|An empty array|Nothing, so that `⎕FHOLD` only releases holds|
+
+Only the two-row form can give passnumbers, which a file tied with a passnumber needs. For example, `⎕FHOLD 5 42` holds the files with tie numbers `5` and `42`, not the file with tie number `5` and passnumber `42`.
+
+The names in `Y` are those of external variables, not those of their files. A hold on an external variable holds its file. This means that a process that has associated another name with the same file waits too. External variables are deprecated.
+
+If a tie number is not in use, or a name is not that of an external variable, `FILE TIE ERROR` is signalled.
+
+## Result
+
+`R` is the [shy](../../programming-reference-guide/introduction/results.md#shy-results) value `Y[1;]` if `Y` is a matrix, and `Y` otherwise.
+
+## Releasing Holds
+
+A hold lasts until one of these happens:
+
+- The process calls `⎕FHOLD` again, which first releases all its holds. `⎕FHOLD ⍬` releases them all.
+- The file is [untied](funtie.md). Holds on other files remain.
+- Execution returns to immediate execution, including when an untrapped error or an interrupt suspends a function. A hold made in immediate execution is therefore released at once.
+- The process asks for [evaluated input](evaluated-input-output.md) with `⎕`.
+- The APL session ends.
+
+A trapped error, and a request for [character input](character-input-output.md) with `⍞`, do not release holds.
+
+## Holds and Threads
+
+Holds belong to the process, not to a thread. A `⎕FHOLD` in one thread does not wait for a file that another thread of the same process holds. Instead, it releases that thread's holds and makes its own. To synchronise threads, use [`:Hold`](../../programming-reference-guide/defined-functions-and-operators/traditional-functions-and-operators/control-structures/hold.md). In an application whose processes each run several threads, `⎕FHOLD` synchronises the processes and `:Hold` synchronises the threads within each process.
 
 <!-- Hidden search keywords -->
 <div style="display: none;">

@@ -76,7 +76,7 @@ For example, the value 41 (1+8+32) authorises `⎕FREAD`, `⎕FAPPEND`, and `⎕
 
 When the user attempts to tie a file using `⎕FTIE` or `⎕FSTIE` a row of the access matrix is selected to control this and subsequent operations.
 
-If the user is the owner, and the owner's user ID does not appear in the access matrix, the value (`⎕AI[1] ¯1 0`) is conceptually appended to the access matrix. This ensures that the owner has full access rights unless they are explicitly restricted.
+The owner of a file is the user whose user number created it, and rows for all users do not apply to the owner. Unless a row of the access matrix has the owner's user number, the owner has full access with passnumber 0, and no access with any other passnumber.
 
 The chosen row is the first row in which the value in column 1 of the access matrix matches the user ID and the value in column 3 matches the supplied passnumber which is taken to be zero if omitted.
 

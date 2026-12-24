@@ -3,20 +3,41 @@ search:
   boost: 2
 ---
 
-# <span>File Read Access</span> `R←⎕FRDAC Y`{{key}}
+# <span>Read File Access Matrix</span> `R←⎕FRDAC Y`{{key}}
 
-## Access code 4096
+This function reports the access matrix of a component file. `⎕FRDAC` requires [access code](../../programming-reference-guide/component-files/component-files.md#permission-code) 4096.
 
-`Y` must be a simple integer scalar or 1 or 2 element vector containing the file tie number followed by an optional passnumber. If the passnumber is omitted it is assumed to be zero. The result is the access matrix for the designated file.
+<h2 class="example">Example</h2>
 
-For details see [File Access Control](../../programming-reference-guide/component-files/component-files.md#file-access-control).
-
-<h2 class="example">Examples</h2>
 ```apl
+      'sales' ⎕FCREATE 1
+      M←[   0  1  0
+         1001 ¯1 42]
+      M ⎕FSTAC 1
       ⎕FRDAC 1
-28 2105 16385
- 0 2073 16385
-31   ¯1     0
+   0  1  0
+1001 ¯1 42
+```
+
+## Right Argument
+
+`Y` is a simple integer scalar or vector:
+
+|Element|Content|
+|-------|-------|
+|`⊃Y`|The [tie number](../../programming-reference-guide/component-files/component-files.md#tie-numbers) of the file|
+|`2⊃Y` (optional)|The [passnumber](../../programming-reference-guide/component-files/component-files.md#file-access-control); the default is `0`|
+
+## Result
+
+`R` is the access matrix, a simple integer matrix with three columns, as the [left argument](fstac.md#left-argument) of [`⎕FSTAC`](fstac.md) describes. A file whose access matrix has not been set has one with no rows.
+
+<h3 class="example">Example</h3>
+
+```apl
+      'budget' ⎕FCREATE 2
+      ⍴⎕FRDAC 2
+0 3
 ```
 
 <!-- Hidden search keywords -->

@@ -54,7 +54,7 @@ search:
 |[`⎕FDROP`](../fdrop.md)   |Drop Components            |Monadic function|
 |[`⎕FERASE`](../ferase.md)  |Erase Component File       |Dyadic function|
 |[`⎕FHIST`](../fhist.md)   |Component File History     |Monadic function|
-|[`⎕FHOLD`](../fhold.md)   |File Hold                  |Ambivalent function|
+|[`⎕FHOLD`](../fhold.md)   |Component File Hold        |Ambivalent function|
 |[`⎕FIX`](../fix.md)      |Fix           |Ambivalent function|
 |[`⎕FLIB`](../flib.md)    |List Component Files       |Monadic function|
 |[`⎕FMT`](../format-dyadic.md)  |Format array                               |Dyadic function|
@@ -63,14 +63,14 @@ search:
 |[`⎕FNUMS`](../fnums.md)   |Component File Tie Numbers |Constant|
 |[`⎕FPROPS`](../fprops.md)  |File Properties            |Dyadic function|
 |[`⎕FR`](../fr.md) |Floating-Point Representation|Variable|
-|[`⎕FRDAC`](../frdac.md)   |Read File Access matrix    |Monadic function|
+|[`⎕FRDAC`](../frdac.md)   |Read File Access Matrix    |Monadic function|
 |[`⎕FRDCI`](../frdci.md)   |Read Component Information |Monadic function|
 |[`⎕FREAD`](../fread.md)   |Read Component             |Monadic function|
 |[`⎕FRENAME`](../frename.md) |Rename Component File      |Dyadic function|
 |[`⎕FREPLACE`](../freplace.md)|Replace Component          |Dyadic function|
 |[`⎕FRESIZE`](../fresize.md) |File Resize                |Ambivalent function|
 |[`⎕FSIZE`](../fsize.md)   |Component File Size        |Monadic function|
-|[`⎕FSTAC`](../fstac.md)   |Set File Access matrix     |Dyadic function|
+|[`⎕FSTAC`](../fstac.md)   |Set Component File Access Matrix|Dyadic function|
 |[`⎕FSTIE`](../fstie.md)   |Share-Tie Component File   |Dyadic function|
 |[`⎕FTIE`](../ftie.md)    |Exclusive-Tie Component File|Dyadic function|
 |[`⎕FUNTIE`](../funtie.md)  |Untie Component Files      |Monadic function|
