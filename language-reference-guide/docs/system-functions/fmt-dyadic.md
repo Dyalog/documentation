@@ -87,7 +87,7 @@ where:
 
 The delimiters `⍞⍞` around text and patterns can be replaced by any of the pairs `<>`, `⊂⊃`, `⎕⎕`, and `¨¨`.
 
-Phrases, qualifiers, and affixtures are case-sensitive, and must be in upper case.
+Phrases, qualifiers, and affixtures are case-sensitive, and must be in uppercase.
 
 ### Repetition and Grouping
 
