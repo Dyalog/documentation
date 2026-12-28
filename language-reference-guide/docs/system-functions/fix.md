@@ -244,29 +244,29 @@ The `InjectReferences` variant option specifies where `⎕FIX` inserts internal 
 
 The default is `'InClasses'`.
 
-The examples in this section use this family tree of objects. `Casey` and `Drew` are classes, and `Blake`, `Eden`, and `Fay` are namespaces. `Alex` is first a namespace, and then a class:
+The examples in this section use this family tree of objects. The names of classes begin with a vowel, and the names of namespaces begin with a consonant. The top object is the namespace `Sam` in one script, and the class `Alex` in the other:
 
-![Alex contains Blake and Drew; Blake contains Casey; Drew contains Eden and Fay](../img/fix-inject-tree.svg)
+![Sam or Alex contains Robin and Oakley; Robin contains Eden; Oakley contains Drew and Kim](../img/fix-inject-tree.svg)
 
-In each table, a row shows the objects that the code in one object can refer to. In each diagram, an arrow points from an object to each object that its code can refer to, in the colour of the object that contains the code.
+In each table, a row shows the objects that the code in one object can refer to. In each diagram, an arrow points from an object to each object whose code can refer to it, as an assignment arrow points from a value to the name that receives it. The arrows that point to an object have the colour of that object.
 
 #### Namespace at the Top
 
-`Alex` is a namespace:
+`Sam` is a namespace:
 
 ```apl
-      :Namespace Alex
-          :Namespace Blake
-              :Class Casey
+      :Namespace Sam
+          :Namespace Robin
+              :Class Eden
               :Access Public
               :EndClass
           :EndNamespace
 
-          :Class Drew
+          :Class Oakley
           :Access Public
-              :Namespace Eden
+              :Namespace Drew
               :EndNamespace
-              :Namespace Fay
+              :Namespace Kim
               :EndNamespace
           :EndClass
       :EndNamespace
@@ -274,52 +274,52 @@ In each table, a row shows the objects that the code in one object can refer to.
 
 <h5 class="example">Example</h5>
 
-`Alex` is fixed again from its script with `InjectReferences` set to `'All'`:
+`Sam` is fixed again from its script with `InjectReferences` set to `'All'`:
 
 ```apl
-      2(⎕FIX⍠'InjectReferences' 'All')62 ⎕ATX 'Alex'
+      2(⎕FIX⍠'InjectReferences' 'All')62 ⎕ATX 'Sam'
 ```
 
-Now code in `Alex` can refer to `Blake`, `Casey`, `Drew`, `Eden`, and `Fay`, and code in `Blake` can refer to `Casey` and `Drew`. With `InjectReferences` set to `'InClasses'`:
+Now code in `Sam` can refer to `Robin`, `Eden`, `Oakley`, `Drew`, and `Kim`, and code in `Robin` can refer to `Eden` and `Oakley`. With `InjectReferences` set to `'InClasses'`:
 
 ```apl
-      2(⎕FIX⍠'InjectReferences' 'InClasses')62 ⎕ATX 'Alex'
+      2(⎕FIX⍠'InjectReferences' 'InClasses')62 ⎕ATX 'Sam'
 ```
 
-Code in `Alex` can refer only to `Blake` and `Drew`, and code in `Blake` can refer only to `Casey`.
+Code in `Sam` can refer only to `Robin` and `Oakley`, and code in `Robin` can refer only to `Eden`.
 
-|`'All'`|`Alex`|`Blake`|`Casey`|`Drew`|`Eden`|`Fay`|
+|`'All'`|`Sam`|`Robin`|`Eden`|`Oakley`|`Drew`|`Kim`|
 |---|---|---|---|---|---|---|
-|`Alex`|&nbsp;|✔|✔|✔|✔|✔|
-|`Blake`|&nbsp;|&nbsp;|✔|✔|&nbsp;|&nbsp;|
-|`Casey`|✔|✔|✔|&nbsp;|&nbsp;|&nbsp;|
-|`Drew`|✔|✔|&nbsp;|✔|✔|✔|
-|`Eden`|&nbsp;|&nbsp;|&nbsp;|&nbsp;|&nbsp;|✔|
-|`Fay`|&nbsp;|&nbsp;|&nbsp;|&nbsp;|✔|&nbsp;|
+|`Sam`|&nbsp;|✔|✔|✔|✔|✔|
+|`Robin`|&nbsp;|&nbsp;|✔|✔|&nbsp;|&nbsp;|
+|`Eden`|✔|✔|✔|&nbsp;|&nbsp;|&nbsp;|
+|`Oakley`|✔|✔|&nbsp;|✔|✔|✔|
+|`Drew`|&nbsp;|&nbsp;|&nbsp;|&nbsp;|&nbsp;|✔|
+|`Kim`|&nbsp;|&nbsp;|&nbsp;|&nbsp;|✔|&nbsp;|
 
-![With InjectReferences set to 'All', when Alex is a namespace, arrows point from each object to the objects that its code can refer to](../img/fix-inject-namespace-all.svg)
+![With InjectReferences set to 'All', when the top object is a namespace, an arrow points from each object to each object whose code can refer to it](../img/fix-inject-namespace-all.svg)
 
-|`'InClasses'`|`Alex`|`Blake`|`Casey`|`Drew`|`Eden`|`Fay`|
+|`'InClasses'`|`Sam`|`Robin`|`Eden`|`Oakley`|`Drew`|`Kim`|
 |---|---|---|---|---|---|---|
-|`Alex`|&nbsp;|✔|&nbsp;|✔|&nbsp;|&nbsp;|
-|`Blake`|&nbsp;|&nbsp;|✔|&nbsp;|&nbsp;|&nbsp;|
-|`Casey`|✔|✔|✔|&nbsp;|&nbsp;|&nbsp;|
-|`Drew`|✔|✔|&nbsp;|✔|✔|✔|
-|`Eden`|&nbsp;|&nbsp;|&nbsp;|&nbsp;|&nbsp;|&nbsp;|
-|`Fay`|&nbsp;|&nbsp;|&nbsp;|&nbsp;|&nbsp;|&nbsp;|
-
-![With InjectReferences set to 'InClasses', when Alex is a namespace, arrows point from each object to the objects that its code can refer to](../img/fix-inject-namespace-inclasses.svg)
-
-|`'None'`|`Alex`|`Blake`|`Casey`|`Drew`|`Eden`|`Fay`|
-|---|---|---|---|---|---|---|
-|`Alex`|&nbsp;|✔|&nbsp;|✔|&nbsp;|&nbsp;|
-|`Blake`|&nbsp;|&nbsp;|✔|&nbsp;|&nbsp;|&nbsp;|
-|`Casey`|&nbsp;|&nbsp;|&nbsp;|&nbsp;|&nbsp;|&nbsp;|
+|`Sam`|&nbsp;|✔|&nbsp;|✔|&nbsp;|&nbsp;|
+|`Robin`|&nbsp;|&nbsp;|✔|&nbsp;|&nbsp;|&nbsp;|
+|`Eden`|✔|✔|✔|&nbsp;|&nbsp;|&nbsp;|
+|`Oakley`|✔|✔|&nbsp;|✔|✔|✔|
 |`Drew`|&nbsp;|&nbsp;|&nbsp;|&nbsp;|&nbsp;|&nbsp;|
-|`Eden`|&nbsp;|&nbsp;|&nbsp;|&nbsp;|&nbsp;|&nbsp;|
-|`Fay`|&nbsp;|&nbsp;|&nbsp;|&nbsp;|&nbsp;|&nbsp;|
+|`Kim`|&nbsp;|&nbsp;|&nbsp;|&nbsp;|&nbsp;|&nbsp;|
 
-![With InjectReferences set to 'None', when Alex is a namespace, arrows point from each object to the objects that its code can refer to](../img/fix-inject-namespace-none.svg)
+![With InjectReferences set to 'InClasses', when the top object is a namespace, an arrow points from each object to each object whose code can refer to it](../img/fix-inject-namespace-inclasses.svg)
+
+|`'None'`|`Sam`|`Robin`|`Eden`|`Oakley`|`Drew`|`Kim`|
+|---|---|---|---|---|---|---|
+|`Sam`|&nbsp;|✔|&nbsp;|✔|&nbsp;|&nbsp;|
+|`Robin`|&nbsp;|&nbsp;|✔|&nbsp;|&nbsp;|&nbsp;|
+|`Eden`|&nbsp;|&nbsp;|&nbsp;|&nbsp;|&nbsp;|&nbsp;|
+|`Oakley`|&nbsp;|&nbsp;|&nbsp;|&nbsp;|&nbsp;|&nbsp;|
+|`Drew`|&nbsp;|&nbsp;|&nbsp;|&nbsp;|&nbsp;|&nbsp;|
+|`Kim`|&nbsp;|&nbsp;|&nbsp;|&nbsp;|&nbsp;|&nbsp;|
+
+![With InjectReferences set to 'None', when the top object is a namespace, an arrow points from each object to each object whose code can refer to it](../img/fix-inject-namespace-none.svg)
 
 #### Class at the Top
 
@@ -328,56 +328,56 @@ Code in `Alex` can refer only to `Blake` and `Drew`, and code in `Blake` can ref
 ```apl
       :Class Alex
       :Access Public
-          :Namespace Blake
-              :Class Casey
+          :Namespace Robin
+              :Class Eden
               :Access Public
               :EndClass
           :EndNamespace
 
-          :Class Drew
+          :Class Oakley
           :Access Public
-              :Namespace Eden
+              :Namespace Drew
               :EndNamespace
-              :Namespace Fay
+              :Namespace Kim
               :EndNamespace
           :EndClass
       :EndClass
 ```
 
-`Alex` is fixed again from its script with each value of `InjectReferences`, as for the namespace:
+`Alex` is fixed again from its script with each value of `InjectReferences`, as `Sam` is:
 
-|`'All'`|`Alex`|`Blake`|`Casey`|`Drew`|`Eden`|`Fay`|
+|`'All'`|`Alex`|`Robin`|`Eden`|`Oakley`|`Drew`|`Kim`|
 |---|---|---|---|---|---|---|
 |`Alex`|✔|✔|✔|✔|✔|✔|
-|`Blake`|&nbsp;|&nbsp;|✔|✔|&nbsp;|&nbsp;|
-|`Casey`|✔|✔|✔|&nbsp;|&nbsp;|&nbsp;|
-|`Drew`|✔|✔|&nbsp;|✔|✔|✔|
-|`Eden`|&nbsp;|&nbsp;|&nbsp;|&nbsp;|&nbsp;|✔|
-|`Fay`|&nbsp;|&nbsp;|&nbsp;|&nbsp;|✔|&nbsp;|
+|`Robin`|&nbsp;|&nbsp;|✔|✔|&nbsp;|&nbsp;|
+|`Eden`|✔|✔|✔|&nbsp;|&nbsp;|&nbsp;|
+|`Oakley`|✔|✔|&nbsp;|✔|✔|✔|
+|`Drew`|&nbsp;|&nbsp;|&nbsp;|&nbsp;|&nbsp;|✔|
+|`Kim`|&nbsp;|&nbsp;|&nbsp;|&nbsp;|✔|&nbsp;|
 
-![With InjectReferences set to 'All', when Alex is a class, arrows point from each object to the objects that its code can refer to](../img/fix-inject-class-all.svg)
+![With InjectReferences set to 'All', when the top object is a class, an arrow points from each object to each object whose code can refer to it](../img/fix-inject-class-all.svg)
 
-|`'InClasses'`|`Alex`|`Blake`|`Casey`|`Drew`|`Eden`|`Fay`|
+|`'InClasses'`|`Alex`|`Robin`|`Eden`|`Oakley`|`Drew`|`Kim`|
 |---|---|---|---|---|---|---|
 |`Alex`|✔|✔|✔|✔|✔|✔|
-|`Blake`|&nbsp;|&nbsp;|✔|&nbsp;|&nbsp;|&nbsp;|
-|`Casey`|✔|✔|✔|&nbsp;|&nbsp;|&nbsp;|
-|`Drew`|✔|✔|&nbsp;|✔|✔|✔|
-|`Eden`|&nbsp;|&nbsp;|&nbsp;|&nbsp;|&nbsp;|&nbsp;|
-|`Fay`|&nbsp;|&nbsp;|&nbsp;|&nbsp;|&nbsp;|&nbsp;|
+|`Robin`|&nbsp;|&nbsp;|✔|&nbsp;|&nbsp;|&nbsp;|
+|`Eden`|✔|✔|✔|&nbsp;|&nbsp;|&nbsp;|
+|`Oakley`|✔|✔|&nbsp;|✔|✔|✔|
+|`Drew`|&nbsp;|&nbsp;|&nbsp;|&nbsp;|&nbsp;|&nbsp;|
+|`Kim`|&nbsp;|&nbsp;|&nbsp;|&nbsp;|&nbsp;|&nbsp;|
 
-![With InjectReferences set to 'InClasses', when Alex is a class, arrows point from each object to the objects that its code can refer to](../img/fix-inject-class-inclasses.svg)
+![With InjectReferences set to 'InClasses', when the top object is a class, an arrow points from each object to each object whose code can refer to it](../img/fix-inject-class-inclasses.svg)
 
-|`'None'`|`Alex`|`Blake`|`Casey`|`Drew`|`Eden`|`Fay`|
+|`'None'`|`Alex`|`Robin`|`Eden`|`Oakley`|`Drew`|`Kim`|
 |---|---|---|---|---|---|---|
 |`Alex`|&nbsp;|&nbsp;|&nbsp;|&nbsp;|&nbsp;|&nbsp;|
-|`Blake`|&nbsp;|&nbsp;|✔|&nbsp;|&nbsp;|&nbsp;|
-|`Casey`|&nbsp;|&nbsp;|&nbsp;|&nbsp;|&nbsp;|&nbsp;|
-|`Drew`|&nbsp;|&nbsp;|&nbsp;|&nbsp;|&nbsp;|&nbsp;|
+|`Robin`|&nbsp;|&nbsp;|✔|&nbsp;|&nbsp;|&nbsp;|
 |`Eden`|&nbsp;|&nbsp;|&nbsp;|&nbsp;|&nbsp;|&nbsp;|
-|`Fay`|&nbsp;|&nbsp;|&nbsp;|&nbsp;|&nbsp;|&nbsp;|
+|`Oakley`|&nbsp;|&nbsp;|&nbsp;|&nbsp;|&nbsp;|&nbsp;|
+|`Drew`|&nbsp;|&nbsp;|&nbsp;|&nbsp;|&nbsp;|&nbsp;|
+|`Kim`|&nbsp;|&nbsp;|&nbsp;|&nbsp;|&nbsp;|&nbsp;|
 
-![With InjectReferences set to 'None', when Alex is a class, arrows point from each object to the objects that its code can refer to](../img/fix-inject-class-none.svg)
+![With InjectReferences set to 'None', when the top object is a class, an arrow points from each object to each object whose code can refer to it](../img/fix-inject-class-none.svg)
 
 <!-- Hidden search keywords -->
 <div style="display: none;">

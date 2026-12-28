@@ -59,7 +59,7 @@ The header of the first definition has too many names, and the third line of the
 
 ## Normalised Source
 
-`⎕FX` defines the function or operator in normalised form, and does not keep its source as typed: redundant blanks outside comments are removed, system names are written in upper case, and numbers are written in their simplest form. [`⎕ATX`](atx.md) returns the normalised source. [`⎕FIX`](fix.md) keeps the source as typed.
+`⎕FX` defines the function or operator in normalised form, and does not keep its source as typed. [`⎕ATX`](atx.md) returns the normalised source. [`⎕FIX`](fix.md) keeps the source as typed.
 
 <h3 class="example">Example</h3>
 
