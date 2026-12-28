@@ -58,6 +58,18 @@ A value that does not have exactly one element signals `LENGTH ERROR`, and any o
 8 13 10
 ```
 
+!!! Hint "Hints and Recommendations"
+    With the default value, `⊃0⍴⊂` gives the type of an array, as monadic `∊` does when `⎕ML` is `0`, and `|≡` gives the depth as a positive number, as `≡` does when `⎕ML≥2`:
+
+    ```apl
+          ⎕ML←1
+          X←2(3 4)
+          ⊃0⍴⊂X
+    0  0 0
+          |≡X
+    2
+    ```
+
 ## Scope
 
 `⎕ML` has [namespace scope](system-functions-by-category.md#system-variables). A new namespace starts with the value of the namespace that creates it, and a function that localises `⎕ML` starts with its current value. In a dfn, an assignment to `⎕ML` is [local to the dfn](../../programming-reference-guide/defined-functions-and-operators/dfns-and-dops/global-local-names.md), as for any other name.

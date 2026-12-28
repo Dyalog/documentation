@@ -67,6 +67,24 @@ A value that does not have exactly one element signals `LENGTH ERROR`, and any o
 1 2 3
 ```
 
+!!! Hint "Hints and Recommendations"
+    A primitive function can use a different index origin, without an assignment to `⎕IO`, by calling it in a temporary namespace that has the other value. [Array notation](../../programming-reference-guide/introduction/arrays/array-notation.md#namespaces) creates such a namespace:
+
+    ```apl
+          (⎕IO:0).⍳5
+    0 1 2 3 4
+          ⎕IO
+    1
+    ```
+
+    Do this with `?` only if `⎕RL` selects the operating system's random number generator, that is, if `2=⊃⌽⎕RL`. With the other generators, the temporary namespace advances its own copy of the generator, and the calls can give the same numbers, even when the seed is `⍬`:
+
+    ```apl
+          ⎕RL←⍬ 1
+          ((⎕IO:0).?5⍴1000)≡(⎕IO:0).?5⍴1000
+    1
+    ```
+
 <!-- Hidden search keywords -->
 <div style="display: none;">
   ⎕IO IO
