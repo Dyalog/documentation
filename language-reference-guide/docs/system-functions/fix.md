@@ -244,7 +244,7 @@ The `InjectReferences` variant option specifies where `⎕FIX` inserts internal 
 
 The default is `'InClasses'`.
 
-The examples in this section use this family tree of objects. The names of classes begin with a vowel, and the names of namespaces begin with a consonant. The top object is the namespace `Sam` in one script, and the class `Alex` in the other:
+The examples in this section use this family tree of objects. The names of classes begin with a vowel and are white in the diagrams, and the names of namespaces begin with a consonant and are black. The top object is the namespace `Sam` in one script, and the class `Alex` in the other:
 
 ![Sam or Alex contains Robin and Oakley; Robin contains Eden; Oakley contains Drew and Kim](../img/fix-inject-tree.svg)
 
@@ -315,7 +315,7 @@ Code in `Sam` can refer only to `Robin` and `Oakley`, and code in `Robin` can re
 |`Sam`|&nbsp;|✔|&nbsp;|✔|&nbsp;|&nbsp;|
 |`Robin`|&nbsp;|&nbsp;|✔|&nbsp;|&nbsp;|&nbsp;|
 |`Eden`|&nbsp;|&nbsp;|&nbsp;|&nbsp;|&nbsp;|&nbsp;|
-|`Oakley`|&nbsp;|&nbsp;|&nbsp;|&nbsp;|&nbsp;|&nbsp;|
+|`Oakley`|&nbsp;|&nbsp;|&nbsp;|&nbsp;|✔|✔|
 |`Drew`|&nbsp;|&nbsp;|&nbsp;|&nbsp;|&nbsp;|&nbsp;|
 |`Kim`|&nbsp;|&nbsp;|&nbsp;|&nbsp;|&nbsp;|&nbsp;|
 
@@ -351,7 +351,7 @@ Code in `Sam` can refer only to `Robin` and `Oakley`, and code in `Robin` can re
 |`Alex`|✔|✔|✔|✔|✔|✔|
 |`Robin`|&nbsp;|&nbsp;|✔|✔|&nbsp;|&nbsp;|
 |`Eden`|✔|✔|✔|&nbsp;|&nbsp;|&nbsp;|
-|`Oakley`|✔|✔|&nbsp;|✔|✔|✔|
+|`Oakley`|✔|✔|✔|✔|✔|✔|
 |`Drew`|&nbsp;|&nbsp;|&nbsp;|&nbsp;|&nbsp;|✔|
 |`Kim`|&nbsp;|&nbsp;|&nbsp;|&nbsp;|✔|&nbsp;|
 
@@ -362,7 +362,7 @@ Code in `Sam` can refer only to `Robin` and `Oakley`, and code in `Robin` can re
 |`Alex`|✔|✔|✔|✔|✔|✔|
 |`Robin`|&nbsp;|&nbsp;|✔|&nbsp;|&nbsp;|&nbsp;|
 |`Eden`|✔|✔|✔|&nbsp;|&nbsp;|&nbsp;|
-|`Oakley`|✔|✔|&nbsp;|✔|✔|✔|
+|`Oakley`|✔|✔|✔|✔|✔|✔|
 |`Drew`|&nbsp;|&nbsp;|&nbsp;|&nbsp;|&nbsp;|&nbsp;|
 |`Kim`|&nbsp;|&nbsp;|&nbsp;|&nbsp;|&nbsp;|&nbsp;|
 
@@ -370,10 +370,10 @@ Code in `Sam` can refer only to `Robin` and `Oakley`, and code in `Robin` can re
 
 |`'None'`|`Alex`|`Robin`|`Eden`|`Oakley`|`Drew`|`Kim`|
 |---|---|---|---|---|---|---|
-|`Alex`|&nbsp;|&nbsp;|&nbsp;|&nbsp;|&nbsp;|&nbsp;|
+|`Alex`|&nbsp;|✔|&nbsp;|✔|&nbsp;|&nbsp;|
 |`Robin`|&nbsp;|&nbsp;|✔|&nbsp;|&nbsp;|&nbsp;|
 |`Eden`|&nbsp;|&nbsp;|&nbsp;|&nbsp;|&nbsp;|&nbsp;|
-|`Oakley`|&nbsp;|&nbsp;|&nbsp;|&nbsp;|&nbsp;|&nbsp;|
+|`Oakley`|&nbsp;|&nbsp;|&nbsp;|&nbsp;|✔|✔|
 |`Drew`|&nbsp;|&nbsp;|&nbsp;|&nbsp;|&nbsp;|&nbsp;|
 |`Kim`|&nbsp;|&nbsp;|&nbsp;|&nbsp;|&nbsp;|&nbsp;|
 
