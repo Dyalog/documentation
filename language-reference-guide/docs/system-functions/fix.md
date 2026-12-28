@@ -244,11 +244,13 @@ The `InjectReferences` variant option specifies where `⎕FIX` inserts internal 
 
 The default is `'InClasses'`.
 
-The examples in this section use this family tree of objects. The names of classes begin with a vowel and are white in the diagrams, and the names of namespaces begin with a consonant and are black. The top object is the namespace `Sam` in one script, and the class `Alex` in the other:
+The examples in this section use this family tree of objects. The names of classes begin with a vowel and are white in the diagrams, and the names of namespaces begin with a consonant and are black. The top object is the namespace `Sam` in one script, and the class `Alex` in the other, as [](#fix-inject-tree) shows.
+
+Figure: Family tree of the objects in the examples { #fix-inject-tree }
 
 ![Sam or Alex contains Robin and Oakley; Robin contains Eden; Oakley contains Drew and Kim](../img/fix-inject-tree.svg)
 
-In each table, a row shows the objects that the code in one object can refer to. In each diagram, an arrow points from an object to each object whose code can refer to it, as an assignment arrow points from a value to the name that receives it. The arrows that point to an object have the colour of that object.
+In each table, a row shows the objects that the code in one object can refer to. Each table is followed by a diagram of the same references ([](#fix-inject-namespace-all) to [](#fix-inject-class-none)). In each diagram, an arrow points from an object to each object whose code can refer to it, as an assignment arrow points from a value to the name that receives it. The arrows that point to an object have the colour of that object.
 
 #### Namespace at the Top
 
@@ -297,7 +299,9 @@ Code in `Sam` can refer only to `Robin` and `Oakley`, and code in `Robin` can re
 |`Drew`|&nbsp;|&nbsp;|&nbsp;|&nbsp;|&nbsp;|✔|
 |`Kim`|&nbsp;|&nbsp;|&nbsp;|&nbsp;|✔|&nbsp;|
 
-![With InjectReferences set to 'All', when the top object is a namespace, an arrow points from each object to each object whose code can refer to it](../img/fix-inject-namespace-all.svg)
+Figure: References with `InjectReferences` set to `'All'` and the namespace `Sam` at the top { #fix-inject-namespace-all }
+
+![Diagram of the references in the preceding table](../img/fix-inject-namespace-all.svg)
 
 |`'InClasses'`|`Sam`|`Robin`|`Eden`|`Oakley`|`Drew`|`Kim`|
 |---|---|---|---|---|---|---|
@@ -308,7 +312,9 @@ Code in `Sam` can refer only to `Robin` and `Oakley`, and code in `Robin` can re
 |`Drew`|&nbsp;|&nbsp;|&nbsp;|&nbsp;|&nbsp;|&nbsp;|
 |`Kim`|&nbsp;|&nbsp;|&nbsp;|&nbsp;|&nbsp;|&nbsp;|
 
-![With InjectReferences set to 'InClasses', when the top object is a namespace, an arrow points from each object to each object whose code can refer to it](../img/fix-inject-namespace-inclasses.svg)
+Figure: References with `InjectReferences` set to `'InClasses'` and the namespace `Sam` at the top { #fix-inject-namespace-inclasses }
+
+![Diagram of the references in the preceding table](../img/fix-inject-namespace-inclasses.svg)
 
 |`'None'`|`Sam`|`Robin`|`Eden`|`Oakley`|`Drew`|`Kim`|
 |---|---|---|---|---|---|---|
@@ -319,7 +325,9 @@ Code in `Sam` can refer only to `Robin` and `Oakley`, and code in `Robin` can re
 |`Drew`|&nbsp;|&nbsp;|&nbsp;|&nbsp;|&nbsp;|&nbsp;|
 |`Kim`|&nbsp;|&nbsp;|&nbsp;|&nbsp;|&nbsp;|&nbsp;|
 
-![With InjectReferences set to 'None', when the top object is a namespace, an arrow points from each object to each object whose code can refer to it](../img/fix-inject-namespace-none.svg)
+Figure: References with `InjectReferences` set to `'None'` and the namespace `Sam` at the top { #fix-inject-namespace-none }
+
+![Diagram of the references in the preceding table](../img/fix-inject-namespace-none.svg)
 
 #### Class at the Top
 
@@ -355,7 +363,9 @@ Code in `Sam` can refer only to `Robin` and `Oakley`, and code in `Robin` can re
 |`Drew`|&nbsp;|&nbsp;|&nbsp;|&nbsp;|&nbsp;|✔|
 |`Kim`|&nbsp;|&nbsp;|&nbsp;|&nbsp;|✔|&nbsp;|
 
-![With InjectReferences set to 'All', when the top object is a class, an arrow points from each object to each object whose code can refer to it](../img/fix-inject-class-all.svg)
+Figure: References with `InjectReferences` set to `'All'` and the class `Alex` at the top { #fix-inject-class-all }
+
+![Diagram of the references in the preceding table](../img/fix-inject-class-all.svg)
 
 |`'InClasses'`|`Alex`|`Robin`|`Eden`|`Oakley`|`Drew`|`Kim`|
 |---|---|---|---|---|---|---|
@@ -366,7 +376,9 @@ Code in `Sam` can refer only to `Robin` and `Oakley`, and code in `Robin` can re
 |`Drew`|&nbsp;|&nbsp;|&nbsp;|&nbsp;|&nbsp;|&nbsp;|
 |`Kim`|&nbsp;|&nbsp;|&nbsp;|&nbsp;|&nbsp;|&nbsp;|
 
-![With InjectReferences set to 'InClasses', when the top object is a class, an arrow points from each object to each object whose code can refer to it](../img/fix-inject-class-inclasses.svg)
+Figure: References with `InjectReferences` set to `'InClasses'` and the class `Alex` at the top { #fix-inject-class-inclasses }
+
+![Diagram of the references in the preceding table](../img/fix-inject-class-inclasses.svg)
 
 |`'None'`|`Alex`|`Robin`|`Eden`|`Oakley`|`Drew`|`Kim`|
 |---|---|---|---|---|---|---|
@@ -377,7 +389,9 @@ Code in `Sam` can refer only to `Robin` and `Oakley`, and code in `Robin` can re
 |`Drew`|&nbsp;|&nbsp;|&nbsp;|&nbsp;|&nbsp;|&nbsp;|
 |`Kim`|&nbsp;|&nbsp;|&nbsp;|&nbsp;|&nbsp;|&nbsp;|
 
-![With InjectReferences set to 'None', when the top object is a class, an arrow points from each object to each object whose code can refer to it](../img/fix-inject-class-none.svg)
+Figure: References with `InjectReferences` set to `'None'` and the class `Alex` at the top { #fix-inject-class-none }
+
+![Diagram of the references in the preceding table](../img/fix-inject-class-none.svg)
 
 <!-- Hidden search keywords -->
 <div style="display: none;">
