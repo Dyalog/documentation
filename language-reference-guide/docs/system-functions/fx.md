@@ -26,17 +26,7 @@ This function defines a function or operator from its representation.
 
 Blanks are allowed anywhere except within names and constants. In a matrix or vector, as in `⎕VR` form, the first line can start with `∇` and the last line can be `∇`. If the first line starts with `∇`, the last line must be `∇`.
 
-A character vector without carriage returns is a vector of lines that each have one character. A one-line dfn must therefore be enclosed.
-
-<h3 class="example">Example</h3>
-
-`⎕FX 'Double←{2×⍵}'` defines a function named `D`, with one line for each of the other characters. Enclosed, the dfn is one line:
-
-```apl
-      ⎕FX ,⊂'Double←{2×⍵}'
-      Double 21
-42
-```
+A character vector without carriage returns is a vector of lines that each have one character. A definition with one line, such as the dfn `Double←{2×⍵}` or the traditional function `(x y)←x Pair y`, must therefore be a vector with one item, such as `,⊂'(x y)←x Pair y'`, or a matrix with one row, such as `⍉⍪'(x y)←x Pair y'`. An enclosed character vector is a scalar, which signals `RANK ERROR`.
 
 ## Result
 
@@ -67,6 +57,22 @@ The header of the first definition has too many names, and the third line of the
 2
 ```
 
+## Normalised Source
+
+`⎕FX` defines the function or operator in normalised form, and does not keep its source as typed: redundant blanks outside comments are removed, system names are written in upper case, and numbers are written in their simplest form. [`⎕ATX`](atx.md) returns the normalised source. [`⎕FIX`](fix.md) keeps the source as typed.
+
+<h3 class="example">Example</h3>
+
+```apl
+      ⍪62 ⎕ATX ⎕FX 'r ← Foo' '  r←   ⎕dr 1.000'
+  r←Foo
+  r←⎕DR 1
+      2 ⎕FIX 'r ← Goo' '  r←   ⎕dr 1.000'
+      ⍪62 ⎕ATX 'Goo'
+ r ← Goo
+   r←   ⎕dr 1.000
+```
+
 ## Namespaces
 
 `⎕FX` defines the function or operator in the current namespace. To define it in another namespace, prefix `⎕FX` with the name of the namespace, or a reference to it.
@@ -80,11 +86,11 @@ The header of the first definition has too many names, and the third line of the
 2.5
 ```
 
-In a scripted namespace, class, or instance, `⎕FX` defines the function or operator, but does not add it to the script: [`⎕SRC`](src.md) returns the script unchanged. The Editor and [`⎕FIX`](fix.md) update a script.
+In a scripted namespace, class, or instance, `⎕FX` defines the function or operator, but does not add it to the script, which `⎕ATX` returns unchanged. The Editor and `⎕FIX` update a script.
 
 ## Replacing a Definition
 
-`⎕FX` replaces an existing definition immediately, including that of a [locked](lock.md) function or operator: `⎕CR` reports the new definition, and every subsequent call uses it, as does a suspended instance when execution resumes. An instance that is _pendent_, that is, in the state indicator without a suspension mark (`*`), continues to run the definition it started with until it completes or is cleared from the state indicator.
+`⎕FX` replaces an existing definition immediately, including that of a [locked](lock.md) function or operator: `⎕ATX` reports the new definition, and every subsequent call uses it, as does a suspended instance when execution resumes. An instance that is _pendent_, that is, in the state indicator without a suspension mark (`*`), continues to run the definition it started with until it completes or is cleared from the state indicator.
 
 <!-- Hidden search keywords -->
 <div style="display: none;">

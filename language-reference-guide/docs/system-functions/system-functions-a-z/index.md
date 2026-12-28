@@ -55,7 +55,7 @@ search:
 |[`⎕FERASE`](../ferase.md)  |Erase a File               |Dyadic function|
 |[`⎕FHIST`](../fhist.md)   |File History               |Monadic function|
 |[`⎕FHOLD`](../fhold.md)   |File Hold                  |Ambivalent function|
-|[`⎕FIX`](../fix.md)      |Define        |Ambivalent function|
+|[`⎕FIX`](../fix.md)      |Define from Script|Ambivalent function|
 |[`⎕FLIB`](../flib.md)    |List File Library          |Monadic function|
 |[`⎕FMT`](../format-dyadic.md)  |Format array                               |Dyadic function|
 |[`⎕FMT`](../format-monadic.md)  |Resolve display                           |Monadic function|

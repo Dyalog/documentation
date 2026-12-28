@@ -3,14 +3,18 @@ search:
   boost: 2
 ---
 
-# <span>Define</span> `{R}←{X}⎕FIX Y`{{key}}
+# <span>Define from Script</span> `{R}←{X}⎕FIX Y`{{key}}
 
 This function defines namespaces, classes, interfaces, and functions from their source code, or script.
 
 <h2 class="example">Example</h2>
 
 ```apl
-      ⎕FIX ':Namespace Stats' 'Mean←{(+/⍵)÷≢⍵}' ':EndNamespace'
+      ⎕FIX(
+          ':Namespace Stats'
+          '    Mean←{(+/⍵)÷≢⍵}'
+          ':EndNamespace'
+      )
       Stats.Mean 1 2 3 4
 2.5
 ```
@@ -19,13 +23,18 @@ This function defines namespaces, classes, interfaces, and functions from their 
 
 `Y` is the script, as a vector with one line in each item, where each item is a character vector or scalar.
 
-Alternatively, `Y` is a character vector that is `file://` followed by the name of a file that contains the script. The name can be absolute or relative to the current directory. Under Microsoft Windows, both `/` and `\` separate directories; `/` works on all platforms. `⎕FIX` records the file of each object that it defines from a file, which [`5177⌶`](../primitive-operators/i-beam/list-loaded-file-objects.md) lists.
+Alternatively, `Y` is a character vector that is the name of a file that contains the script, optionally prefixed with `file://`. The name can be absolute or relative to the current directory. Under Microsoft Windows, both `/` and `\` separate directories; `/` works on all platforms. `⎕FIX` records the file of each object that it defines from a file, which [`5177⌶`](../primitive-operators/i-beam/list-loaded-file-objects.md) lists.
 
 <h3 class="example">Example</h3>
 
 ```apl
-      (⊂':Namespace Greet' 'Hello←{''Hello, '',⍵}' ':EndNamespace')⎕NPUT 'greet.apln'
-      ⎕FIX 'file://greet.apln'
+      src←(
+          ':Namespace Greet'
+          '    Hello←{''Hello, '',⍵}'
+          ':EndNamespace'
+      )
+      (⊂src)⎕NPUT 'greet.apln'
+      ⎕FIX 'greet.apln'
       Greet.Hello 'World'
 Hello, World
 ```
@@ -36,13 +45,13 @@ Hello, World
 
 |`X`|Script|Effect|
 |:---:|---|---|
-|`0`|One namespace, class, or interface, named or not|The object exists only while a reference to it exists|
-|`1`<br><small>(default)</small>|One namespace, class, or interface, named or not|A named object is defined in the current namespace|
-|`2`|Any number of named namespaces, classes, interfaces, and functions|The objects are defined in the current namespace|
+|`0`|One namespace, class, or interface, named or not|The name of a named object is not assigned|
+|`1`<br><small>(default)</small>|One namespace, class, or interface, named or not|A named object is assigned to its name in the current namespace|
+|`2`|Any number of named namespaces, classes, interfaces, and functions|Each object is assigned to its name in the current namespace|
 
 ## Result
 
-If `X` is `0` or `1`, the [shy](../../programming-reference-guide/introduction/results.md#shy-results) result `R` is a reference to the namespace, class, or interface. For an unnamed script, `R` is the only reference to it.
+If `X` is `0` or `1`, the [shy](../../programming-reference-guide/introduction/results.md#shy-results) result `R` is a reference to the namespace, class, or interface. If the script is unnamed, or `X` is `0`, `R` is the only reference to it, and the object exists only while a reference to it exists.
 
 <h3 class="example">Example</h3>
 
@@ -50,19 +59,26 @@ If `X` is `0` or `1`, the [shy](../../programming-reference-guide/introduction/r
 
 ```apl
       MyRef←⎕FIX ':Class MyClass' ':EndClass'
-      ⎕NC 'MyClass' 'MyRef'
+      42 ⎕ATX 'MyClass' 'MyRef'
 9.4 9.4
       MyRef≡MyClass
 1
 ```
 
-With `X` set to `0`, `MyClass2` is not defined, and `MyRef2` is the only way to reach the class:
+With `X` set to `0`, the class is named `MyClass2`, but the name `MyClass2` is not assigned in the current namespace. `MyRef2` is the only reference to the class, although code inside the class can still refer to it as `MyClass2`:
 
 ```apl
-      MyRef2←0 ⎕FIX ':Class MyClass2' ':EndClass'
-      ⎕NC 'MyClass2' 'MyRef2'
+      MyRef2←0 ⎕FIX(
+          ':Class MyClass2'
+          '    ∇ R←Self'
+          '      :Access Public Shared'
+          '      R←MyClass2'
+          '    ∇'
+          ':EndClass'
+      )
+      42 ⎕ATX 'MyClass2' 'MyRef2'
 0 9.4
-      MyRef2
+      MyRef2.Self
 #.MyClass2
 ```
 
@@ -117,7 +133,14 @@ A dfn or dop in `Y` does not fix if any parenthesis or bracket in it is unmatche
 <h3 class="example">Example</h3>
 
 ```apl
-      ⎕FIX ':Namespace Calc' 'a←1' 'Inc←{' '⍵+a' '}' ':EndNamespace'
+      ⎕FIX(
+          ':Namespace Calc'
+          '    a←1'
+          '    Inc←{'
+          '        ⍵+a'
+          '    }'
+          ':EndNamespace'
+      )
       Calc.Inc 1
 2
 ```
@@ -152,7 +175,12 @@ If `Quiet` is `0`, `⎕FIX` reports each error, with its line and column, in the
 The undefined name `x` is an error, which is not reported. `⎕FIX` defines `Calc` anyway, because [`FixWithErrors`](#variant-option-fixwitherrors) is `1`:
 
 ```apl
-      (⎕FIX⍠'Quiet' 1)':Namespace Calc' 'Inc←{⍵+1}' 'x' ':EndNamespace'
+      (⎕FIX⍠'Quiet' 1)(
+          ':Namespace Calc'
+          '    Inc←{⍵+1}'
+          '    x'
+          ':EndNamespace'
+      )
       Calc.Inc 1
 2
 ```
@@ -183,7 +211,7 @@ The default is `1`.
 DOMAIN ERROR: There were errors processing the script
       2(⎕FIX⍠('Quiet' 1)('FixWithErrors' 0))src
        ∧
-      ⎕NC 'Alpha' 'Beta'
+      42 ⎕ATX 'Alpha' 'Beta'
 9.1 0
 ```
 
@@ -216,124 +244,140 @@ The `InjectReferences` variant option specifies where `⎕FIX` inserts internal 
 
 The default is `'InClasses'`.
 
-The examples in this section map this family tree onto classes and namespaces:
+The examples in this section use this family tree of objects. `Casey` and `Drew` are classes, and `Blake`, `Eden`, and `Fay` are namespaces. `Alex` is first a namespace, and then a class:
 
-![family tree for fix](../img/family-tree-for-fix.png)
+![Alex contains Blake and Drew; Blake contains Casey; Drew contains Eden and Fay](../img/fix-inject-tree.svg)
 
-Female family members are classes, and male family members are namespaces. `Pete` is a namespace:
+In each table, a row shows the objects that the code in one object can refer to. In each diagram, an arrow points from an object to each object that its code can refer to, in the colour of the object that contains the code.
+
+#### Namespace at the Top
+
+`Alex` is a namespace:
 
 ```apl
-      :Namespace Pete
-          :Namespace Andy
-              :Class Aisha
+      :Namespace Alex
+          :Namespace Blake
+              :Class Casey
               :Access Public
               :EndClass
           :EndNamespace
 
-          :Class Katherine
+          :Class Drew
           :Access Public
-              :Namespace Woody
+              :Namespace Eden
               :EndNamespace
-              :Namespace George
+              :Namespace Fay
               :EndNamespace
           :EndClass
       :EndNamespace
 ```
 
-`Jill` is a class:
+<h5 class="example">Example</h5>
+
+`Alex` is fixed again from its script with `InjectReferences` set to `'All'`:
 
 ```apl
-      :Class Jill
+      2(⎕FIX⍠'InjectReferences' 'All')62 ⎕ATX 'Alex'
+```
+
+Now code in `Alex` can refer to `Blake`, `Casey`, `Drew`, `Eden`, and `Fay`, and code in `Blake` can refer to `Casey` and `Drew`. With `InjectReferences` set to `'InClasses'`:
+
+```apl
+      2(⎕FIX⍠'InjectReferences' 'InClasses')62 ⎕ATX 'Alex'
+```
+
+Code in `Alex` can refer only to `Blake` and `Drew`, and code in `Blake` can refer only to `Casey`.
+
+|`'All'`|`Alex`|`Blake`|`Casey`|`Drew`|`Eden`|`Fay`|
+|---|---|---|---|---|---|---|
+|`Alex`|&nbsp;|✔|✔|✔|✔|✔|
+|`Blake`|&nbsp;|&nbsp;|✔|✔|&nbsp;|&nbsp;|
+|`Casey`|✔|✔|✔|&nbsp;|&nbsp;|&nbsp;|
+|`Drew`|✔|✔|&nbsp;|✔|✔|✔|
+|`Eden`|&nbsp;|&nbsp;|&nbsp;|&nbsp;|&nbsp;|✔|
+|`Fay`|&nbsp;|&nbsp;|&nbsp;|&nbsp;|✔|&nbsp;|
+
+![With InjectReferences set to 'All', when Alex is a namespace, arrows point from each object to the objects that its code can refer to](../img/fix-inject-namespace-all.svg)
+
+|`'InClasses'`|`Alex`|`Blake`|`Casey`|`Drew`|`Eden`|`Fay`|
+|---|---|---|---|---|---|---|
+|`Alex`|&nbsp;|✔|&nbsp;|✔|&nbsp;|&nbsp;|
+|`Blake`|&nbsp;|&nbsp;|✔|&nbsp;|&nbsp;|&nbsp;|
+|`Casey`|✔|✔|✔|&nbsp;|&nbsp;|&nbsp;|
+|`Drew`|✔|✔|&nbsp;|✔|✔|✔|
+|`Eden`|&nbsp;|&nbsp;|&nbsp;|&nbsp;|&nbsp;|&nbsp;|
+|`Fay`|&nbsp;|&nbsp;|&nbsp;|&nbsp;|&nbsp;|&nbsp;|
+
+![With InjectReferences set to 'InClasses', when Alex is a namespace, arrows point from each object to the objects that its code can refer to](../img/fix-inject-namespace-inclasses.svg)
+
+|`'None'`|`Alex`|`Blake`|`Casey`|`Drew`|`Eden`|`Fay`|
+|---|---|---|---|---|---|---|
+|`Alex`|&nbsp;|✔|&nbsp;|✔|&nbsp;|&nbsp;|
+|`Blake`|&nbsp;|&nbsp;|✔|&nbsp;|&nbsp;|&nbsp;|
+|`Casey`|&nbsp;|&nbsp;|&nbsp;|&nbsp;|&nbsp;|&nbsp;|
+|`Drew`|&nbsp;|&nbsp;|&nbsp;|&nbsp;|&nbsp;|&nbsp;|
+|`Eden`|&nbsp;|&nbsp;|&nbsp;|&nbsp;|&nbsp;|&nbsp;|
+|`Fay`|&nbsp;|&nbsp;|&nbsp;|&nbsp;|&nbsp;|&nbsp;|
+
+![With InjectReferences set to 'None', when Alex is a namespace, arrows point from each object to the objects that its code can refer to](../img/fix-inject-namespace-none.svg)
+
+#### Class at the Top
+
+`Alex` is a class:
+
+```apl
+      :Class Alex
       :Access Public
-          :Namespace Andy
-              :Class Aisha
+          :Namespace Blake
+              :Class Casey
               :Access Public
               :EndClass
           :EndNamespace
 
-          :Class Katherine
+          :Class Drew
           :Access Public
-              :Namespace Woody
+              :Namespace Eden
               :EndNamespace
-              :Namespace George
+              :Namespace Fay
               :EndNamespace
           :EndClass
       :EndClass
 ```
 
-<h4 class="example">Example</h4>
+`Alex` is fixed again from its script with each value of `InjectReferences`, as for the namespace:
 
-`Pete` is fixed again with `InjectReferences` set to `'All'`:
+|`'All'`|`Alex`|`Blake`|`Casey`|`Drew`|`Eden`|`Fay`|
+|---|---|---|---|---|---|---|
+|`Alex`|✔|✔|✔|✔|✔|✔|
+|`Blake`|&nbsp;|&nbsp;|✔|✔|&nbsp;|&nbsp;|
+|`Casey`|✔|✔|✔|&nbsp;|&nbsp;|&nbsp;|
+|`Drew`|✔|✔|&nbsp;|✔|✔|✔|
+|`Eden`|&nbsp;|&nbsp;|&nbsp;|&nbsp;|&nbsp;|✔|
+|`Fay`|&nbsp;|&nbsp;|&nbsp;|&nbsp;|✔|&nbsp;|
 
-```apl
-      2(⎕FIX⍠'InjectReferences' 'All')⎕SRC Pete
-```
+![With InjectReferences set to 'All', when Alex is a class, arrows point from each object to the objects that its code can refer to](../img/fix-inject-class-all.svg)
 
-Now code in `Pete` can refer to `Aisha`, `Andy`, `George`, `Katherine`, and `Woody`, and code in `Andy` can refer to `Aisha` and `Katherine`. With `InjectReferences` set to `'InClasses'`:
+|`'InClasses'`|`Alex`|`Blake`|`Casey`|`Drew`|`Eden`|`Fay`|
+|---|---|---|---|---|---|---|
+|`Alex`|✔|✔|✔|✔|✔|✔|
+|`Blake`|&nbsp;|&nbsp;|✔|&nbsp;|&nbsp;|&nbsp;|
+|`Casey`|✔|✔|✔|&nbsp;|&nbsp;|&nbsp;|
+|`Drew`|✔|✔|&nbsp;|✔|✔|✔|
+|`Eden`|&nbsp;|&nbsp;|&nbsp;|&nbsp;|&nbsp;|&nbsp;|
+|`Fay`|&nbsp;|&nbsp;|&nbsp;|&nbsp;|&nbsp;|&nbsp;|
 
-```apl
-      2(⎕FIX⍠'InjectReferences' 'InClasses')⎕SRC Pete
-```
+![With InjectReferences set to 'InClasses', when Alex is a class, arrows point from each object to the objects that its code can refer to](../img/fix-inject-class-inclasses.svg)
 
-Code in `Pete` can refer only to `Andy` and `Katherine`, and code in `Andy` can refer only to `Aisha`.
+|`'None'`|`Alex`|`Blake`|`Casey`|`Drew`|`Eden`|`Fay`|
+|---|---|---|---|---|---|---|
+|`Alex`|&nbsp;|&nbsp;|&nbsp;|&nbsp;|&nbsp;|&nbsp;|
+|`Blake`|&nbsp;|&nbsp;|✔|&nbsp;|&nbsp;|&nbsp;|
+|`Casey`|&nbsp;|&nbsp;|&nbsp;|&nbsp;|&nbsp;|&nbsp;|
+|`Drew`|&nbsp;|&nbsp;|&nbsp;|&nbsp;|&nbsp;|&nbsp;|
+|`Eden`|&nbsp;|&nbsp;|&nbsp;|&nbsp;|&nbsp;|&nbsp;|
+|`Fay`|&nbsp;|&nbsp;|&nbsp;|&nbsp;|&nbsp;|&nbsp;|
 
-For each value of `InjectReferences`, a table shows which objects the code in each object of `Pete` can refer to. Each row is the object that contains the code:
-
-|'All'    |Pete  |Andy  |Aisha |Katherine|Woody |George|
-|---------|------|------|------|---------|------|------|
-|Pete     |&nbsp;|✔     |✔     |✔        |✔     |✔     |
-|Andy     |&nbsp;|&nbsp;|✔     |✔        |&nbsp;|&nbsp;|
-|Aisha    |✔     |✔     |✔     |&nbsp;   |&nbsp;|&nbsp;|
-|Katherine|✔     |✔     |&nbsp;|✔        |✔     |✔     |
-|Woody    |&nbsp;|&nbsp;|&nbsp;|&nbsp;   |&nbsp;|✔     |
-|George   |&nbsp;|&nbsp;|&nbsp;|&nbsp;   |✔     |&nbsp;|
-
-|'InClasses'|Pete  |Andy  |Aisha |Katherine|Woody |George|
-|-----------|------|------|------|---------|------|------|
-|Pete       |&nbsp;|✔     |&nbsp;|✔        |&nbsp;|&nbsp;|
-|Andy       |&nbsp;|&nbsp;|✔     |&nbsp;   |&nbsp;|&nbsp;|
-|Aisha      |✔     |✔     |✔     |&nbsp;   |&nbsp;|&nbsp;|
-|Katherine  |✔     |✔     |&nbsp;|✔        |✔     |✔     |
-|Woody      |&nbsp;|&nbsp;|&nbsp;|&nbsp;   |&nbsp;|&nbsp;|
-|George     |&nbsp;|&nbsp;|&nbsp;|&nbsp;   |&nbsp;|&nbsp;|
-
-|'None'   |Pete  |Andy  |Aisha |Katherine|Woody |George|
-|---------|------|------|------|---------|------|------|
-|Pete     |&nbsp;|✔     |&nbsp;|✔        |&nbsp;|&nbsp;|
-|Andy     |&nbsp;|&nbsp;|✔     |&nbsp;   |&nbsp;|&nbsp;|
-|Aisha    |&nbsp;|&nbsp;|&nbsp;|&nbsp;   |&nbsp;|&nbsp;|
-|Katherine|&nbsp;|&nbsp;|&nbsp;|&nbsp;   |&nbsp;|&nbsp;|
-|Woody    |&nbsp;|&nbsp;|&nbsp;|&nbsp;   |&nbsp;|&nbsp;|
-|George   |&nbsp;|&nbsp;|&nbsp;|&nbsp;   |&nbsp;|&nbsp;|
-
-These tables show the same for `Jill`:
-
-|'All'    |Jill  |Andy  |Aisha |Katherine|Woody |George|
-|---------|------|------|------|---------|------|------|
-|Jill     |✔     |✔     |✔     |✔        |✔     |✔     |
-|Andy     |&nbsp;|&nbsp;|✔     |✔        |&nbsp;|&nbsp;|
-|Aisha    |✔     |✔     |✔     |&nbsp;   |&nbsp;|&nbsp;|
-|Katherine|✔     |✔     |&nbsp;|✔        |✔     |✔     |
-|Woody    |&nbsp;|&nbsp;|&nbsp;|&nbsp;   |&nbsp;|✔     |
-|George   |&nbsp;|&nbsp;|&nbsp;|&nbsp;   |✔     |&nbsp;|
-
-|'InClasses'|Jill  |Andy  |Aisha |Katherine|Woody |George|
-|-----------|------|------|------|---------|------|------|
-|Jill       |✔     |✔     |✔     |✔        |✔     |✔     |
-|Andy       |&nbsp;|&nbsp;|✔     |&nbsp;   |&nbsp;|&nbsp;|
-|Aisha      |✔     |✔     |✔     |&nbsp;   |&nbsp;|&nbsp;|
-|Katherine  |✔     |✔     |&nbsp;|✔        |✔     |✔     |
-|Woody      |&nbsp;|&nbsp;|&nbsp;|&nbsp;   |&nbsp;|&nbsp;|
-|George     |&nbsp;|&nbsp;|&nbsp;|&nbsp;   |&nbsp;|&nbsp;|
-
-|'None'   |Jill  |Andy  |Aisha |Katherine|Woody |George|
-|---------|------|------|------|---------|------|------|
-|Jill     |&nbsp;|&nbsp;|&nbsp;|&nbsp;   |&nbsp;|&nbsp;|
-|Andy     |&nbsp;|&nbsp;|✔     |&nbsp;   |&nbsp;|&nbsp;|
-|Aisha    |&nbsp;|&nbsp;|&nbsp;|&nbsp;   |&nbsp;|&nbsp;|
-|Katherine|&nbsp;|&nbsp;|&nbsp;|&nbsp;   |&nbsp;|&nbsp;|
-|Woody    |&nbsp;|&nbsp;|&nbsp;|&nbsp;   |&nbsp;|&nbsp;|
-|George   |&nbsp;|&nbsp;|&nbsp;|&nbsp;   |&nbsp;|&nbsp;|
+![With InjectReferences set to 'None', when Alex is a class, arrows point from each object to the objects that its code can refer to](../img/fix-inject-class-none.svg)
 
 <!-- Hidden search keywords -->
 <div style="display: none;">

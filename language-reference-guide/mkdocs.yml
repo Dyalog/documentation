@@ -341,7 +341,7 @@ nav:
           - '<code>⎕FERASE</code>: File Erase': system-functions/ferase.md
           - '<code>⎕FHIST</code>: File History': system-functions/fhist.md
           - '<code>⎕FHOLD</code>: File Hold': system-functions/fhold.md
-          - '<code>⎕FIX</code>: Define': system-functions/fix.md
+          - '<code>⎕FIX</code>: Define from Script': system-functions/fix.md
           - '<code>⎕FLIB</code>: Component File Library': system-functions/flib.md
           - '<code>⎕FMT</code>: Format Monadic': system-functions/format-monadic.md
           - '<code>⎕FMT</code>: Format Dyadic': system-functions/format-dyadic.md

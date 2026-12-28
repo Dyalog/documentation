@@ -88,7 +88,7 @@ These are facilities to create, manipulate, and navigate namespaces and other ob
 |[`⎕CS`](cs.md)       |Change Space   |Monadic function|
 |[`⎕DF`](df.md)       |Display Format |Monadic function|
 |[`⎕EXPORT`](export.md)|Export objects[†](#archaic-and-deprecated)|Ambivalent function|
-|[`⎕FIX`](fix.md)      |Define        |Ambivalent function|
+|[`⎕FIX`](fix.md)      |Define from Script|Ambivalent function|
 |[`⎕INSTANCES`](instances.md)|Instances|Monadic function|
 |[`⎕NEW`](new.md)      |New Instance  |Monadic function|
 |[`⎕NS`](ns.md)       |Namespace      |Ambivalent function|
