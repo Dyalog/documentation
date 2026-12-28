@@ -290,8 +290,20 @@ Now code in `Sam` can refer to `Robin`, `Eden`, `Oakley`, `Drew`, and `Kim`, and
 
 Code in `Sam` can refer only to `Robin` and `Oakley`, and code in `Robin` can refer only to `Eden`.
 
-|`'All'`|`Sam`|`Robin`|`Eden`|`Oakley`|`Drew`|`Kim`|
-|---|---|---|---|---|---|---|
+<style id="inject-tables">
+/* The InjectReferences tables are the last on the page: the first
+   column fits its names, and each other column fits seven characters */
+.md-typeset #inject-tables ~ div table th {
+  min-width: 0;
+}
+.md-typeset #inject-tables ~ div table th:not(:first-child) code {
+  display: inline-block;
+  width: 7ch;
+}
+</style>
+
+|`'All'`|`←Sam`|`←Robin`|`←Eden`|`←Oakley`|`←Drew`|`←Kim`|
+|---|:---:|:---:|:---:|:---:|:---:|:---:|
 |`Sam`|&nbsp;|✔|✔|✔|✔|✔|
 |`Robin`|&nbsp;|&nbsp;|✔|✔|&nbsp;|&nbsp;|
 |`Eden`|✔|✔|✔|&nbsp;|&nbsp;|&nbsp;|
@@ -303,8 +315,8 @@ Figure: References with `InjectReferences` set to `'All'` and the namespace `Sam
 
 ![Diagram of the references in the preceding table](../img/fix-inject-namespace-all.svg)
 
-|`'InClasses'`|`Sam`|`Robin`|`Eden`|`Oakley`|`Drew`|`Kim`|
-|---|---|---|---|---|---|---|
+|`'InClasses'`|`←Sam`|`←Robin`|`←Eden`|`←Oakley`|`←Drew`|`←Kim`|
+|---|:---:|:---:|:---:|:---:|:---:|:---:|
 |`Sam`|&nbsp;|✔|&nbsp;|✔|&nbsp;|&nbsp;|
 |`Robin`|&nbsp;|&nbsp;|✔|&nbsp;|&nbsp;|&nbsp;|
 |`Eden`|✔|✔|✔|&nbsp;|&nbsp;|&nbsp;|
@@ -316,8 +328,8 @@ Figure: References with `InjectReferences` set to `'InClasses'` and the namespac
 
 ![Diagram of the references in the preceding table](../img/fix-inject-namespace-inclasses.svg)
 
-|`'None'`|`Sam`|`Robin`|`Eden`|`Oakley`|`Drew`|`Kim`|
-|---|---|---|---|---|---|---|
+|`'None'`|`←Sam`|`←Robin`|`←Eden`|`←Oakley`|`←Drew`|`←Kim`|
+|---|:---:|:---:|:---:|:---:|:---:|:---:|
 |`Sam`|&nbsp;|✔|&nbsp;|✔|&nbsp;|&nbsp;|
 |`Robin`|&nbsp;|&nbsp;|✔|&nbsp;|&nbsp;|&nbsp;|
 |`Eden`|&nbsp;|&nbsp;|&nbsp;|&nbsp;|&nbsp;|&nbsp;|
@@ -354,8 +366,8 @@ Figure: References with `InjectReferences` set to `'None'` and the namespace `Sa
 
 `Alex` is fixed again from its script with each value of `InjectReferences`, as `Sam` is:
 
-|`'All'`|`Alex`|`Robin`|`Eden`|`Oakley`|`Drew`|`Kim`|
-|---|---|---|---|---|---|---|
+|`'All'`|`←Alex`|`←Robin`|`←Eden`|`←Oakley`|`←Drew`|`←Kim`|
+|---|:---:|:---:|:---:|:---:|:---:|:---:|
 |`Alex`|✔|✔|✔|✔|✔|✔|
 |`Robin`|&nbsp;|&nbsp;|✔|✔|&nbsp;|&nbsp;|
 |`Eden`|✔|✔|✔|&nbsp;|&nbsp;|&nbsp;|
@@ -367,8 +379,8 @@ Figure: References with `InjectReferences` set to `'All'` and the class `Alex` a
 
 ![Diagram of the references in the preceding table](../img/fix-inject-class-all.svg)
 
-|`'InClasses'`|`Alex`|`Robin`|`Eden`|`Oakley`|`Drew`|`Kim`|
-|---|---|---|---|---|---|---|
+|`'InClasses'`|`←Alex`|`←Robin`|`←Eden`|`←Oakley`|`←Drew`|`←Kim`|
+|---|:---:|:---:|:---:|:---:|:---:|:---:|
 |`Alex`|✔|✔|✔|✔|✔|✔|
 |`Robin`|&nbsp;|&nbsp;|✔|&nbsp;|&nbsp;|&nbsp;|
 |`Eden`|✔|✔|✔|&nbsp;|&nbsp;|&nbsp;|
@@ -380,8 +392,8 @@ Figure: References with `InjectReferences` set to `'InClasses'` and the class `A
 
 ![Diagram of the references in the preceding table](../img/fix-inject-class-inclasses.svg)
 
-|`'None'`|`Alex`|`Robin`|`Eden`|`Oakley`|`Drew`|`Kim`|
-|---|---|---|---|---|---|---|
+|`'None'`|`←Alex`|`←Robin`|`←Eden`|`←Oakley`|`←Drew`|`←Kim`|
+|---|:---:|:---:|:---:|:---:|:---:|:---:|
 |`Alex`|&nbsp;|✔|&nbsp;|✔|&nbsp;|&nbsp;|
 |`Robin`|&nbsp;|&nbsp;|✔|&nbsp;|&nbsp;|&nbsp;|
 |`Eden`|&nbsp;|&nbsp;|&nbsp;|&nbsp;|&nbsp;|&nbsp;|
