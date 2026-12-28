@@ -364,7 +364,7 @@ nav:
           - '<code>⎕INSTANCES</code>: Instances': system-functions/instances.md
           - '<code>⎕IO</code>: Index Origin': system-functions/io.md
           - '<code>⎕JSON</code>: JSON Convert': system-functions/json.md
-          - '<code>⎕KL</code>: Key Label': system-functions/kl.md
+          - '<code>⎕KL</code>: Key Labels': system-functions/kl.md
           - '<code>⎕LC</code>: Line Count': system-functions/lc.md
           - '<code>⎕LOAD</code>: Load Workspace': system-functions/load.md
           - '<code>⎕LOCK</code>: Lock Definition': system-functions/lock.md
