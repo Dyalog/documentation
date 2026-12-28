@@ -248,7 +248,7 @@ The examples in this section use this family tree of objects. The names of class
 
 Figure: Family tree of the objects in the examples { #fix-inject-tree }
 
-![Sam or Alex contains Robin and Oakley; Robin contains Eden; Oakley contains Drew and Kim](../img/fix-inject-tree.svg)
+![Sam or Alex contains Robin and Izzy; Robin contains Eden; Izzy contains Drew and Kim](../img/fix-inject-tree.svg)
 
 In each table, a row shows the objects that the code in one object can refer to. Each table is followed by a diagram of the same references ([](#fix-inject-namespace-all) to [](#fix-inject-class-none)). In each diagram, an arrow points from an object to each object whose code can refer to it, as an assignment arrow points from a value to the name that receives it. The arrows that point to an object have the colour of that object.
 
@@ -264,7 +264,7 @@ In each table, a row shows the objects that the code in one object can refer to.
               :EndClass
           :EndNamespace
 
-          :Class Oakley
+          :Class Izzy
           :Access Public
               :Namespace Drew
               :EndNamespace
@@ -282,32 +282,32 @@ In each table, a row shows the objects that the code in one object can refer to.
       2(⎕FIX⍠'InjectReferences' 'All')62 ⎕ATX 'Sam'
 ```
 
-Now code in `Sam` can refer to `Robin`, `Eden`, `Oakley`, `Drew`, and `Kim`, and code in `Robin` can refer to `Eden` and `Oakley`. With `InjectReferences` set to `'InClasses'`:
+Now code in `Sam` can refer to `Robin`, `Eden`, `Izzy`, `Drew`, and `Kim`, and code in `Robin` can refer to `Eden` and `Izzy`. With `InjectReferences` set to `'InClasses'`:
 
 ```apl
       2(⎕FIX⍠'InjectReferences' 'InClasses')62 ⎕ATX 'Sam'
 ```
 
-Code in `Sam` can refer only to `Robin` and `Oakley`, and code in `Robin` can refer only to `Eden`.
+Code in `Sam` can refer only to `Robin` and `Izzy`, and code in `Robin` can refer only to `Eden`.
 
 <style id="inject-tables">
 /* The InjectReferences tables are the last on the page: the first
-   column fits its names, and each other column fits seven characters */
+   column fits its names, and each other column fits six characters */
 .md-typeset #inject-tables ~ div table th {
   min-width: 0;
 }
 .md-typeset #inject-tables ~ div table th:not(:first-child) code {
   display: inline-block;
-  width: 7ch;
+  width: 6ch;
 }
 </style>
 
-|`'All'`|`←Sam`|`←Robin`|`←Eden`|`←Oakley`|`←Drew`|`←Kim`|
+|`'All'`|`←Sam`|`←Robin`|`←Eden`|`←Izzy`|`←Drew`|`←Kim`|
 |---|:---:|:---:|:---:|:---:|:---:|:---:|
 |`Sam`|&nbsp;|✔|✔|✔|✔|✔|
 |`Robin`|&nbsp;|&nbsp;|✔|✔|&nbsp;|&nbsp;|
 |`Eden`|✔|✔|✔|&nbsp;|&nbsp;|&nbsp;|
-|`Oakley`|✔|✔|&nbsp;|✔|✔|✔|
+|`Izzy`|✔|✔|&nbsp;|✔|✔|✔|
 |`Drew`|&nbsp;|&nbsp;|&nbsp;|&nbsp;|&nbsp;|✔|
 |`Kim`|&nbsp;|&nbsp;|&nbsp;|&nbsp;|✔|&nbsp;|
 
@@ -315,12 +315,12 @@ Figure: References with `InjectReferences` set to `'All'` and the namespace `Sam
 
 ![Diagram of the references in the preceding table](../img/fix-inject-namespace-all.svg)
 
-|`'InClasses'`|`←Sam`|`←Robin`|`←Eden`|`←Oakley`|`←Drew`|`←Kim`|
+|`'InClasses'`|`←Sam`|`←Robin`|`←Eden`|`←Izzy`|`←Drew`|`←Kim`|
 |---|:---:|:---:|:---:|:---:|:---:|:---:|
 |`Sam`|&nbsp;|✔|&nbsp;|✔|&nbsp;|&nbsp;|
 |`Robin`|&nbsp;|&nbsp;|✔|&nbsp;|&nbsp;|&nbsp;|
 |`Eden`|✔|✔|✔|&nbsp;|&nbsp;|&nbsp;|
-|`Oakley`|✔|✔|&nbsp;|✔|✔|✔|
+|`Izzy`|✔|✔|&nbsp;|✔|✔|✔|
 |`Drew`|&nbsp;|&nbsp;|&nbsp;|&nbsp;|&nbsp;|&nbsp;|
 |`Kim`|&nbsp;|&nbsp;|&nbsp;|&nbsp;|&nbsp;|&nbsp;|
 
@@ -328,12 +328,12 @@ Figure: References with `InjectReferences` set to `'InClasses'` and the namespac
 
 ![Diagram of the references in the preceding table](../img/fix-inject-namespace-inclasses.svg)
 
-|`'None'`|`←Sam`|`←Robin`|`←Eden`|`←Oakley`|`←Drew`|`←Kim`|
+|`'None'`|`←Sam`|`←Robin`|`←Eden`|`←Izzy`|`←Drew`|`←Kim`|
 |---|:---:|:---:|:---:|:---:|:---:|:---:|
 |`Sam`|&nbsp;|✔|&nbsp;|✔|&nbsp;|&nbsp;|
 |`Robin`|&nbsp;|&nbsp;|✔|&nbsp;|&nbsp;|&nbsp;|
 |`Eden`|&nbsp;|&nbsp;|&nbsp;|&nbsp;|&nbsp;|&nbsp;|
-|`Oakley`|&nbsp;|&nbsp;|&nbsp;|&nbsp;|✔|✔|
+|`Izzy`|&nbsp;|&nbsp;|&nbsp;|&nbsp;|✔|✔|
 |`Drew`|&nbsp;|&nbsp;|&nbsp;|&nbsp;|&nbsp;|&nbsp;|
 |`Kim`|&nbsp;|&nbsp;|&nbsp;|&nbsp;|&nbsp;|&nbsp;|
 
@@ -354,7 +354,7 @@ Figure: References with `InjectReferences` set to `'None'` and the namespace `Sa
               :EndClass
           :EndNamespace
 
-          :Class Oakley
+          :Class Izzy
           :Access Public
               :Namespace Drew
               :EndNamespace
@@ -366,12 +366,12 @@ Figure: References with `InjectReferences` set to `'None'` and the namespace `Sa
 
 `Alex` is fixed again from its script with each value of `InjectReferences`, as `Sam` is:
 
-|`'All'`|`←Alex`|`←Robin`|`←Eden`|`←Oakley`|`←Drew`|`←Kim`|
+|`'All'`|`←Alex`|`←Robin`|`←Eden`|`←Izzy`|`←Drew`|`←Kim`|
 |---|:---:|:---:|:---:|:---:|:---:|:---:|
 |`Alex`|✔|✔|✔|✔|✔|✔|
 |`Robin`|&nbsp;|&nbsp;|✔|✔|&nbsp;|&nbsp;|
 |`Eden`|✔|✔|✔|&nbsp;|&nbsp;|&nbsp;|
-|`Oakley`|✔|✔|✔|✔|✔|✔|
+|`Izzy`|✔|✔|✔|✔|✔|✔|
 |`Drew`|&nbsp;|&nbsp;|&nbsp;|&nbsp;|&nbsp;|✔|
 |`Kim`|&nbsp;|&nbsp;|&nbsp;|&nbsp;|✔|&nbsp;|
 
@@ -379,12 +379,12 @@ Figure: References with `InjectReferences` set to `'All'` and the class `Alex` a
 
 ![Diagram of the references in the preceding table](../img/fix-inject-class-all.svg)
 
-|`'InClasses'`|`←Alex`|`←Robin`|`←Eden`|`←Oakley`|`←Drew`|`←Kim`|
+|`'InClasses'`|`←Alex`|`←Robin`|`←Eden`|`←Izzy`|`←Drew`|`←Kim`|
 |---|:---:|:---:|:---:|:---:|:---:|:---:|
 |`Alex`|✔|✔|✔|✔|✔|✔|
 |`Robin`|&nbsp;|&nbsp;|✔|&nbsp;|&nbsp;|&nbsp;|
 |`Eden`|✔|✔|✔|&nbsp;|&nbsp;|&nbsp;|
-|`Oakley`|✔|✔|✔|✔|✔|✔|
+|`Izzy`|✔|✔|✔|✔|✔|✔|
 |`Drew`|&nbsp;|&nbsp;|&nbsp;|&nbsp;|&nbsp;|&nbsp;|
 |`Kim`|&nbsp;|&nbsp;|&nbsp;|&nbsp;|&nbsp;|&nbsp;|
 
@@ -392,12 +392,12 @@ Figure: References with `InjectReferences` set to `'InClasses'` and the class `A
 
 ![Diagram of the references in the preceding table](../img/fix-inject-class-inclasses.svg)
 
-|`'None'`|`←Alex`|`←Robin`|`←Eden`|`←Oakley`|`←Drew`|`←Kim`|
+|`'None'`|`←Alex`|`←Robin`|`←Eden`|`←Izzy`|`←Drew`|`←Kim`|
 |---|:---:|:---:|:---:|:---:|:---:|:---:|
 |`Alex`|&nbsp;|✔|&nbsp;|✔|&nbsp;|&nbsp;|
 |`Robin`|&nbsp;|&nbsp;|✔|&nbsp;|&nbsp;|&nbsp;|
 |`Eden`|&nbsp;|&nbsp;|&nbsp;|&nbsp;|&nbsp;|&nbsp;|
-|`Oakley`|&nbsp;|&nbsp;|&nbsp;|&nbsp;|✔|✔|
+|`Izzy`|&nbsp;|&nbsp;|&nbsp;|&nbsp;|✔|✔|
 |`Drew`|&nbsp;|&nbsp;|&nbsp;|&nbsp;|&nbsp;|&nbsp;|
 |`Kim`|&nbsp;|&nbsp;|&nbsp;|&nbsp;|&nbsp;|&nbsp;|
 
