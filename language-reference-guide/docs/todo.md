@@ -306,27 +306,6 @@ Dyalog 21.0 prints:
 
 The `3 4↑201⌶⍬` table that follows is unchanged.
 
-### `⎕FIX` now accepts the script shown failing
-
-[`system-functions/fix.md:99–105](https://github.com/dyalog/documentation/blob/0afe7b461b79de23005cf75557219d1a91a0c9f2/language-reference-guide/docs/system-functions/fix.md:99-L105)
-
-The example is there to show a script error, so it needs a script that still fails in 21.0.
-
-Docs show:
-
-```
-      ⎕FIX':Namespace iaK' 'a←1 ⋄ adfn←{' '⍵' ' }' ':EndNamespace'
-DOMAIN ERROR: There were errors processing the script
-      ⎕FIX':Namespace iaK' 'a←1 ⋄ adfn←{' '⍵' ' }' ':EndNamespace'
-      ∧
-```
-
-Dyalog 21.0 prints nothing: the namespace is fixed.
-
-```
-      ⎕FIX':Namespace iaK' 'a←1 ⋄ adfn←{' '⍵' ' }' ':EndNamespace'
-```
-
 ### Journaling (`J`) is now on by default
 
 - [`system-functions/fprops.md:61–67](https://github.com/dyalog/documentation/blob/0afe7b461b79de23005cf75557219d1a91a0c9f2/language-reference-guide/docs/system-functions/fprops.md:61-L67)

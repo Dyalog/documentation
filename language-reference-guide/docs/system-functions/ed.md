@@ -3,32 +3,67 @@ search:
   boost: 2
 ---
 
-# <span>Edit Object</span> `{R}←{X}⎕ED Y`{{key}}
+# <span>Edit Objects</span> `{R}←{X}⎕ED Y`{{key}}
 
-`⎕ED` invokes the Editor.  `Y` is a simple character vector, a simple character matrix, or a vector of character vectors, containing the name(s) of objects to be edited.
+This function opens the objects named in `Y` in the Editor.
 
-The optional left argument `X` is a character scalar or character vector (where `=/≢X Y`) which specifies the type(s) of the corresponding (new) object(s) named in `Y` as:
+<h2 class="example">Example</h2>
 
-|---|---------------------------|
-|`∇`|function/operator          |
-|`→`|simple character vector    |
-|`∊`|vector of character vectors|
-|`-`|character matrix           |
-|`⍟`|Namespace script           |
-|`○`|Class script               |
-|`∘`|Interface                  |
-|`⋄`|array: use array notation  |
+An Edit window opens on the character vector `Greeting`:
 
-If `Y` names an existing object, the type specification for that name in `X` is ignored, unless `X` is `⋄`.
+```apl
+      Greeting←'Hello World'
+      ⎕ED 'Greeting'
+```
 
-If `X` is `⋄`, `Y` must be undefined or an array.
-The Editor opens in array-notation mode; the resulting array can be of any type or structure.
+## Right Argument
 
-If `⎕ED` is called from the Session, it opens Edit windows for the object(s) named in `Y` and immediately returns a null result. The cursor is positioned in the first of the Edit windows opened by `⎕ED`, but can be moved to the Session or to any other window that is currently open. The effect is almost identical to using `)ED`.
+`Y` is the names, as a character scalar or vector containing one name, a character matrix with one name in each row, or a vector of character vectors with one name in each item. A name can include a namespace path, for example, `a.b.c.Foo`.
 
-If `⎕ED` is called from a defined function or operator, its behaviour is different. On asynchronous terminals, the Edit windows are automatically displayed in "full-screen" mode (ZOOMED). In all implementations, the user is restricted to those windows named in `Y`. The user cannot skip to the Session even though the Session might be visible. `⎕ED` terminates and returns a result only when the user explicitly closes all the windows for the named objects. The result contains the names of any objects that have been newly (re)fixed in the workspace as a result of the `⎕ED`, and has the same structure as `Y`.
+`⎕ED` ignores a name that is not valid, a name whose namespace does not exist, and the name of an object that cannot be edited, such as a [locked](lock.md) function.
 
-Objects named in `Y` that cannot be edited are silently ignored. Objects qualified with a namespace path are (for example, `a.b.c.foo`) are silently ignored if the namespace does not exist.
+## Left Argument
+
+`X` specifies the type of each new object, that is, each name in `Y` that has no value. It is a character vector with one character for each name, or a character scalar for all of them:
+
+|`X`|Type of new object|
+|:---:|---|
+|`∇`<br><small>(default)</small>|Function or operator|
+|`→`|Character vector|
+|`∊`|Vector of character vectors|
+|`-`|Character matrix|
+|`⍟`|Namespace script|
+|`○`|Class script|
+|`∘`|Interface|
+|`⋄`|Array, in array notation|
+
+In array notation, the new array can have any type and structure. For a name that has a value, `⎕ED` ignores `X`, except that `⋄` opens an existing array in array notation.
+
+<h3 class="example">Example</h3>
+
+An Edit window opens on a new vector of character vectors, `Lines`, and on `Greeting` in array notation:
+
+```apl
+      '∊⋄' ⎕ED 'Lines' 'Greeting'
+```
+
+## Result
+
+If `⎕ED` is called in the Session, it returns immediately, while the Edit windows stay open. The [shy](../../programming-reference-guide/introduction/results.md#shy-results) result `R` is an empty character vector. The cursor is in the first of the Edit windows, but the user can move to the Session window, or to any other open window.
+
+If `⎕ED` is called in a defined function or operator, it returns only when the user has closed all the Edit windows that it opened. Until then, the user is restricted to those windows, and cannot move to the Session window. In the terminal (tty) interface, each Edit window fills the screen. The shy result `R` is the names of the objects that were fixed while the windows were open, in the same form as `Y`.
+
+<h3 class="example">Example</h3>
+
+The user changes `Greeting` and closes its Edit window, then closes the window on `Lines` without fixing it:
+
+```apl
+      ∇ R←EditBoth
+        R←⎕ED 'Greeting' 'Lines'
+      ∇
+      ⎕←EditBoth
+ Greeting
+```
 
 ## Variant Options
 
@@ -36,41 +71,47 @@ Objects named in `Y` that cannot be edited are silently ignored. Objects qualifi
 
 Table: Variant options for `⎕ED` { #variantoptionsfored }
 
-|Variant Option|Valid Values|Default|Effect|
-|---|---|---|---|
-|[`ReadOnly`](#variant-option-readonly)|`0` or `1`|`0`|Whether the Edit windows are read-only.|
-|[`EditName`](#variant-option-editname)|`'Default'`, `'Allow'`, or `'Disallow'`|`'Default'`|Whether the user can open further Edit windows by clicking a name.|
+|Variant Option|Value|Effect|
+|---|:---:|---|
+|[`ReadOnly`](#variant-option-readonly)|`0`<br><small>(default)</small>|The Edit windows can be changed|
+|_-  -_|`1`|The Edit windows are read-only|
+|[`EditName`](#variant-option-editname)|`'Default'`<br><small>(default)</small>|The user can open other Edit windows only if `⎕ED` is called in the Session|
+||`'Allow'`|The user can open other Edit windows|
+|_-  -_|`'Disallow'`|The user cannot open other Edit windows|
 
 ### Variant Option: `ReadOnly`
 
-If `ReadOnly` is set to `1`, the Edit window and all Edit windows opened from it will be read-only. Setting `ReadOnly` to `0` will have no effect if the Edit window is inherently read-only due to the nature of its content.
+The `ReadOnly` variant option (a Boolean) specifies whether the Edit windows are read-only. The default is `0`.
+
+If `ReadOnly` is `1`, the Edit windows, and all the Edit windows opened from them, are read-only. If `ReadOnly` is `0`, an Edit window whose content cannot be changed, such as a derived function, is still read-only.
+
+<h4 class="example">Example</h4>
+
+```apl
+      (⎕ED⍠'ReadOnly' 1)'Greeting'
+```
 
 ### Variant Option: `EditName`
 
-The `EditName` variant option determines whether the user can open another Edit window by clicking a name. Its values are interpreted as follows:
+The `EditName` variant option specifies whether the user can open another Edit window by double-clicking a name in an Edit window. In the terminal (tty) interface, the user does this with the Edit key, with the cursor on the name. The default is `'Default'`.
 
-|`EditName`|`⎕ED` called from session|`⎕ED` called from function|
-|------------|-------------------------|--------------------------|
-|`'Default'` <small>(default)</small>|Allow                    |Disallow                  |
-|`'Allow'`   |Allow                    |Allow                     |
-|`'Disallow'`|Disallow                 |Disallow                  |
+|`EditName`|`⎕ED` called in the Session|`⎕ED` called in a function|
+|---|---|---|
+|`'Default'`<br><small>(default)</small>|Allow|Disallow|
+|`'Allow'`|Allow|Allow|
+|`'Disallow'`|Disallow|Disallow|
 
-<h2 class="example">Examples</h2>
+In an application, opening other windows can be undesirable. For example, if a user double-clicks _Hello_ in an Edit window on `Greeting`, an Edit window opens on `Hello`, as a new function if `Hello` is undefined. If the Edit window can be changed, the user can also type any name, and double-click it.
+
+<h4 class="example">Example</h4>
+
+`Greeting` is read-only, and double-clicking _Hello_ or _World_ does not open another Edit window:
+
 ```apl
-      A←3 11⍴'Hello World'
+      (⎕ED⍠('ReadOnly' 1)('EditName' 'Disallow'))'Greeting'
 ```
 
-In the first example, `⎕ED` will display the contents of `A` as an editable character array which the user can change. The user can double-click on *Hello* to open an edit window on an object named `Hello` (which will be a new function if `Hello` is currently undefined). Furthermore, the user can enter any arbitrary name and double-click to edit it. This might be undesirable in an application.
-```apl
-      ⎕ED A
-```
-
-In the second example, the Edit window will display the contents of `A` as a ReadOnly Character array. The user can still open a new edit by double-clicking *Hello* or *World* but nothing else.
-```apl
-      (⎕ED ⍠ 'ReadOnly' 1) 'A'
-```
-
-In the final example, the Edit window will display the contents of `A` as a ReadOnly Character array and the user cannot open a new edit window.
-```apl
-      (⎕ED ⍠('ReadOnly' 1)('EditName' 'Disallow'))'A'
-```
+<!-- Hidden search keywords -->
+<div style="display: none;">
+  ⎕ED ED
+</div>
