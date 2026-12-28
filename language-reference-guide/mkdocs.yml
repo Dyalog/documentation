@@ -365,7 +365,7 @@ nav:
           - '<code>⎕IO</code>: Index Origin': system-functions/io.md
           - '<code>⎕JSON</code>: JSON Convert': system-functions/json.md
           - '<code>⎕KL</code>: Key Label': system-functions/kl.md
-          - '<code>⎕LC</code>: Line Count': system-functions/lc.md
+          - '<code>⎕LC</code>: Line Counter': system-functions/lc.md
           - '<code>⎕LOAD</code>: Load Workspace': system-functions/load.md
           - '<code>⎕LOCK</code>: Lock Definition': system-functions/lock.md
           - '<code>⎕LX</code>: Latent Expression': system-functions/lx.md
@@ -399,7 +399,7 @@ nav:
           - '<code>⎕NREPLACE</code>: Native File Replace': system-functions/nreplace.md
           - '<code>⎕NRESIZE</code>: Native File Resize': system-functions/nresize.md
           - '<code>⎕NS</code>: Namespace': system-functions/ns.md
-          - '<code>⎕NSI</code>: Namespace Indicator': system-functions/nsi.md
+          - '<code>⎕NSI</code>: State Indicator Namespace Names': system-functions/nsi.md
           - '<code>⎕NSIZE</code>: Native File Size': system-functions/nsize.md
           - '<code>⎕NTIE</code>: Native File Tie': system-functions/ntie.md
           - '<code>⎕NULL</code>: Null Item': system-functions/null.md
@@ -416,7 +416,7 @@ nav:
           - '<code>⎕R</code>: Replace': system-functions/r.md
           - '<code>⎕REFS</code>: Cross References': system-functions/refs.md
           - '<code>⎕RL</code>: Random Link': system-functions/rl.md
-          - '<code>⎕RSI</code>: Space Indicator': system-functions/rsi.md
+          - '<code>⎕RSI</code>: State Indicator Namespace References': system-functions/rsi.md
           - '<code>⎕RTL</code>: Response Time Limit': system-functions/rtl.md
           - '<code>⎕S</code>: Search': system-functions/s.md
           - '<code>⎕SAVE</code>: Save Workspace': system-functions/save.md
@@ -432,8 +432,8 @@ nav:
           - '<code>⎕SM</code>: Screen Map': system-functions/sm.md
           - '<code>⎕SR</code>: Screen Read': system-functions/sr.md
           - '<code>⎕SRC</code>: Source': system-functions/src.md
-          - '<code>⎕STACK</code>: State Indicator Stack': system-functions/stack.md
-          - '<code>⎕STATE</code>: State of Object': system-functions/state.md
+          - '<code>⎕STACK</code>: Execution Stack': system-functions/stack.md
+          - '<code>⎕STATE</code>: Query Name State': system-functions/state.md
           - '<code>⎕STOP</code>: Set Stop': system-functions/set-stop.md
           - '<code>⎕STOP</code>: Query Stop': system-functions/query-stop.md
           - '<code>⎕SVC</code>: Set Access Control': system-functions/set-access-control.md

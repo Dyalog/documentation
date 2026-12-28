@@ -3,63 +3,75 @@ search:
   boost: 2
 ---
 
-# <span>State Indicator Stack</span> `R←⎕STACK`{{key}}
+# <span>Execution Stack</span> `R←⎕STACK`{{key}}
 
-`R` is a two-column matrix, with one row per entry in the state indicator.
-
-Column 1 :`⎕OR` form of user defined functions or operators on the state indicator.  Space (`⎕UCS 32`) for entries that are not user defined functions or operators.
-
-Column 2 :Indication of the type of the item on the stack.
-
-|-------|---------------------------------|
-|`space`|user defined function or operator|
-|`⍎`    |execute level                    |
-|`⎕`    |evaluated input                  |
-|`*`    |desk calculator level            |
-|`⎕DQ`  |in callback function             |
-|`other`|primitive operator               |
+This is a system constant: a matrix that describes each level of the execution stack, including the definitions of the defined functions and operators in the [state indicator](../system-commands/si.md).
 
 <h2 class="example">Example</h2>
+
 ```apl
-
+      ∇ Main
+        ⍝ Run a calculation that the user chooses
+        Run 'Mean 3 1 5'
+      ∇
+      ∇ Run expr
+        ⍝ Run expr and display its result
+        ⎕←⍎expr
+      ∇
+      ∇ R←Mean X
+        R←(+/X)÷count
+      ∇
+      Main
+VALUE ERROR: Undefined name: count
+Mean[1] R←(+/X)÷count
+                ∧
       )SI
-#.PLUS[2]*
-.
-#.MATDIV[4]
-#.FOO[1]*
+#.Mean[1]*
 ⍎
-
+#.Run[2]
+#.Main[2]
       ⎕STACK
-         *
-∇PLUS
-         .
-∇MATDIV
-         *
-∇FOO
-         ⍎
-         *
-
-      ⍴⎕STACK
-8 2
-
-      (⍴⎕LC)=1↑⍴⎕STACK
-0
+       *
+ ∇Mean
+       ⍎
+ ∇Run
+ ∇Main
+       *
 ```
 
-Pendent defined functions and operators may be edited in Dyalog APL with no resulting SI damage.  However, only the visible definition is changed; the pendent version on the stack is retained until its execution is complete.  When the function or operator is displayed, only the visible version is seen.  Hence `⎕STACK` is a tool which allows the user to display the form of the actual function or operator being executed.
+## Result
 
-<h2 class="example">Example</h2>
+`R` is a two-column matrix with one row for each level, the most recent first. `R[;1]` contains the [`⎕OR`](or.md) of each defined function or operator, and a space for every other level. `R[;2]` identifies the kind of level:
 
-To display the version of `MATDIV` currently pendent on the stack:
+|`R[;2]`|Level|
+|---|---|
+|A space|A defined function or operator|
+|`*`|The Session|
+|`⍎`|_Execute_ ([`⍎`](../primitive-functions/execute.md))|
+|`⎕`|[Evaluated input](evaluated-input-output.md)|
+|`⎕DQ`|A callback function that [`⎕DQ`](dq.md) runs|
+|`&`|The start of the current thread; the rows after it are those of the thread that started it|
+|The operator's symbol, such as `¨`|Some primitive operators, when they apply a defined function|
+
+## Pendent Functions
+
+When a pendent function is redefined, the new definition applies to later calls, and the pendent call continues with the definition that it started with. `⎕STACK` contains the definition that is running:
+
 ```apl
-
+      ∇ Run expr
+        ⍝ Run expr and display it with its result
+        ⎕←expr,' = ',⍕⍎expr
+      ∇
       ⊃⎕STACK[4;1]
-     ∇ R←A MATDIV B
-[1]   ⍝ Divide matrix A by matrix B
-[2]    C←A⌹B
-[3]   ⍝ Check accuracy
-[4]    D←⌊0.5+A PLUS.TIMES B
+     ∇ Run expr
+[1]   ⍝ Run expr and display its result
+[2]    ⎕←⍎expr
      ∇
+      count←3
+      →⎕LC
+3
+      Main
+Mean 3 1 5 = 3
 ```
 
 <!-- Hidden search keywords -->

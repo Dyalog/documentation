@@ -79,7 +79,7 @@ search:
 |[`⎕IO`](../io.md) |Index Origin                 |Variable|
 |[`⎕JSON`](../json.md) |JSON Convert                                        |Ambivalent function|
 |[`⎕KL`](../kl.md)   |Key Labels                       |Monadic function|
-|[`⎕LC`](../lc.md)    |Line Count               |Constant|
+|[`⎕LC`](../lc.md)    |Line Counter             |Constant|
 |[`⎕LOAD`](../load.md)  |Load a saved WS            |Function|
 |[`⎕LOCK`](../lock.md)   |Lock a function       |Ambivalent function|
 |[`⎕LX`](../lx.md)    |Latent Expression        |Variable|
@@ -113,7 +113,7 @@ search:
 |[`⎕NREPLACE`](../nreplace.md)|Replace data on File                                         |Dyadic function|
 |[`⎕NRESIZE`](../nresize.md) |File Resize                                                  |Dyadic function|
 |[`⎕NS`](../ns.md)       |Namespace      |Ambivalent function|
-|[`⎕NSI`](../nsi.md)   |Namespace Indicator      |Constant|
+|[`⎕NSI`](../nsi.md)   |State Indicator Namespace Names|Constant|
 |[`⎕NSIZE`](../nsize.md)   |File Size                                                    |Monadic function|
 |[`⎕NTIE`](../ntie.md)    |Tie a File exclusively                                       |Dyadic function|
 |[`⎕NULL`](../null.md)|Null Item                       |Variable|
@@ -129,7 +129,7 @@ search:
 |[`⎕R`](../r.md)    |Replace                                                 |Dyadic operator|
 |[`⎕REFS`](../refs.md)   |Local References      |Monadic function|
 |[`⎕RL`](../rl.md) |Random Link                  |Variable|
-|[`⎕RSI`](../rsi.md)   |Space Indicator          |Constant|
+|[`⎕RSI`](../rsi.md)   |State Indicator Namespace References|Constant|
 |[`⎕RTL`](../rtl.md)   |Response Time Limit   |Variable|
 |[`⎕S`](../s.md)    |Search                                                  |Dyadic operator|
 |[`⎕SAVE`](../save.md)  |Save the active WS         |Function|
@@ -145,8 +145,8 @@ search:
 |[`⎕SM`](../sm.md)   |Screen Map                       |Variable|
 |[`⎕SR`](../sr.md)   |Screen Read                      |Ambivalent function|
 |[`⎕SRC`](../src.md)      |Source        |Monadic function|
-|[`⎕STACK`](../stack.md) |Report Stack             |Constant|
-|[`⎕STATE`](../state.md) |Return State of an object|Monadic function|
+|[`⎕STACK`](../stack.md) |Execution Stack          |Constant|
+|[`⎕STATE`](../state.md) |Query Name State         |Monadic function|
 |[`⎕STOP`](../query-stop.md)   |Query Stop vector|Monadic function|
 |[`⎕STOP`](../set-stop.md)   |Set Stop vector   |Dyadic function|
 |[`⎕SVC`](../query-access-control.md)|Query access Control       |Monadic function|
