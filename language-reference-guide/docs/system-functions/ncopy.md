@@ -3,150 +3,137 @@ search:
   boost: 2
 ---
 
-# <span>Native File Copy</span> `{R}←X ⎕NCOPY Y`{{key}}
+# <span>Copy Native Files/Directories</span> `{R}←X ⎕NCOPY Y`{{key}}
 
-This function copies native files and directories from one or more sources specified by `Y` to a destination specified by `X`. `⎕NCOPY` is similar to `⎕NMOVE` (see [Native File Move](nmove.md)).
+This function copies files and directories. [`⎕NMOVE`](nmove.md) moves them instead.
 
-`X` is a character vector that specifies the name of the destination.
+<h2 class="example">Example</h2>
 
-`Y` is a character vector that specifies the name of the source, or a vector of character vectors containing zero or more sources.
-
-Source and destination path names can be full or relative (to the current working directory) path names which adhere to the operating system conventions.
-
-If `X` specifies an existent directory, then each source in `Y` is copied into that directory, otherwise `X` specifies the name of the copy. `X` must specify an existent directory if the source contains multiple names or if the `Wildcard` option is set.
-
-The [shy](../../programming-reference-guide/introduction/results.md#shy-results) result `R` contains count(s) of top-level items copied. If `Y` is a single source name, `R` is a scalar otherwise it is a vector of the same length as `Y`.
-
-<h2 class="example">Examples</h2>
-
-There are a number of possibilities which are illustrated below. In all cases,  if the source is a file, a copy of the file is created. If the source is a directory, a copy of the directory and all its contents is created.
-
-The source name must be an existent file or directory. If the destination name does not exist but its path name does exist, the source is copied to the destination name. If the destination name is an existing directory the copy is created within that directory with the base name of the source.
 ```apl
-       ⊃1 ⎕NPARTS ''
-i:/Documents/Dyalog APL-64 17.0 Unicode Files/
- 
-⍝ Make a named back-up of the Session file
-      ⊢'session.bak' ⎕NCOPY 'default.dlf'
-1
-      ⊢ ⎕MKDIR 'backups' ⍝ Make a backups directory
-1
- ⍝ Copy the Session file to backups directory
-      ⊢'backups'⎕NCOPY'default.dlf'
-1
-      ↑⊃0 (⎕NINFO⍠1) 'backups\*'
-backups/default.dlf  
+      'January' ⎕NPUT 'sales.txt'
+      'sales.bak' ⎕NCOPY 'sales.txt'
+      ⊃⎕NGET 'sales.bak'
+January
 ```
 
-Each source name must specify a single file or directory which must exist. The destination name must be an existing directory. Copies of each of the files and/or directories specified by the source base names are made in the destination directory.
-```apl
-       ⊃1 ⎕NPARTS ''
-i:/Documents/Dyalog APL-64 17.0 Unicode Files/
+## Right Argument
 
-      ⊢ ⎕MKDIR 'backups' ⍝ Make a backups directory
+`Y` is the name of a file or directory to copy, as a character scalar or vector, or a vector of character vectors containing zero or more names. Each name is a relative or absolute path that follows the conventions of the operating system.
+
+Each name must [exist](nexists.md); otherwise, `⎕NCOPY` signals `FILE ACCESS ERROR`. Copying a directory copies all its contents. If a name is a symbolic link, `⎕NCOPY` copies its target, not the link. The directories `.` and `..` cannot be copied into an existing directory.
+
+The names are copied in order. If an error occurs, `⎕NCOPY` stops and signals it. The copy is not atomic: the items before the one that failed are copied, part of a directory can be copied, and there is no result to report how much.
+
+## Left Argument
+
+`X` is the name of the destination, as a character scalar or vector:
+
+- If `X` is an existing directory, each item in `Y` is copied into it, keeping its name.
+- Otherwise, `X` is the new name of the item, and its path must exist.
+
+`X` must be an existing directory if `Y` has more than one name, or if the [`Wildcard`](#variant-option-wildcard) variant option is `1`.
+
+If a file of the new name already exists, the [`IfExists`](#variant-option-ifexists) variant option determines what happens. Whatever its value, `⎕NCOPY` signals `FILE NAME ERROR` instead of putting a directory in place of an existing file, or a file in place of an existing directory.
+
+<h3 class="example">Example</h3>
+
+Continuing the example at the start of this page:
+
+```apl
+      ⎕MKDIR 'backups'
+      'backups' ⎕NCOPY 'sales.txt'
+      ⎕NEXISTS 'backups/sales.txt'
 1
-⍝ Copy 2 files to backups directory
-      ⊢'backups'⎕NCOPY'default.dlf' 'def_uk.dse'
+```
+
+## Result
+
+`R` is a [shy](../../programming-reference-guide/introduction/results.md#shy-results) count of the items copied for each name in `Y`: `1` if the item was copied, and `0` if the [`IfExists`](#variant-option-ifexists) variant option skipped it. A directory counts as `1`, whatever it contains. If `Y` is a vector of names, `R` is a vector of the same length; otherwise, `R` is a scalar.
+
+<h3 class="example">Example</h3>
+
+```apl
+      'February' ⎕NPUT 'costs.txt'
+      ⎕←'backups' ⎕NCOPY 'costs.txt' 'sales.bak'
 1 1
-      ↑⊃0 (⎕NINFO⍠1) 'backups\*'
-backups/default.dlf
-backups/def_uk.dse 
+      ⎕←'archive' ⎕NCOPY 'backups'
+1
+      ⎕NEXISTS 'archive/sales.txt' 'archive/costs.txt' 'archive/sales.bak'
+1 1 1
 ```
 
 ## Variant Options
 
-`⎕NCOPY` supports four variant options, specified using the _variant_ operator [`⍠`](../primitive-operators/variant.md), summarised in [](#variantoptionsforncopy), and described in detail beneath it. The principal option is `Wildcard`.
+`⎕NCOPY` supports four variant options, `Wildcard`, `IfExists`, `PreserveAttributes`, and `ProgressCallback`, specified using the [_variant_ (`⍠`)](../primitive-operators/variant.md) operator, summarised in [](#variantoptionsforncopy), and described in detail beneath it. The principal option is `Wildcard`.
 
 Table: Variant options for `⎕NCOPY` { #variantoptionsforncopy }
 
-|Variant Option|Valid Values|Default|Effect|
-|---|---|---|---|
-|[`Wildcard`](#variant-option-wildcard)<br><small>principal</small>|`0` or `1`|`0`|Whether the names in `Y` are matched literally or as patterns.|
-|[`IfExists`](#variant-option-ifexists)|`'Error'`, `'Skip'`, `'Replace'`, or `'ReplaceIfNewer'`|`'Error'`|What happens when a target file already exists.|
-|[`PreserveAttributes`](#variant-option-preserveattributes)|`0` or `1`|`0`|Whether file attributes are preserved.|
-|[`ProgressCallback`](#variant-option-progresscallback)|the name of a callback function|none|Reports progress during the copy.|
+|Variant Option|Value|Effect|
+|---|:---:|---|
+|[`Wildcard`](#variant-option-wildcard)<br><small>principal</small>|`0`<br><small>(default)</small>|Each name in `Y` is a literal name|
+|_-  -_|`1`|Each name in `Y` is a pattern|
+|[`IfExists`](#variant-option-ifexists)|`'Error'`<br><small>(default)</small>|An existing file signals an error|
+||`'Skip'`|An existing file is kept|
+||`'Replace'`|An existing file is replaced|
+|_-  -_|`'ReplaceIfNewer'`|An existing file is replaced if the source is newer|
+|[`PreserveAttributes`](#variant-option-preserveattributes)|`0`<br><small>(default)</small>|Copied files do not keep the attributes of the source|
+|_-  -_|`1`|Copied files keep the attributes of the source|
+|[`ProgressCallback`](#variant-option-progresscallback)|The name of a callback function|A function is called as the copy progresses|
 
 ### Variant Option: `Wildcard`
 
+The `Wildcard` variant option (a Boolean) specifies whether the names in `Y` are patterns. The default is `0`.
+
+|`Wildcard`|Effect|
 |---|---|
-|`0` <small>(default)</small>|The name or names in `Y` identifies a specific file name.|
-|`1`|The name or names in `Y` that specify the *base name* and *extension* (see [NParts](./nparts.md) ), can also contain the wildcard characters "?" and "*". An asterisk is a substitute for any 0 or more characters in a file name or extension; a question-mark is a substitute for any single character.|
+|`0`<br><small>(default)</small>|Each name in `Y` is a literal name|
+|`1`|Each name in `Y` is a pattern that can match zero or more files and directories|
 
-When `Wildcard` is `1`, element(s) of `R` can be `0`, `1`, or `>1`. If `Wildcard` is `0`, elements of `R` are always `1`.
+In a pattern, `*` matches zero or more characters and `?` matches exactly one character. Only the base name and extension, the last two parts that [`⎕NPARTS`](nparts.md) reports, can contain these characters; the path is literal. Names are matched case sensitively, except on Microsoft Windows and macOS. The names `.` and `..` never match, but other names that begin with `.` match like any others.
 
-<h4 class="example">Examples</h4>
+When `Wildcard` is `1`, `⎕NCOPY` copies every match into `X`, and the corresponding item of `R` is the number of matches copied. A pattern that matches nothing gives `0`.
 
-The source name can include wildcard characters that match a number of existing files and/or directories. The destination name must be an existing directory. The files and/or directories that match the pattern specified by the source name are copied into the destination directory. If there are no matches, zero copies are made.
+<h4 class="example">Example</h4>
+
 ```apl
-       ⊃1 ⎕NPARTS ''
-i:/Documents/Dyalog APL-64 17.0 Unicode Files/
-
-      ⊢ ⎕MKDIR 'backups' ⍝ Make a backups directory
-1
-⍝ Copy all files to backups directory
-      ⊢'backups'(⎕NCOPY⍠'Wildcard' 1)'*.*'
-3
-
-      ↑⊃0 (⎕NINFO⍠1) 'backups\*'
-backups/default.dlf        
-backups/def_uk.dse         
-backups/UserCommand20.cache
-```
-
-The destination name must be an existing directory. Copies of each of the files and/or directories that match the patterns specified by the source names (if any) are made in the destination directory.
-```apl
-      ⊃1 ⎕NPARTS ''
-i:/Documents/Dyalog APL-64 17.0 Unicode Files/
-
-      ⊢ ⎕MKDIR 'backups' ⍝ Make a backups directory
-1
-⍝ Copy files to backups directory
-      ⊢'backups'(⎕NCOPY⍠1)'d*' 'UserCommand20.cache'
-2 1
-      ↑⊃0 (⎕NINFO⍠1) 'backups\*'
-backups/default.dlf
-backups/def_uk.dse
-backups/UserCommand20.cache
+      ⎕MKDIR 'text'
+      ⎕←'text'(⎕NCOPY⍠1)'*.txt'
+2
 ```
 
 ### Variant Option: `IfExists`
 
-The `IfExists` variant option determines what happens when a source file is to be copied to a target file that already exists. It does not apply to directories, only to the files within them.
+The `IfExists` variant option specifies what happens when a file is to be copied to a name that already exists:
 
-|Value|Description|
-|---|---|
-|`'Error'` <small>(default)</small>|Existing files will not be overwritten and an error will be signalled.|
-|`'Skip'`          |Existing files will not be overwritten but the corresponding copy operation will be skipped (ignored).                                                            |
-|`'Replace'`       |Existing files will be overwritten.                                                                                                                               |
-|`'ReplaceIfNewer'`|Existing files can be overwritten if, and only if, the corresponding source file is newer (more recently modified) than the existing one, otherwise it is skipped.|
+- `'Error'` – `⎕NCOPY` signals `FILE NAME ERROR`
+- `'Skip'` – the existing file is kept, and the source is not copied
+- `'Replace'` – the copy replaces the existing file
+- `'ReplaceIfNewer'` – the copy replaces the existing file if the source was modified more recently, and otherwise the source is not copied
 
-The following cases cause an error to be signalled regardless of the value of the `IfExists` variant.
+The default is `'Error'`. `IfExists` applies to files, including those in a directory that is copied into an existing directory of the same name: the two directories are merged, and `IfExists` decides each file that exists in both.
 
-- If the source specifies a directory and the destination specifies an existing file.
-- If the source specifies a file and the same base name exists as a sub-directory in the destination.
+<h4 class="example">Example</h4>
+
+```apl
+      'January, revised' ⎕NPUT 'sales.txt' 1
+      'backups' ⎕NCOPY 'sales.txt'
+FILE NAME ERROR: backups/sales.txt: Already exists
+      'backups'⎕NCOPY'sales.txt'
+               ∧
+      'backups'(⎕NCOPY⍠'IfExists' 'Replace')'sales.txt'
+      ⊃⎕NGET 'backups/sales.txt'
+January, revised
+```
 
 ### Variant Option: `PreserveAttributes`
 
-The `PreserveAttributes` variant option (a Boolean) determines whether file attributes are preserved. It does not apply to directories, only to files.
+The `PreserveAttributes` variant option (a Boolean) specifies whether copied files keep the attributes of the source, such as the modification time and permissions, as far as the operating system and the file system allow. It does not apply to directories. The default is `0`.
 
-|---|---|
-|`0` <small>(default)</small>|file attributes are not preserved.                                                                                                                                                         |
-|`1`|where possible, copied files will be given at least the same modification time as the source. Other file attributes will be preserved as permitted by the operating system and file system.|
-
-When files are copied across file systems, the different file systems might have different timestamp granularity therefore the timestamps might not be exactly the same.
+When files are copied between file systems with different timestamp precision, the timestamps of the copies can differ slightly from those of the sources.
 
 ### Variant Option: `ProgressCallback`
 
-The `ProgressCallback` variant option is described in the [_Dyalog Programming Reference Guide_](../../programming-reference-guide/native-files.md#progress-callbacks). The following is specific to `⎕NCOPY`:
-
-* The first element of the right argument to the callback function is the character vector `'⎕NCOPY'`.
-
-## Notes
-
-- The special directories `.` and `..` can never be copied into an existing directory.
-- If any source name is a symbolic link it is dereferenced; that is, the source or directory it references is copied rather than the link itself.
-- In the result `R`, a directory together with all its contents is counted once. A directory might be partially copied if the `IfExists` option is set to `'Replace'` or `'ReplaceIfNewer'`).
-- If an error occurs during the copy process, then processing will immediately stop and an error will be signalled. The operation is not atomic; some items might be copied before this happens. In the event of an error there will be no result and therefore no indication of how many names were copied before the error occurred.
+The `ProgressCallback` variant option specifies a function that `⎕NCOPY` calls as the operation progresses, with any data to pass to it. [Progress Callbacks](../../programming-reference-guide/native-files.md#progress-callbacks) describes the function and its arguments. The first item of the right argument of the function is `'⎕NCOPY'`.
 
 <!-- Hidden search keywords -->
 <div style="display: none;">

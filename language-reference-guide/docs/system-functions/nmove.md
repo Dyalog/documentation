@@ -3,157 +3,137 @@ search:
   boost: 2
 ---
 
-# <span>Native File Move</span> `{R}←X ⎕NMOVE Y`{{key}}
+# <span>Move Native Files/Directories</span> `{R}←X ⎕NMOVE Y`{{key}}
 
-This function moves native files and directories from one or more sources specified by `Y` to a destination specified by  `X`. `⎕NMOVE` is similar to `⎕NCOPY` (see [Native File Copy ](ncopy.md)).
+This function moves or renames files and directories. [`⎕NCOPY`](ncopy.md) copies them instead.
 
-When possible `⎕NMOVE` *renames* files and directories, which effects a fast move when the source and destination are on the same file system. By default (see the `RenameOnly` option below), if `⎕NMOVE` is unable to rename files or directories, it instead copies them and deletes the originals.
-
-`X` is a character vector that specifies the name of the destination.
-
-`Y` is a character vector that specifies the name of the source, or a vector of character vectors containing zero or more sources.
-
-Sources and destinations can be full or relative (to the current working directory) path names adhering to the operating system convention.
-
-If `Y` specifies more than one source, `X` must be a character vector  that specifies an existent directory to which each of the sources in `Y` is to be moved.
-
-The [shy](../../programming-reference-guide/introduction/results.md#shy-results) result `R` contains count(s) of top-level items moved. If `Y` is a single source name, `R` is a scalar otherwise it is a vector of the same length as `Y`.
-
-<h2 class="example">Examples</h2>
-
-A number of possibilities exist, illustrated by the following examples. In all cases, if the source is a file, the file is moved. If the source is a directory, the directory and all of its contents are moved.
-
-The source name must be an existent file or directory. If the destination name does not exist but its path name does exist, the source is moved to the destination name. If the destination name is an existing directory the source name is moved to that directory.
+<h2 class="example">Example</h2>
 
 ```apl
-      ⊃1 ⎕NPARTS ''
-i:/Documents/Dyalog APL-64 17.0 Unicode Files/
-
-⍝ Rename the Session file
-      ⊢'session.dlf' ⎕NMOVE 'default.dlf'
-1
-      ⊢ ⎕MKDIR 'backups' ⍝ Make a backups directory
-1
-⍝ Move the Session file to backups directory
-      ⊢'backups'⎕NMOVE'default.dlf'
-1
-      ↑⊃0 (⎕NINFO⍠1) 'backups\*'
-backups/default.dlf  
+      'January' ⎕NPUT 'sales.txt'
+      'sales.old' ⎕NMOVE 'sales.txt'
+      ⎕NEXISTS 'sales.txt' 'sales.old'
+0 1
 ```
 
-Each source name must specify a single file or directory which must exist. The destination name must be an existing directory. Each of the files and/or directories specified by the source base names are moved to the destination directory.
+## Right Argument
+
+`Y` is the name of a file or directory to move, as a character scalar or vector, or a vector of character vectors containing zero or more names. Each name is a relative or absolute path that follows the conventions of the operating system.
+
+Each name must [exist](nexists.md); otherwise, `⎕NMOVE` signals `FILE ACCESS ERROR`. Moving a directory moves all its contents. If a name is a symbolic link, `⎕NMOVE` moves the link, not its target. The directories `.` and `..` cannot be moved, and a directory cannot be moved into itself.
+
+The names are moved in order. If an error occurs, `⎕NMOVE` stops and signals it. The items before the one that failed are moved, and there is no result to report how many.
+
+## Left Argument
+
+`X` is the name of the destination, as a character scalar or vector:
+
+- If `X` is an existing directory, each item in `Y` is moved into it, keeping its name.
+- Otherwise, `X` is the new name of the item, and its path must exist.
+
+`X` must be an existing directory if `Y` has more than one name, or if the [`Wildcard`](#variant-option-wildcard) variant option is `1`.
+
+If a file of the new name already exists, the [`IfExists`](#variant-option-ifexists) variant option determines what happens. Whatever its value, `⎕NMOVE` signals `FILE NAME ERROR` instead of putting a directory in place of an existing file, or a file in place of an existing directory.
+
+<h3 class="example">Example</h3>
+
+Continuing the example at the start of this page:
 
 ```apl
-       ⊃1 ⎕NPARTS ''
-i:/Documents/Dyalog APL-64 17.0 Unicode Files/
-
-      ⊢ ⎕MKDIR 'backups' ⍝ Make a backups directory
+      ⎕MKDIR 'archive'
+      'archive' ⎕NMOVE 'sales.old'
+      ⎕NEXISTS 'archive/sales.old'
 1
+```
 
-⍝ Move 2 files to backups directory
-      ⊢'backups'⎕NMOVE'default.dlf' 'def_uk.dse'
+## Result
+
+`R` is a [shy](../../programming-reference-guide/introduction/results.md#shy-results) count of the items moved for each name in `Y`: `1` if the item was moved, and `0` if the [`IfExists`](#variant-option-ifexists) variant option skipped it. A directory counts as `1`, whatever it contains. If `Y` is a vector of names, `R` is a vector of the same length; otherwise, `R` is a scalar.
+
+<h3 class="example">Example</h3>
+
+```apl
+      'February' ⎕NPUT 'costs.txt'
+      'March' ⎕NPUT 'staff.txt'
+      ⎕←'archive' ⎕NMOVE 'costs.txt' 'staff.txt'
 1 1
-      ↑⊃0 (⎕NINFO⍠1) 'backups\*'
-backups/default.dlf
-backups/def_uk.dse 
 ```
+
+## How Items Are Moved
+
+Where it can, `⎕NMOVE` renames each item, which is fast when the source and destination are on the same file system. If an item cannot be renamed, for example because the destination is on another file system, `⎕NMOVE` copies it and then deletes the original. The [`RenameOnly`](#variant-option-renameonly) variant option can make `⎕NMOVE` signal an error instead.
+
+A move by copying and deleting:
+
+- takes longer than a rename
+- keeps the modification times of the files, but can change other attributes, such as their owner
+- needs read permission for every file in a directory that is moved
+- leaves files and directories in both places if it fails part of the way through, but never deletes an original before it has been copied
 
 ## Variant Options
 
-`⎕NMOVE` supports four variant options, specified using the _variant_ operator [`⍠`](../primitive-operators/variant.md), summarised in [](#variantoptionsfornmove), and described in detail beneath it. The principal option is `Wildcard`.
+`⎕NMOVE` supports four variant options, `Wildcard`, `IfExists`, `RenameOnly`, and `ProgressCallback`, specified using the [_variant_ (`⍠`)](../primitive-operators/variant.md) operator, summarised in [](#variantoptionsfornmove), and described in detail beneath it. The principal option is `Wildcard`.
 
 Table: Variant options for `⎕NMOVE` { #variantoptionsfornmove }
 
-|Variant Option|Valid Values|Default|Effect|
-|---|---|---|---|
-|[`Wildcard`](#variant-option-wildcard)<br><small>principal</small>|`0` or `1`|`0`|Whether the names in `Y` are matched literally or as patterns.|
-|[`IfExists`](#variant-option-ifexists)|`'Error'` or `'Skip'`|`'Error'`|What happens when a target file already exists.|
-|[`RenameOnly`](#variant-option-renameonly)|`0` or `1`|`0`|What happens when the source cannot be renamed.|
-|[`ProgressCallback`](#variant-option-progresscallback)|the name of a callback function|none|Reports progress during the move.|
+|Variant Option|Value|Effect|
+|---|:---:|---|
+|[`Wildcard`](#variant-option-wildcard)<br><small>principal</small>|`0`<br><small>(default)</small>|Each name in `Y` is a literal name|
+|_-  -_|`1`|Each name in `Y` is a pattern|
+|[`IfExists`](#variant-option-ifexists)|`'Error'`<br><small>(default)</small>|An existing file signals an error|
+|_-  -_|`'Skip'`|An existing file is kept|
+|[`RenameOnly`](#variant-option-renameonly)|`0`<br><small>(default)</small>|An item that cannot be renamed is copied, and the original deleted|
+|_-  -_|`1`|An item that cannot be renamed signals an error|
+|[`ProgressCallback`](#variant-option-progresscallback)|The name of a callback function|A function is called as the move progresses|
 
 ### Variant Option: `Wildcard`
 
-The `Wildcard` variant option (a Boolean) determines whether the name or names in `Y` are matched literally or as wildcard patterns.
+The `Wildcard` variant option (a Boolean) specifies whether the names in `Y` are patterns. The default is `0`.
 
-|Value|Effect|
+|`Wildcard`|Effect|
 |---|---|
-|`0` <small>(default)</small>|The name or names in `Y` identifies a specific file name.|
-|`1`|The name or names in `Y` that specify the *base name* and *extension* (see [NParts](./nparts.md) ), can also contain the wildcard characters "?" and "*". An asterisk is a substitute for any 0 or more characters in a file name or extension; a question-mark is a substitute for any single character.|
+|`0`<br><small>(default)</small>|Each name in `Y` is a literal name|
+|`1`|Each name in `Y` is a pattern that can match zero or more files and directories|
 
-When `Wildcard` is `1`, element(s) of `R` can be `0` or `>1`. If `Wildcard` is `0`, elements of `R` are always `1`.
+In a pattern, `*` matches zero or more characters and `?` matches exactly one character. Only the base name and extension, the last two parts that [`⎕NPARTS`](nparts.md) reports, can contain these characters; the path is literal. Names are matched case sensitively, except on Microsoft Windows and macOS. The names `.` and `..` never match, but other names that begin with `.` match like any others.
 
-<h4 class="example">Examples</h4>
+When `Wildcard` is `1`, `⎕NMOVE` moves every match into `X`, and the corresponding item of `R` is the number of matches moved. A pattern that matches nothing gives `0`.
 
-The source name can include wildcard characters that match a number of existing files and/or directories. The destination name must be an existing directory. The files and/or directories that match the pattern specified by the source name are moved into the destination directory. If there are no matches, zero copies are made.
-
-```apl
-       ⊃1 ⎕NPARTS ''
-i:/Documents/Dyalog APL-64 17.0 Unicode Files/
-
-      ⊢ ⎕MKDIR 'backups' ⍝ Make a backups directory
-1
-⍝ Move all files to backups directory
-      ⊢'backups'(⎕NMOVE⍠'Wildcard' 1)'*.*'
-3
-      ↑⊃0 (⎕NINFO⍠1) 'backups\*'
-backups/default.dlf        
-backups/def_uk.dse         
-backups/UserCommand20.cache
-```
-
-The destination name must be an existing directory. Each of the files and/or directories that match the patterns specified by the source names (if any) are moved to the destination directory.
+<h4 class="example">Example</h4>
 
 ```apl
-      ⊃1 ⎕NPARTS ''
-i:/Documents/Dyalog APL-64 17.0 Unicode Files/
-
-      ⊢ ⎕MKDIR 'backups' ⍝ Make a backups directory
-1
-⍝ Move files to backups directory
-      ⊢'backups'(⎕NMOVE⍠1)'d*' 'UserCommand20.cache'
-2 1
-      ↑⊃0 (⎕NINFO⍠1) 'backups\*'
-backups/default.dlf
-backups/def_uk.dse
-backups/UserCommand20.cache
+      'Log 1' ⎕NPUT 'app1.log'
+      'Log 2' ⎕NPUT 'app2.log'
+      ⎕←'archive'(⎕NMOVE⍠1)'*.log'
+2
 ```
 
 ### Variant Option: `IfExists`
 
-The `IfExists` variant option determines what happens when a source file is to be moved to a target file that already exists. It does not apply to directories, only to the files within them.
+The `IfExists` variant option specifies what happens when a file is to be moved to a name that already exists:
 
-|Value|Description|
-|---|---|
-|`'Error'` <small>(default)</small>|Existing files will not be overwritten and an error will be signalled.|
-|`'Skip'`|Existing files will not be overwritten but the corresponding copy operation will be skipped (ignored).|
+- `'Error'` – `⎕NMOVE` signals `FILE NAME ERROR`
+- `'Skip'` – the existing file is kept, and the source is not moved
 
-The following cases cause an error to be signalled regardless of the value of the `IfExists` variant.
+The default is `'Error'`.
 
-- If the source specifies a directory and the destination specifies an existing file.
-- If the source specifies a file and the same base name exists as a sub-directory in the destination.
+<h4 class="example">Example</h4>
+
+```apl
+      'January, revised' ⎕NPUT 'sales.old'
+      ⎕←'archive'(⎕NMOVE⍠'IfExists' 'Skip')'sales.old'
+0
+      ⎕NEXISTS 'sales.old'
+1
+```
 
 ### Variant Option: `RenameOnly`
 
-The `RenameOnly` variant option (a Boolean) determines what happens when it is not possible to rename the source.
-
-|---|---|
-|`0` <small>(default)</small>|The source will be copied and the original deleted|
-|`1`|The move will fail                                |
+The `RenameOnly` variant option (a Boolean) specifies whether `⎕NMOVE` only renames items. The default is `0`, meaning that an item that cannot be renamed is [copied and then deleted](#how-items-are-moved). If `RenameOnly` is `1`, an item that cannot be renamed signals `FILE ACCESS ERROR`, and the item stays where it is.
 
 ### Variant Option: `ProgressCallback`
 
-The `ProgressCallback` variant option is described under [Progress Callbacks](../../programming-reference-guide/native-files.md#progress-callbacks). The following is specific to `⎕NMOVE`:
-
-* The first element of the right argument to the callback function is the character vector `'⎕NMOVE'`.
-
-## Notes
-
-When `⎕NMOVE` copies and deletes files:
-
-- The operation will take longer to complete.
-- File modification times will be preserved but other attributes such as file ownership might be changed.
-- Read permissions will be needed on all files within a directory which is moved.
-- If the operation fails at any point and an error is signalled it is possible that there might be files and/or directories left duplicated in both the source and destination. It is not possible that a file or directory might be removed from the source without having been copied to the destination.
+The `ProgressCallback` variant option specifies a function that `⎕NMOVE` calls as the operation progresses, with any data to pass to it. [Progress Callbacks](../../programming-reference-guide/native-files.md#progress-callbacks) describes the function and its arguments. The first item of the right argument of the function is `'⎕NMOVE'`.
 
 <!-- Hidden search keywords -->
 <div style="display: none;">
