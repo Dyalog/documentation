@@ -269,7 +269,7 @@ These create and manipulate files of any type as well as directories.
 |[`⎕NGET`](nget.md)    |Read Text File                                               |Ambivalent function|
 |[`⎕NINFO`](ninfo.md)   |Query or set information about one or more files and/or directories|Ambivalent function|
 |[`⎕NLOCK`](nlock.md)   |Lock a region of a file                                      |Dyadic function|
-|[`⎕NMOVE`](nmove.md)   |Move Files/Directories                                       |Dyadic function|
+|[`⎕NMOVE`](nmove.md)   |Move Native Files/Directories                                |Dyadic function|
 |[`⎕NNAMES`](nnames.md)  |Names of tied Files                                          |Constant|
 |[`⎕NNUMS`](nnums.md)   |Tie Numbers of tied Files                                    |Constant|
 |[`⎕NPARTS`](nparts.md)  |File Name Parts                                              |Ambivalent function|

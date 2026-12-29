@@ -387,7 +387,7 @@ nav:
           - '<code>⎕NINFO</code>: Native File Information': system-functions/ninfo.md
           - '<code>⎕NL</code>: Name List': system-functions/nl.md
           - '<code>⎕NLOCK</code>: Native File Lock': system-functions/nlock.md
-          - '<code>⎕NMOVE</code>: Move Files/Directories': system-functions/nmove.md
+          - '<code>⎕NMOVE</code>: Move Native Files/Directories': system-functions/nmove.md
           - '<code>⎕NNAMES</code>: Native File Names': system-functions/nnames.md
           - '<code>⎕NNUMS</code>: Native File Numbers': system-functions/nnums.md
           - '<code>⎕NPARTS</code>: File Name Parts': system-functions/nparts.md

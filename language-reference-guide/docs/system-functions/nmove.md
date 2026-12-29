@@ -3,7 +3,7 @@ search:
   boost: 2
 ---
 
-# <span>Move Files/Directories</span> `{R}←X ⎕NMOVE Y`{{key}}
+# <span>Move Native Files/Directories</span> `{R}←X ⎕NMOVE Y`{{key}}
 
 This function moves files and directories. [`⎕NCOPY`](ncopy.md) copies them instead.
 
@@ -66,7 +66,7 @@ Continuing the example at the start of this page:
 When `⎕NMOVE` cannot rename an item, and the [`RenameOnly`](#variant-option-renameonly) variant option is `0`, it copies the item and then deletes the original. A move of this kind:
 
 - takes longer than a rename
-- can change attributes of the files, such as their owner
+- keeps the modification times of the files, but can change other attributes, such as their owner
 - needs read permission for every file in a directory that is moved
 - leaves files and directories in both places if it fails part of the way through, but never deletes an original before it has been copied
 
@@ -133,7 +133,7 @@ The `RenameOnly` variant option (a Boolean) specifies whether `⎕NMOVE` only re
 
 ### Variant Option: `ProgressCallback`
 
-The `ProgressCallback` variant option specifies a function that `⎕NMOVE` calls as the operation progresses, with any data to pass to it. [Progress Callbacks](../../programming-reference-guide/native-files.md#progress-callbacks) describes the function and its arguments.
+The `ProgressCallback` variant option specifies a function that `⎕NMOVE` calls as the operation progresses, with any data to pass to it. [Progress Callbacks](../../programming-reference-guide/native-files.md#progress-callbacks) describes the function and its arguments. The first item of the right argument of the function is `'⎕NMOVE'`.
 
 <!-- Hidden search keywords -->
 <div style="display: none;">

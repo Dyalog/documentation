@@ -57,7 +57,7 @@ If `Y` is a single name, `R` is a 3-item vector of character vectors. If `Y` is 
 |`2⊃R`|Base name: the rest of the name, without the extension|
 |`3⊃R`|Extension: the part of the base name from its last `.`, or empty if there is none|
 
-A `.` at the start of the base name does not start an extension, and the names `.` and `..` have no extension. When `X` is `0`, the three parts together are the name itself.
+The directory separator is `/`, and on Microsoft Windows also `\`. A `.` at the start of the base name does not start an extension, and the names `.` and `..` have no extension. When `X` is `0`, the three parts together are the name itself.
 
 <h3 class="example">Example</h3>
 
