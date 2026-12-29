@@ -139,7 +139,7 @@ With the action `'⍎expr'`, `⎕DQ` performs the standard processing, and then 
 
 ### Callback Function in a New Thread
 
-With the action `'fn&'` or `'fn&' A`, where `A` is any array, `⎕DQ` performs the standard processing, and then calls the callback function `fn` in a new thread, as [_spawn_](../primitive-operators/spawn.md) does. The standard processing cannot be changed or prevented.
+With the action `'fn&'` or `'fn&' A`, where `A` is any array, `⎕DQ` performs the standard processing, and then calls the callback function `fn` in a new thread, as [_spawn_ (`&`)](../primitive-operators/spawn.md) does. The standard processing cannot be changed or prevented.
 
 <h4 class="example">Example</h4>
 
