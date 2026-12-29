@@ -55,7 +55,7 @@ backups/def_uk.dse
 
 ## Variant Options
 
-`⎕NCOPY` supports four variant options, specified using the _variant_ operator [`⍠`](../primitive-operators/variant.md), summarised in [](#variantoptionsforncopy), and described in detail beneath it. The principal option is `Wildcard`.
+`⎕NCOPY` supports four variant options, specified using the [_variant_ (`⍠`)](../primitive-operators/variant.md) operator, summarised in [](#variantoptionsforncopy), and described in detail beneath it. The principal option is `Wildcard`.
 
 Table: Variant options for `⎕NCOPY` { #variantoptionsforncopy }
 
