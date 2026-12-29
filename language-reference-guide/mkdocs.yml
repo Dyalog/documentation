@@ -326,7 +326,7 @@ nav:
           - '<code>⎕DR</code>: Data Representation Monadic': system-functions/data-representation-monadic.md
           - '<code>⎕DR</code>: Data Representation Dyadic': system-functions/data-representation-dyadic.md
           - '<code>⎕DT</code>: Datetime': system-functions/dt.md
-          - '<code>⎕ED</code>: Edit Object': system-functions/ed.md
+          - '<code>⎕ED</code>: Edit Objects': system-functions/ed.md
           - '<code>⎕EM</code>: Event Message': system-functions/em.md
           - '<code>⎕EN</code>: Event Number': system-functions/en.md
           - '<code>⎕EX</code>: Expunge Object': system-functions/ex.md
@@ -341,7 +341,7 @@ nav:
           - '<code>⎕FERASE</code>: File Erase': system-functions/ferase.md
           - '<code>⎕FHIST</code>: File History': system-functions/fhist.md
           - '<code>⎕FHOLD</code>: File Hold': system-functions/fhold.md
-          - '<code>⎕FIX</code>: Fix Script': system-functions/fix.md
+          - '<code>⎕FIX</code>: Define from Script': system-functions/fix.md
           - '<code>⎕FLIB</code>: Component File Library': system-functions/flib.md
           - '<code>⎕FMT</code>: Format Monadic': system-functions/format-monadic.md
           - '<code>⎕FMT</code>: Format Dyadic': system-functions/format-dyadic.md
@@ -360,7 +360,7 @@ nav:
           - '<code>⎕FSTIE</code>: File Share Tie': system-functions/fstie.md
           - '<code>⎕FTIE</code>: Exclusive File Tie': system-functions/ftie.md
           - '<code>⎕FUNTIE</code>: File Untie': system-functions/funtie.md
-          - '<code>⎕FX</code>: Fix Definition': system-functions/fx.md
+          - '<code>⎕FX</code>: Define Functions': system-functions/fx.md
           - '<code>⎕INSTANCES</code>: Instances': system-functions/instances.md
           - '<code>⎕IO</code>: Index Origin': system-functions/io.md
           - '<code>⎕JSON</code>: JSON Convert': system-functions/json.md

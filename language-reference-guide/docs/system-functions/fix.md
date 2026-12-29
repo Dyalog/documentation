@@ -3,278 +3,407 @@ search:
   boost: 2
 ---
 
-# <span>Fix Script</span> `{R}←{X}⎕FIX Y`{{key}}
+# <span>Define from Script</span> `{R}←{X}⎕FIX Y`{{key}}
 
-`⎕FIX` establishes Namespaces, Classes, Interfaces and functions from the script specified by `Y` in the workspace.
+This function defines namespaces, classes, interfaces, and functions from their source code, or script.
 
-In this section, the term *namespace* covers scripted Namespaces, Classes and Interfaces.
+<h2 class="example">Example</h2>
 
-`Y` can be a simple character vector, or  a vector of character vectors or character scalars. The value of `X` determines what `Y` can contain.
-
-If `Y` is a simple character vector, it must start with `file://`, followed by the name of a file which must exist. The contents of the file must follow the same rules that apply to `Y` when `Y` is a vector of character vectors or scalars. The file name can be relative or absolute; when considering cross-platform portability, using "/" as the directory delimiter is recommended, although "\" is also valid under Windows.
-
-If specified, `X` must be a numeric scalar. It can currently take the value `0`, `1` or `2`. If not specified, the value is assumed to be `1`.
-
-If `X` is `0`, `Y` must specify a single valid *namespace* which might or might not be named, or a file containing such a definition. If so, the [shy](../../programming-reference-guide/introduction/results.md#shy-results) result `R` contains a reference to the *namespace*. Even if the *namespace* is named, it is not established *per se*, although it will exist for as long as at least one reference to it exists.
-
-If `X` is `1`, `Y` must specify a single valid *namespace* which might or might not be named, or a file containing such a definition.  If so, the shy result `R` contains a reference to the *namespace*. If `Y` contains the definition of a named *namespace*, the *namespace* is established in the workspace.
-
-If `X` is `2`, `Y` is either a character vector containing the name of a script file, or a vector of character vectors that represents a script.
-
-`Y` can specify a series of **named** *namespaces* or function definitions,   or a combination of functions and namespaces.
-
-- If the script contains more than one item,  tradfn definitions must be delimited by `∇`symbols.
-- Derived and assigned functions can be specified only within namespaces.
-
-In this case,  the shy result `R` is a vector of character vectors, containing the names of all of the objects that have been established in the workspace; the order of the names in `R` is not defined. Currently `2 ⎕FIX` is not certain to be an atomic operation, although this might change in future versions.
-
-## Example 1
-
-In the first example, the Class specified by `Y` is *named* (`MyClass`) but the result of `⎕FIX` is discarded. The end-result is that `MyClass` is established in the workspace as a Class.
 ```apl
-      ⎕←⎕FIX ':Class MyClass' ':EndClass'
-#.MyClass
+      ⎕FIX(
+          ':Namespace Stats'
+          '    Mean←{(+/⍵)÷≢⍵}'
+          ':EndNamespace'
+      )
+      Stats.Mean 1 2 3 4
+2.5
 ```
 
-## Example 2
+## Right Argument
 
-In the second example, the Class specified by `Y` is *named* (`MyClass`) and the result of `⎕FIX` is assigned to a different name (`MYREF`). The end-result is that a Class named `MyClass` is established in the workspace, and `MYREF` is a reference to it.
+`Y` is the script, as a vector with one line in each item, where each item is a character vector or scalar.
+
+Alternatively, `Y` is a character vector that is the name of a file that contains the script, optionally prefixed with `file://`. The name can be absolute or relative to the current directory. Under Microsoft Windows, both `/` and `\` separate directories; `/` works on all platforms. `⎕FIX` records the file of each object that it defines from a file, which [`5177⌶`](../primitive-operators/i-beam/list-loaded-file-objects.md) lists.
+
+<h3 class="example">Example</h3>
+
 ```apl
-      MYREF←⎕FIX ':Class MyClass' ':EndClass'
-      )CLASSES
-MyClass MYREF
-      ⎕NC'MyClass' 'MYREF'
+      src←(
+          ':Namespace Greet'
+          '    Hello←{''Hello, '',⍵}'
+          ':EndNamespace'
+      )
+      (⊂src)⎕NPUT 'greet.apln'
+      ⎕FIX 'greet.apln'
+      Greet.Hello 'World'
+Hello, World
+```
+
+## Left Argument
+
+`X` specifies what the script can define:
+
+|`X`|Script|Effect|
+|:---:|---|---|
+|`0`|One namespace, class, or interface, named or not|The name of a named object is not assigned|
+|`1`<br><small>(default)</small>|One namespace, class, or interface, named or not|A named object is assigned to its name in the current namespace|
+|`2`|Any number of named namespaces, classes, interfaces, and functions|Each object is assigned to its name in the current namespace|
+
+## Result
+
+If `X` is `0` or `1`, the [shy](../../programming-reference-guide/introduction/results.md#shy-results) result `R` is a reference to the namespace, class, or interface. If the script is unnamed, or `X` is `0`, `R` is the only reference to it, and the object exists only while a reference to it exists.
+
+<h3 class="example">Example</h3>
+
+`⎕FIX` defines the named class `MyClass`, and `MyRef` is a reference to it:
+
+```apl
+      MyRef←⎕FIX ':Class MyClass' ':EndClass'
+      42 ⎕ATX 'MyClass' 'MyRef'
 9.4 9.4
-      MYREF
-#.MyClass
-      MYREF≡MyClass
+      MyRef≡MyClass
 1
 ```
 
-## Example 3
+With `X` set to `0`, the class is named `MyClass2`, but the name `MyClass2` is not assigned in the current namespace. `MyRef2` is the only reference to the class, although code inside the class can still refer to it as `MyClass2`:
 
-In the third example, the left-argument of `0` causes the named Class `MyClass` to be visible only via the reference to it (`MYREF`). It is there, but hidden.
 ```apl
-      MYREF←0 ⎕FIX ':Class MyClass' ':EndClass'
-      )CLASSES
-MYREF
-      MYREF
-#.MyClass
+      MyRef2←0 ⎕FIX(
+          ':Class MyClass2'
+          '    ∇ R←Self'
+          '      :Access Public Shared'
+          '      R←MyClass2'
+          '    ∇'
+          ':EndClass'
+      )
+      42 ⎕ATX 'MyClass2' 'MyRef2'
+0 9.4
+      MyRef2.Self
+#.MyClass2
 ```
 
-## Example 4
+An unnamed class is reached through the result:
 
-The fourth example illustrates the use of un-named Classes.
 ```apl
-      src←':Class' '∇Make n'
-      src,←'Access Public' 'Implements Constructor'
-      src,←'⎕DF n' '∇' ':EndClass'
-      MYREF←⎕FIX src
-      )CLASSES
-MYREF
-      MYINST←⎕NEW MYREF'Pete'
-      MYINST
+      Person←⎕FIX(
+          ':Class'
+          '    ∇ Make name'
+          '      :Access Public'
+          '      :Implements Constructor'
+          '      ⎕DF name'
+          '    ∇'
+          ':EndClass'
+      )
+      ⎕NEW Person 'Pete'
 Pete
 ```
 
-## Example 5
+If `X` is `2`, the shy result `R` is a vector of the names of the objects that `⎕FIX` defines, in no particular order.
 
-In the final example, the left argument of `2` allows a script containing multiple objects to be fixed:
+## Several Objects
+
+If `X` is `2`, the script can contain any number of namespaces, classes, interfaces, and functions, which must all be named:
+
+- if the script contains more than one object, the header line of each traditional function must start with `∇`, and the function must end with a line that is `∇`
+- a derived function, or a function defined by assignment, can only be in a namespace or class
+
+`2 ⎕FIX` is not atomic. When it signals an error, objects that precede the error in the script can already be defined.
+
+<h3 class="example">Example</h3>
 
 ```apl
-
-      src←':Namespace andys' '∇foo' '2' '∇'
-      src,←':EndNamespace' 'dfn←{⍺ ⍵}' '∇r←tfn'
-      src,←'r←33' '∇' ':Class c1' '∇goo' '1'
-      src,←'∇' ':EndClass'
-      ≢⎕←2⎕FIX src
- c1  tfn  dfn  andys 
-4
-
+      ⎕←2 ⎕FIX(
+          ':Namespace Stats'
+          '    Mean←{(+/⍵)÷≢⍵}'
+          ':EndNamespace'
+          '∇ R←Twice X'
+          '  R←2×X'
+          '∇'
+          'Half←{⍵÷2}'
+      )
+ Half  Twice  Stats
 ```
 
-## Restrictions
+## Dfns in Scripts
 
-`⎕FIX` is unable to fix a namespace from `Y` when `Y` specifies a multi-line dfn which is preceded by a `⋄` (diamond separator).
-```apl
-      ⎕FIX':Namespace iaK' 'a←1 ⋄ adfn←{' '⍵' ' }' ':EndNamespace'
-DOMAIN ERROR: There were errors processing the script
-      ⎕FIX':Namespace iaK' 'a←1 ⋄ adfn←{' '⍵' ' }' ':EndNamespace'
-      ∧
-
-```
+A multi-line dfn or dop must start on a line of its own. If a `⋄` precedes it on its first line, the script has errors.
 
 A dfn or dop in `Y` does not fix if any parenthesis or bracket in it is unmatched, because [array notation](../../programming-reference-guide/introduction/arrays/array-notation.md#defined-functions) lets a parenthesis or bracket span several lines.
 
+<h3 class="example">Example</h3>
+
+```apl
+      ⎕FIX(
+          ':Namespace Calc'
+          '    a←1'
+          '    Inc←{'
+          '        ⍵+a'
+          '    }'
+          ':EndNamespace'
+      )
+      Calc.Inc 1
+2
+```
+
 ## Variant Options
 
-`⎕FIX` supports four variant options, `Quiet`, `FixWithErrors`, `AllowLateBinding`, and `InjectReferences`, specified using the _variant_ operator [`⍠`](../primitive-operators/variant.md), summarised in [](#variantoptionsforfix), and described in detail beneath it. These options apply only to namespaces and classes specified by the script. There is no principal option.
+`⎕FIX` supports four variant options, `Quiet`, `FixWithErrors`, `AllowLateBinding`, and `InjectReferences`, specified using the [_variant_ (`⍠`)](../primitive-operators/variant.md) operator, summarised in [](#variantoptionsforfix), and described in detail beneath it. There is no principal option.
 
 Table: Variant options for `⎕FIX` { #variantoptionsforfix }
 
-|Variant Option|Valid Values|Default|Effect|
-|---|---|---|---|
-|[`Quiet`](#variant-option-quiet)|`0` or `1`|`0`|Whether script errors are shown in the Status Window.|
-|[`FixWithErrors`](#variant-option-fixwitherrors)|`0`, `1`, or `2`|`1`|Whether namespaces and classes containing errors are fixed.|
-|[`AllowLateBinding`](#variant-option-allowlatebinding)|`0` or `1`|`1`|Whether a Class with an undefined Base class is fixed.|
-|[`InjectReferences`](#variant-option-injectreferences)|`'All'`, `'InClasses'` or `'None'`|`'InClasses'`|How internal references are inserted to implement lexical scope.|
+|Variant Option|Value|Effect|
+|---|:---:|---|
+|[`Quiet`](#variant-option-quiet)|`0`<br><small>(default)</small>|Errors in the script are reported|
+|_-  -_|`1`|Errors in the script are not reported|
+|[`FixWithErrors`](#variant-option-fixwitherrors)|`0`|A script with errors signals `DOMAIN ERROR`|
+||`1`<br><small>(default)</small>|The objects are defined despite errors|
+|_-  -_|`2`|The user chooses whether to define the objects|
+|[`AllowLateBinding`](#variant-option-allowlatebinding)|`0`|A class whose base class is not defined is an error|
+|_-  -_|`1`<br><small>(default)</small>|A class whose base class is not defined is fixed|
+|[`InjectReferences`](#variant-option-injectreferences)|`'All'`|Lexical scope applies to all the objects|
+||`'InClasses'`<br><small>(default)</small>|Lexical scope applies to classes|
+|_-  -_|`'None'`|Lexical scope does not apply|
 
 ### Variant Option: `Quiet`
 
-Controls whether script errors are reported in the Status Window.
+The `Quiet` variant option (a Boolean) specifies whether `⎕FIX` reports the errors in the script. The default is `0`.
 
-|---|------------------------------------------------------------------------------|
-|`0` <small>(default)</small>|If the script contains errors, these are displayed in the Status Window.      |
-|`1`|If the script contains errors, the errors are not shown  in the Status Window.|
+If `Quiet` is `0`, `⎕FIX` reports each error, with its line and column, in the Status window, or in the Session window if there is no Status window, as in the terminal (tty) interface.
+
+<h4 class="example">Example</h4>
+
+The undefined name `x` is an error, which is not reported. `⎕FIX` defines `Calc` anyway, because [`FixWithErrors`](#variant-option-fixwitherrors) is `1`:
+
+```apl
+      (⎕FIX⍠'Quiet' 1)(
+          ':Namespace Calc'
+          '    Inc←{⍵+1}'
+          '    x'
+          ':EndNamespace'
+      )
+      Calc.Inc 1
+2
+```
 
 ### Variant Option: `FixWithErrors`
 
-Controls whether namespaces and classes that contain errors are fixed.
+The `FixWithErrors` variant option specifies what `⎕FIX` does with a script that has errors:
 
-|---|-----------------------------------------------------------------------------------------------------------------------------------------------------------------------|
-|`0`|If the script contains errors, `⎕FIX` fails with `DOMAIN ERROR`.                                                                                                      |
-|`1` <small>(default)</small>|`⎕FIX` fixes all the namespaces and classes in the script regardless of any errors they might contain.                                                                   |
-|`2`|If the script contains errors, `⎕FIX` displays a message box prompting the user to choose whether or not to fix all the offending namespaces and classes in the script.|
+- `0` – signals `DOMAIN ERROR`. If `X` is `2`, objects that precede the error in the script can already be defined.
+- `1` – defines the objects in the script despite their errors. An object that cannot be defined at all, such as a function with the name of a variable, is left out, and its name is not in the result.
+- `2` – displays a message box, in which the user chooses whether to define the objects. Where there is no message box, as in the terminal (tty) interface, `2` has the same effect as `0`.
+
+The default is `1`.
+
+<h4 class="example">Example</h4>
+
+`Beta` has an error, but `Alpha` precedes it, and is defined:
+
+```apl
+      src←(
+          ':Namespace Alpha'
+          ':EndNamespace'
+          ':Namespace Beta'
+          '    x'
+          ':EndNamespace'
+      )
+      2(⎕FIX⍠('Quiet' 1)('FixWithErrors' 0))src
+DOMAIN ERROR: There were errors processing the script
+      2(⎕FIX⍠('Quiet' 1)('FixWithErrors' 0))src
+       ∧
+      42 ⎕ATX 'Alpha' 'Beta'
+9.1 0
+```
 
 ### Variant Option: `AllowLateBinding`
 
-Controls whether a Class whose Base class is not yet defined can be fixed.
+The `AllowLateBinding` variant option (a Boolean) specifies whether a class can have a base class that is neither in the script nor defined in the workspace. The default is `1`.
 
-|---|---------------------------------------------------------------------------------------------------------------------|
-|`0`|`⎕FIX` will only fix a Class whose Base class (if specified) is defined in the script or is present in the workspace.|
-|`1` <small>(default)</small>|`⎕FIX` will fix a Class whose Base class is neither defined in the script nor present in the workspace.            |
+If `AllowLateBinding` is `1`, `⎕FIX` defines such a class, but [`⎕NEW`](new.md) cannot create an instance of it until the base class is defined. If `AllowLateBinding` is `0`, the missing base class is an error in the script, and [`FixWithErrors`](#variant-option-fixwitherrors) determines whether `⎕FIX` defines the class.
+
+<h4 class="example">Example</h4>
+
+```apl
+      ⎕FIX ':Class Dog: Animal' ':EndClass'
+      ⎕NEW Dog
+DOMAIN ERROR: Base class for Class "Dog" has not been resolved
+      ⎕NEW Dog
+      ∧
+      ⎕FIX ':Class Animal' ':EndClass'
+      ⎕NEW Dog
+#.[Dog]
+```
 
 ### Variant Option: `InjectReferences`
 
-Controls how internal references are inserted to implement lexical scope.
+The `InjectReferences` variant option specifies where `⎕FIX` inserts internal references, which implement [lexical scope](../../earlier-release-notes/release-notes-v19-0/introduction/lexical-scope-in-scripts.md) in the script:
 
-|-----------|-----------------------------------------------------------------------------------------------------------------------------------------------------|
-|`'All'`    |In order to implement lexical scope, `⎕FIX` will insert internal references into all objects in the script.                                          |
-|`'InClasses'` <small>(default)</small>|To implement lexical scope, `⎕FIX` will insert internal references only into Classes and sub-classes in the script, but not into namespaces.|
-|`'None'`   |No internal references are inserted and lexical scope does not apply.                                                                                |
+- `'All'` – into all the objects in the script
+- `'InClasses'` – into the classes in the script, but not into namespaces
+- `'None'` – nowhere, and lexical scope does not apply
 
-See [Lexical Scope in Scripts](../../earlier-release-notes/release-notes-v19-0/introduction/lexical-scope-in-scripts.md).
+The default is `'InClasses'`.
 
-The following examples illustrate how different values of the `InjectReferences` option affect the scope of objects in scripts. The examples are based on the following family tree:
+The examples in this section use this family tree of objects. The names of classes begin with a vowel and are white in the diagrams, and the names of namespaces begin with a consonant and are black. The top object is the namespace `Sam` in one script, and the class `Alex` in the other, as [](#fix-inject-tree) shows.
 
-![family tree for fix](../img/family-tree-for-fix.png)
+Figure: Family tree of the objects in the examples { #fix-inject-tree }
 
-Two scripts are defined to map this tree onto a structure of Classes and Namespaces. In this scheme, female family members are represented by Classes and male family members by Namespaces.
+![Sam or Alex contains Robin and Izzy; Robin contains Eden; Izzy contains Drew and Kim](../img/fix-inject-tree.svg)
 
-So the scripted tree for `Pete` has a parent Namespace:
+In each table, a row shows the objects that the code in one object can refer to. Each table is followed by a diagram of the same references ([](#fix-inject-namespace-all) to [](#fix-inject-class-none)). In each diagram, an arrow points from an object to each object whose code can refer to it, as an assignment arrow points from a value to the name that receives it. The arrows that point to an object have the colour of that object.
+
+#### Namespace at the Top
+
+`Sam` is a namespace:
+
 ```apl
-:Namespace Pete
-    :Namespace Andy
-        :Class Aisha
-        :Access Public
-        :Endclass
-    :EndNamespace
+      :Namespace Sam
+          :Namespace Robin
+              :Class Eden
+              :Access Public
+              :EndClass
+          :EndNamespace
 
-    :Class Katherine
-    :Access Public
-        :Namespace Woody
-        :EndNamespace
-        :Namespace George
-        :EndNamespace
-    :EndClass
-:EndNamespace
+          :Class Izzy
+          :Access Public
+              :Namespace Drew
+              :EndNamespace
+              :Namespace Kim
+              :EndNamespace
+          :EndClass
+      :EndNamespace
 ```
 
-While the scripted tree for `Jill` has a parent Class:
-```apl
-:Class Jill
-:Access Public
-    :Namespace Andy
-        :Class Aisha
-        :Access Public
-        :Endclass
-    :EndNamespace
+<h5 class="example">Example</h5>
 
-    :Class Katherine
-    :Access Public
-        :Namespace Woody
-        :EndNamespace
-        :Namespace George
-        :EndNamespace
-    :EndClass
-:EndClass
+`Sam` is fixed again from its script with `InjectReferences` set to `'All'`:
+
+```apl
+      2(⎕FIX⍠'InjectReferences' 'All')62 ⎕ATX 'Sam'
 ```
 
-Using the `Pete` Namespace, after executing the expression:
+Now code in `Sam` can refer to `Robin`, `Eden`, `Izzy`, `Drew`, and `Kim`, and code in `Robin` can refer to `Eden` and `Izzy`. With `InjectReferences` set to `'InClasses'`:
+
 ```apl
-      2(⎕FIX⍠'InjectReferences' 'All')⎕SRC Pete
+      2(⎕FIX⍠'InjectReferences' 'InClasses')62 ⎕ATX 'Sam'
 ```
 
-- Code in `Pete` can refer to `Aisha`    , `Andy`     , `George`   , `Katherine`, and `Woody`
-- Code in `Andy` can refer to `Aisha`    and `Katherine`
-- ... and so forth.
+Code in `Sam` can refer only to `Robin` and `Izzy`, and code in `Robin` can refer only to `Eden`.
 
-But after executing:
+<style id="inject-tables">
+/* The InjectReferences tables are the last on the page: the first
+   column fits its names, and each other column fits six characters */
+.md-typeset #inject-tables ~ div table th {
+  min-width: 0;
+}
+.md-typeset #inject-tables ~ div table th:not(:first-child) code {
+  display: inline-block;
+  width: 6ch;
+}
+</style>
+
+|`'All'`|`←Sam`|`←Robin`|`←Eden`|`←Izzy`|`←Drew`|`←Kim`|
+|---|:---:|:---:|:---:|:---:|:---:|:---:|
+|`Sam`|&nbsp;|✔|✔|✔|✔|✔|
+|`Robin`|&nbsp;|&nbsp;|✔|✔|&nbsp;|&nbsp;|
+|`Eden`|✔|✔|✔|&nbsp;|&nbsp;|&nbsp;|
+|`Izzy`|✔|✔|&nbsp;|✔|✔|✔|
+|`Drew`|&nbsp;|&nbsp;|&nbsp;|&nbsp;|&nbsp;|✔|
+|`Kim`|&nbsp;|&nbsp;|&nbsp;|&nbsp;|✔|&nbsp;|
+
+Figure: References with `InjectReferences` set to `'All'` and the namespace `Sam` at the top { #fix-inject-namespace-all }
+
+![Diagram of the references in the preceding table](../img/fix-inject-namespace-all.svg)
+
+|`'InClasses'`|`←Sam`|`←Robin`|`←Eden`|`←Izzy`|`←Drew`|`←Kim`|
+|---|:---:|:---:|:---:|:---:|:---:|:---:|
+|`Sam`|&nbsp;|✔|&nbsp;|✔|&nbsp;|&nbsp;|
+|`Robin`|&nbsp;|&nbsp;|✔|&nbsp;|&nbsp;|&nbsp;|
+|`Eden`|✔|✔|✔|&nbsp;|&nbsp;|&nbsp;|
+|`Izzy`|✔|✔|&nbsp;|✔|✔|✔|
+|`Drew`|&nbsp;|&nbsp;|&nbsp;|&nbsp;|&nbsp;|&nbsp;|
+|`Kim`|&nbsp;|&nbsp;|&nbsp;|&nbsp;|&nbsp;|&nbsp;|
+
+Figure: References with `InjectReferences` set to `'InClasses'` and the namespace `Sam` at the top { #fix-inject-namespace-inclasses }
+
+![Diagram of the references in the preceding table](../img/fix-inject-namespace-inclasses.svg)
+
+|`'None'`|`←Sam`|`←Robin`|`←Eden`|`←Izzy`|`←Drew`|`←Kim`|
+|---|:---:|:---:|:---:|:---:|:---:|:---:|
+|`Sam`|&nbsp;|✔|&nbsp;|✔|&nbsp;|&nbsp;|
+|`Robin`|&nbsp;|&nbsp;|✔|&nbsp;|&nbsp;|&nbsp;|
+|`Eden`|&nbsp;|&nbsp;|&nbsp;|&nbsp;|&nbsp;|&nbsp;|
+|`Izzy`|&nbsp;|&nbsp;|&nbsp;|&nbsp;|✔|✔|
+|`Drew`|&nbsp;|&nbsp;|&nbsp;|&nbsp;|&nbsp;|&nbsp;|
+|`Kim`|&nbsp;|&nbsp;|&nbsp;|&nbsp;|&nbsp;|&nbsp;|
+
+Figure: References with `InjectReferences` set to `'None'` and the namespace `Sam` at the top { #fix-inject-namespace-none }
+
+![Diagram of the references in the preceding table](../img/fix-inject-namespace-none.svg)
+
+#### Class at the Top
+
+`Alex` is a class:
+
 ```apl
-      2(⎕FIX⍠'InjectReferences' 'InClasses')⎕SRC Pete
+      :Class Alex
+      :Access Public
+          :Namespace Robin
+              :Class Eden
+              :Access Public
+              :EndClass
+          :EndNamespace
+
+          :Class Izzy
+          :Access Public
+              :Namespace Drew
+              :EndNamespace
+              :Namespace Kim
+              :EndNamespace
+          :EndClass
+      :EndClass
 ```
 
-- Code in `Pete` can refer only to `Andy` and  `Katherine`
-- Code in `Andy` can refer only to `Aisha`
-- ... and so forth.
+`Alex` is fixed again from its script with each value of `InjectReferences`, as `Sam` is:
 
-The following tables show which objects in Namespace `Pete` can *see* (that is, refer to) which other objects representing members of the family, in each case; `All`, `InClasses` and `None`.
+|`'All'`|`←Alex`|`←Robin`|`←Eden`|`←Izzy`|`←Drew`|`←Kim`|
+|---|:---:|:---:|:---:|:---:|:---:|:---:|
+|`Alex`|✔|✔|✔|✔|✔|✔|
+|`Robin`|&nbsp;|&nbsp;|✔|✔|&nbsp;|&nbsp;|
+|`Eden`|✔|✔|✔|&nbsp;|&nbsp;|&nbsp;|
+|`Izzy`|✔|✔|✔|✔|✔|✔|
+|`Drew`|&nbsp;|&nbsp;|&nbsp;|&nbsp;|&nbsp;|✔|
+|`Kim`|&nbsp;|&nbsp;|&nbsp;|&nbsp;|✔|&nbsp;|
 
-|'All'    |Pete  |Andy  |Aisha |Katherine|Woody |George|
-|---------|------|------|------|---------|------|------|
-|Pete     |&nbsp;|✔     |✔     |✔        |✔     |✔     |
-|Andy     |&nbsp;|&nbsp;|✔     |✔        |&nbsp;|&nbsp;|
-|Aisha    |✔     |✔     |✔     |&nbsp;   |&nbsp;|&nbsp;|
-|Katherine|✔     |✔     |&nbsp;|✔        |✔     |✔     |
-|Woody    |&nbsp;|&nbsp;|&nbsp;|&nbsp;   |&nbsp;|✔     |
-|George   |&nbsp;|&nbsp;|&nbsp;|&nbsp;   |✔     |&nbsp;|
+Figure: References with `InjectReferences` set to `'All'` and the class `Alex` at the top { #fix-inject-class-all }
 
-|'InClasses'|Pete  |Andy  |Aisha |Katherine|Woody |George|
-|-----------|------|------|------|---------|------|------|
-|Pete       |&nbsp;|✔     |&nbsp;|✔        |&nbsp;|&nbsp;|
-|Andy       |&nbsp;|&nbsp;|✔     |&nbsp;   |&nbsp;|&nbsp;|
-|Aisha      |✔     |✔     |✔     |&nbsp;   |&nbsp;|&nbsp;|
-|Katherine  |✔     |✔     |&nbsp;|✔        |✔     |✔     |
-|Woody      |&nbsp;|&nbsp;|&nbsp;|&nbsp;   |&nbsp;|&nbsp;|
-|George     |&nbsp;|&nbsp;|&nbsp;|&nbsp;   |&nbsp;|&nbsp;|
+![Diagram of the references in the preceding table](../img/fix-inject-class-all.svg)
 
-|'None'   |Pete  |Andy  |Aisha |Katherine|Woody |George|
-|---------|------|------|------|---------|------|------|
-|Pete     |&nbsp;|✔     |&nbsp;|✔        |&nbsp;|&nbsp;|
-|Andy     |&nbsp;|&nbsp;|✔     |&nbsp;   |&nbsp;|&nbsp;|
-|Aisha    |&nbsp;|&nbsp;|&nbsp;|&nbsp;   |&nbsp;|&nbsp;|
-|Katherine|&nbsp;|&nbsp;|&nbsp;|&nbsp;   |&nbsp;|&nbsp;|
-|Woody    |&nbsp;|&nbsp;|&nbsp;|&nbsp;   |&nbsp;|&nbsp;|
-|George   |&nbsp;|&nbsp;|&nbsp;|&nbsp;   |&nbsp;|&nbsp;|
+|`'InClasses'`|`←Alex`|`←Robin`|`←Eden`|`←Izzy`|`←Drew`|`←Kim`|
+|---|:---:|:---:|:---:|:---:|:---:|:---:|
+|`Alex`|✔|✔|✔|✔|✔|✔|
+|`Robin`|&nbsp;|&nbsp;|✔|&nbsp;|&nbsp;|&nbsp;|
+|`Eden`|✔|✔|✔|&nbsp;|&nbsp;|&nbsp;|
+|`Izzy`|✔|✔|✔|✔|✔|✔|
+|`Drew`|&nbsp;|&nbsp;|&nbsp;|&nbsp;|&nbsp;|&nbsp;|
+|`Kim`|&nbsp;|&nbsp;|&nbsp;|&nbsp;|&nbsp;|&nbsp;|
 
-Whilst the next set of tables show the same for Class `Jill`.
+Figure: References with `InjectReferences` set to `'InClasses'` and the class `Alex` at the top { #fix-inject-class-inclasses }
 
-|'All'    |Jill  |Andy  |Aisha |Katherine|Woody |George|
-|---------|------|------|------|---------|------|------|
-|Jill     |✔     |✔     |✔     |✔        |✔     |✔     |
-|Andy     |&nbsp;|&nbsp;|✔     |✔        |&nbsp;|&nbsp;|
-|Aisha    |✔     |✔     |✔     |&nbsp;   |&nbsp;|&nbsp;|
-|Katherine|✔     |✔     |&nbsp;|✔        |✔     |✔     |
-|Woody    |&nbsp;|&nbsp;|&nbsp;|&nbsp;   |&nbsp;|✔     |
-|George   |&nbsp;|&nbsp;|&nbsp;|&nbsp;   |✔     |&nbsp;|
+![Diagram of the references in the preceding table](../img/fix-inject-class-inclasses.svg)
 
-|'InClasses'|Jill  |Andy  |Aisha |Katherine|Woody |George|
-|-----------|------|------|------|---------|------|------|
-|Jill       |✔     |✔     |✔     |✔        |✔     |✔     |
-|Andy       |&nbsp;|&nbsp;|✔     |&nbsp;   |&nbsp;|&nbsp;|
-|Aisha      |✔     |✔     |✔     |&nbsp;   |&nbsp;|&nbsp;|
-|Katherine  |✔     |✔     |&nbsp;|✔        |✔     |✔     |
-|Woody      |&nbsp;|&nbsp;|&nbsp;|&nbsp;   |&nbsp;|&nbsp;|
-|George     |&nbsp;|&nbsp;|&nbsp;|&nbsp;   |&nbsp;|&nbsp;|
+|`'None'`|`←Alex`|`←Robin`|`←Eden`|`←Izzy`|`←Drew`|`←Kim`|
+|---|:---:|:---:|:---:|:---:|:---:|:---:|
+|`Alex`|&nbsp;|✔|&nbsp;|✔|&nbsp;|&nbsp;|
+|`Robin`|&nbsp;|&nbsp;|✔|&nbsp;|&nbsp;|&nbsp;|
+|`Eden`|&nbsp;|&nbsp;|&nbsp;|&nbsp;|&nbsp;|&nbsp;|
+|`Izzy`|&nbsp;|&nbsp;|&nbsp;|&nbsp;|✔|✔|
+|`Drew`|&nbsp;|&nbsp;|&nbsp;|&nbsp;|&nbsp;|&nbsp;|
+|`Kim`|&nbsp;|&nbsp;|&nbsp;|&nbsp;|&nbsp;|&nbsp;|
 
-|'None'   |Jill  |Andy  |Aisha |Katherine|Woody |George|
-|---------|------|------|------|---------|------|------|
-|Jill     |&nbsp;|&nbsp;|&nbsp;|&nbsp;   |&nbsp;|&nbsp;|
-|Andy     |&nbsp;|&nbsp;|✔     |&nbsp;   |&nbsp;|&nbsp;|
-|Aisha    |&nbsp;|&nbsp;|&nbsp;|&nbsp;   |&nbsp;|&nbsp;|
-|Katherine|&nbsp;|&nbsp;|&nbsp;|&nbsp;   |&nbsp;|&nbsp;|
-|Woody    |&nbsp;|&nbsp;|&nbsp;|&nbsp;   |&nbsp;|&nbsp;|
-|George   |&nbsp;|&nbsp;|&nbsp;|&nbsp;   |&nbsp;|&nbsp;|
+Figure: References with `InjectReferences` set to `'None'` and the class `Alex` at the top { #fix-inject-class-none }
+
+![Diagram of the references in the preceding table](../img/fix-inject-class-none.svg)
 
 <!-- Hidden search keywords -->
 <div style="display: none;">

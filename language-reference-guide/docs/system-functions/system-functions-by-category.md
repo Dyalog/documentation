@@ -49,9 +49,9 @@ These are tools that allow you perform development environment actions under pro
 |Name      |Description             |Form|
 |----------|------------------------|-----|
 |[`⎕CR`](cr.md)     |Canonical Representation[†](#archaic-and-deprecated)|Monadic function|
-|[`⎕ED`](ed.md)     |Edit one or more objects|Ambivalent function|
+|[`⎕ED`](ed.md)     |Edit Objects|Ambivalent function|
 |[`⎕EX`](ex.md)     |Expunge objects         |Monadic function|
-|[`⎕FX`](fx.md)     |Fix definition[†](#archaic-and-deprecated)|Monadic function|
+|[`⎕FX`](fx.md)     |Define Functions[†](#archaic-and-deprecated)|Monadic function|
 |[`⎕LOCK`](lock.md)   |Lock a function       |Ambivalent function|
 |[`⎕MONITOR`](set-monitor.md)|Monitor set    |Dyadic function|
 |[`⎕MONITOR`](query-monitor.md)|Monitor query|Monadic function|
@@ -88,7 +88,7 @@ These are facilities to create, manipulate, and navigate namespaces and other ob
 |[`⎕CS`](cs.md)       |Change Space   |Monadic function|
 |[`⎕DF`](df.md)       |Display Format |Monadic function|
 |[`⎕EXPORT`](export.md)|Export objects[†](#archaic-and-deprecated)|Ambivalent function|
-|[`⎕FIX`](fix.md)      |Fix           |Ambivalent function|
+|[`⎕FIX`](fix.md)      |Define from Script|Ambivalent function|
 |[`⎕INSTANCES`](instances.md)|Instances|Monadic function|
 |[`⎕NEW`](new.md)      |New Instance  |Monadic function|
 |[`⎕NS`](ns.md)       |Namespace      |Ambivalent function|
@@ -379,7 +379,7 @@ These are archaic or deprecated facilities that are retained for backwards compa
 |[`⎕DM`](dm.md)       |Diagnostic Message    |Constant|[`⎕DMX.DM`](dmx.md) is thread-safe|
 |[`⎕EN`](en.md)       |Event Number          |Constant|[`⎕DMX.EN`](dmx.md) is thread-safe|
 |[`⎕EXPORT`](export.md)|Export objects       |Ambivalent function|Use full (absolute or relative) [namespace paths](../../programming-reference-guide/introduction/namespaces/namespace-syntax.md)|
-|[`⎕FX`](fx.md)     |Fix definition          |Monadic function|[`⎕FIX`](fix.md) saves source as typed|
+|[`⎕FX`](fx.md)     |Define Functions        |Monadic function|[`⎕FIX`](fix.md) saves source as typed|
 |[`⎕NR`](nr.md)     |Nested Representation   |Monadic function|[`⎕ATX`](atx.md) can provide source as typed|
 |[`⎕NXLATE`](nxlate.md)  |Specify Translation Table |Ambivalent function|[`⎕NGET`](nget.md) and [`⎕NPUT`](nput.md) read and write Unicode text files|
 |[`⎕PATH`](path.md)  |Search Path            |Variable|Use full (absolute or relative) [namespace paths](../../programming-reference-guide/introduction/namespaces/namespace-syntax.md)|

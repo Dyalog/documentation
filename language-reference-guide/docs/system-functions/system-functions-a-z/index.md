@@ -40,7 +40,7 @@ search:
 |[`⎕DR`](../data-representation-dyadic.md)   |Data Representation (Dyadic)  |Ambivalent function|
 |[`⎕DR`](../data-representation-monadic.md)   |Data Representation (Monadic)|Ambivalent function|
 |[`⎕DT`](../dt.md)   |Datetime                                              |Dyadic function|
-|[`⎕ED`](../ed.md)     |Edit one or more objects|Ambivalent function|
+|[`⎕ED`](../ed.md)     |Edit Objects|Ambivalent function|
 |[`⎕EM`](../em.md)       |Event Messages                                  |Monadic function|
 |[`⎕EN`](../en.md)       |Event Number          |Constant|
 |[`⎕EX`](../ex.md)     |Expunge objects         |Monadic function|
@@ -55,7 +55,7 @@ search:
 |[`⎕FERASE`](../ferase.md)  |Erase a File               |Dyadic function|
 |[`⎕FHIST`](../fhist.md)   |File History               |Monadic function|
 |[`⎕FHOLD`](../fhold.md)   |File Hold                  |Ambivalent function|
-|[`⎕FIX`](../fix.md)      |Fix           |Ambivalent function|
+|[`⎕FIX`](../fix.md)      |Define from Script|Ambivalent function|
 |[`⎕FLIB`](../flib.md)    |List File Library          |Monadic function|
 |[`⎕FMT`](../format-dyadic.md)  |Format array                               |Dyadic function|
 |[`⎕FMT`](../format-monadic.md)  |Resolve display                           |Monadic function|
@@ -74,7 +74,7 @@ search:
 |[`⎕FSTIE`](../fstie.md)   |Share-Tie a File           |Dyadic function|
 |[`⎕FTIE`](../ftie.md)    |Tie a File exclusively     |Dyadic function|
 |[`⎕FUNTIE`](../funtie.md)  |Untie Files                |Monadic function|
-|[`⎕FX`](../fx.md)     |Fix definition          |Monadic function|
+|[`⎕FX`](../fx.md)     |Define Functions        |Monadic function|
 |[`⎕INSTANCES`](../instances.md)|Instances|Monadic function|
 |[`⎕IO`](../io.md) |Index Origin                 |Variable|
 |[`⎕JSON`](../json.md) |JSON Convert                                        |Ambivalent function|
