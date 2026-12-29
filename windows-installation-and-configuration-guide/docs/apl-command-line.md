@@ -19,7 +19,7 @@ The location of the Dyalog executable. Usually this is the full pathname, surrou
 **[options]**
 
 |---|---|
-|-x|Disables the execution of the `⎕LX` expression and the derived expression when code is loaded from a source code file or directory. This applies only at start-up, not to workspaces or source files that are loaded subsequently. See [Latent Expression](../language-reference-guide/system-functions/lx.md) and [Load](configuration-parameters/load.md).|
+|-x|Disables the execution of the `⎕LX` expression and the derived expression when code is loaded from a source code file or directory. This applies at start-up and to every workspace that is loaded later in the session. See [Latent Expression](../language-reference-guide/system-functions/lx.md) and [Load](configuration-parameters/load.md).|
 |-a|Start in USER mode.|
 |-b|Suppress the banner in the Session.|
 |-s|Disable the Session. This option is ignored in Windows versions.|
@@ -39,7 +39,7 @@ The location of the Dyalog executable. Usually this is the full pathname, surrou
 
 **[ws]**
 
-The name of a Dyalog APL workspace to be loaded. Unless specified, on Microsoft Windows the file extension **.dws** is assumed.
+The name of a Dyalog APL workspace to be loaded. If the name has no directory, the configuration parameter [**WSPATH**](configuration-parameters/wspath.md) gives the directories to search, and if it has no extension, [**WSEXT**](configuration-parameters/wsext.md) gives the extensions to try. The file is loaded as a workspace whatever its extension, and cannot be a source file.
 
 Instead of loading a workspace specified by the **ws** option, APL can be instructed to load a program from a script file. For more information, see [Load](configuration-parameters/load.md).
 
