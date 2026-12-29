@@ -108,7 +108,7 @@ at System.DateTime..ctor(Int32 year, Int32 month, Int32 day)
 
 If a .NET function is overloaded in terms of the types of arguments that it accepts, then Dyalog chooses which overload to call depending on the data types of the arguments passed to it. For example, if a .NET function <code class="language-nonAPL">foo()</code> is declared to take a single argument either of type <code class="language-nonAPL">int</code> or of type <code class="language-nonAPL">double</code>, Dyalog would call the first version if you called it with an integer value and the second version if you called it with a floating-point value.
 
-Occasionally it might be desirable to override this mechanism and explicitly specify which overload to use. This can be done by calling the function and specifying the _variant_ operator ([`⍠`](../../language-reference-guide/primitive-operators/variant.md)) with the `OverloadTypes` option. This takes an array of references to .NET types, of the same length as the number of parameters to the function.
+Occasionally it might be desirable to override this mechanism and explicitly specify which overload to use. This can be done by calling the function and specifying the [_variant_ (`⍠`)](../../language-reference-guide/primitive-operators/variant.md) operator with the `OverloadTypes` option. This takes an array of references to .NET types, of the same length as the number of parameters to the function.
 
 <h4 class="example">Example</h4>
 
