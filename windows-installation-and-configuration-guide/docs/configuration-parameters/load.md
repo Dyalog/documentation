@@ -2,6 +2,8 @@
 
 This parameter is a character string that specifies the name of a workspace, or a directory or text file containing APL source code, to be loaded when Dyalog starts.
 
+Dyalog uses the value as the exact name of the file or directory, and does not add an extension from [**WSEXT**](wsext.md) the way it does for a workspace name given as the last item on the command line. To load a workspace, give its full file name, including any extension, for example `myapp.dws`.
+
 If Load specifies a text file, `2 ⎕FIX` is used to import the file contents and associate that file with each of the objects that have been fixed in the workspace.
 
 If Load specifies a directory, Link is used to associate the directory with the active workspace and to import the code.
