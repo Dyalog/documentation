@@ -53,8 +53,6 @@ The magnitude of a complex number <math xmlns="http://www.w3.org/1998/Math/MathM
 5
 ```
 
-`⎕IO` is an implicit argument of magnitude.
-
 <!-- Hidden search keywords -->
 <div style="display: none;">
   | magnitude
