@@ -20,7 +20,7 @@ sales2026.txt
 
 `X` is the new name of the file, as a character scalar or vector. The name follows the conventions of the operating system, and can be a relative or absolute path, including one in another directory on the same file system. The directory must [exist](nexists.md).
 
-If a file with the new name exists, it is replaced. If a file is tied with the new name, `DOMAIN ERROR` is signalled instead. If the file cannot be renamed, for example because the new name is that of a directory or is on another file system, `FILE NAME ERROR` is signalled and the file keeps its name.
+If a file is tied with the new name, `DOMAIN ERROR` is signalled. If the file cannot be renamed, for example because a file or directory with the new name exists, or the new name is on another file system, `FILE NAME ERROR` is signalled and the file keeps its name.
 
 <h3 class="example">Example</h3>
 

@@ -5,7 +5,7 @@ search:
 
 # <span>Tie Native File</span> `{R}←X ⎕NTIE Y`{{key}}
 
-This function ties a native file that exists, which makes it available to the other native file functions through its tie number. [`⎕NCREATE`](ncreate.md) creates and ties a new file.
+This function ties a native file that [exists](nexists.md), which makes it available to the other native file functions through its tie number until [`⎕NUNTIE`](nuntie-untie.md) unties it. [`⎕NCREATE`](ncreate.md) creates and ties a new file.
 
 <h2 class="example">Example</h2>
 
@@ -18,7 +18,7 @@ January
 
 ## Left Argument
 
-`X` is the name of the file, as a character scalar or vector. The name follows the conventions of the operating system, and can be a relative or absolute path. If the file does not [exist](nexists.md), `FILE NAME ERROR` is signalled.
+`X` is the name of the file, as a character scalar or vector. The name follows the conventions of the operating system, and can be a relative or absolute path. If the file does not exist, `FILE NAME ERROR` is signalled.
 
 If a file is tied with the name `X`, `⎕NTIE` re-ties it instead of tying it again. The file keeps its tie number if `⊃Y` is `0`, and otherwise takes the tie number `⊃Y`. Re-tying a file can change its [mode](#mode). A different name for the same file, such as `./sales.txt` for `sales.txt`, gives a separate tie.
 
@@ -64,7 +64,7 @@ If the mode has no second code, later ties are allowed no access, as with `16`. 
 
 If `2⊃Y` is omitted, the file is tied with mode `66` (read and write, allowing later ties to read and write) if that is possible, and otherwise with mode `64` (read only, allowing later ties to read and write).
 
-If the file cannot be tied with the mode, for example because the user does not have write permission for it, `FILE ACCESS ERROR` is signalled. Reading from or writing to a file without the access to do so also signals `FILE ACCESS ERROR`.
+If the file cannot be tied with the mode, for example because the user does not have write permission for it, or because another tie does not allow the access, `FILE ACCESS ERROR` is signalled. Reading from or writing to a file without the access to do so also signals `FILE ACCESS ERROR`.
 
 <h4 class="example">Example</h4>
 

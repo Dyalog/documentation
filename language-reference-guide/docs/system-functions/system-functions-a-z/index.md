@@ -118,7 +118,8 @@ search:
 |[`⎕NSIZE`](../nsize.md)   |File Size                                                    |Monadic function|
 |[`⎕NTIE`](../ntie.md)    |Tie Native File                                              |Dyadic function|
 |[`⎕NULL`](../null.md)|Null Item                       |Variable|
-|[`⎕NUNTIE`](../nuntie.md)  |Untie Native Files                                           |Monadic function|
+|[`⎕NUNTIE`](../nuntie-untie.md)|Untie Native Files                                           |Monadic function|
+|[`⎕NUNTIE`](../nuntie-flush.md)|Flush Files to Disk                                          |Monadic function|
 |[`⎕NXLATE`](../nxlate.md)  |Specify Translation Table |Ambivalent function|
 |[`⎕OFF`](../off.md)    |End the session            |Constant|
 |[`⎕OPT`](../or.md)     |Variant            |Dyadic operator|

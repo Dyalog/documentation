@@ -1,50 +1,22 @@
 ---
 search:
-  boost: 2
+  exclude: true
 ---
 
-# <span>Untie Native Files</span> `{R}←⎕NUNTIE Y`{{key}}
+# <span>Untie/Flush Native Files</span> `⎕NUNTIE`
 
-This function unties native files, which makes their tie numbers available for other files.
+## Untie Native Files
 
-<h2 class="example">Example</h2>
+[`⎕NUNTIE Y`](nuntie-untie.md), where `Y` is a scalar or non-empty vector of tie numbers, unties native files:
 
 ```apl
-      'sales.txt' ⎕NCREATE ¯1
-      'costs.txt' ⎕NCREATE ¯2
       ⎕NUNTIE ¯1
-      ⎕NNUMS
-¯2
 ```
 
-## Right Argument
+## Flush Files to Disk
 
-`Y` is a simple integer scalar or vector of [tie numbers](ntie.md#right-argument). An element that is not the tie number of a tied file has no effect.
-
-`⎕NUNTIE ⎕NNUMS` unties all the native files that are tied.
-
-## Result
-
-`R` is a [shy](../../programming-reference-guide/introduction/results.md#shy-results) vector of the tie numbers of the files that were untied.
-
-<h3 class="example">Example</h3>
-
-```apl
-      ⎕←⎕NUNTIE ¯2 ¯7
-¯2
-```
-
-## Flushing Files to Disk
-
-If `Y` is empty, no files are untied, but all file buffers are flushed to disk.
-
-<h3 class="example">Example</h3>
+[`⎕NUNTIE ⍬`](nuntie-flush.md) asks the operating system to write the updates to all tied files to disk:
 
 ```apl
       ⎕NUNTIE ⍬
 ```
-
-<!-- Hidden search keywords -->
-<div style="display: none;">
-  ⎕NUNTIE NUNTIE
-</div>

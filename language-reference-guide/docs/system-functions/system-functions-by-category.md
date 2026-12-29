@@ -265,7 +265,8 @@ These create and manipulate files of any type as well as directories.
 |[`⎕NRESIZE`](nresize.md) |File Resize                                                  |Dyadic function|
 |[`⎕NSIZE`](nsize.md)   |File Size                                                    |Monadic function|
 |[`⎕NTIE`](ntie.md)    |Tie Native File                                              |Dyadic function|
-|[`⎕NUNTIE`](nuntie.md)  |Untie Native Files                                           |Monadic function|
+|[`⎕NUNTIE`](nuntie-untie.md)|Untie Native Files                                           |Monadic function|
+|[`⎕NUNTIE`](nuntie-flush.md)|Flush Files to Disk                                          |Monadic function|
 
 ### Threads
 

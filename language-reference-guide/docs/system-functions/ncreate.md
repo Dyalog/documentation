@@ -5,7 +5,7 @@ search:
 
 # <span>Create Native File</span> `{R}←X ⎕NCREATE Y`{{key}}
 
-This function creates a native file and ties it. [`⎕NTIE`](ntie.md) ties a file that exists.
+This function creates a native file and ties it. [`⎕NTIE`](ntie.md) ties a file that already [exists](nexists.md).
 
 <h2 class="example">Example</h2>
 
@@ -19,7 +19,7 @@ January
 
 ## Left Argument
 
-`X` is the name of the new file, as a character scalar or vector. The name follows the conventions of the operating system, and can be a relative or absolute path. The directory that is to contain the file must [exist](nexists.md).
+`X` is the name of the new file, as a character scalar or vector. The name follows the conventions of the operating system, and can be a relative or absolute path. The directory that is to contain the file must exist.
 
 If the file cannot be created, for example because a file with the name exists, `FILE NAME ERROR` is signalled. The [`IfExists`](#variant-option-ifexists) variant option can make `⎕NCREATE` replace an existing file instead.
 

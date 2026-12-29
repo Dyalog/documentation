@@ -403,7 +403,8 @@ nav:
           - '<code>⎕NSIZE</code>: Native File Size': system-functions/nsize.md
           - '<code>⎕NTIE</code>: Tie Native File': system-functions/ntie.md
           - '<code>⎕NULL</code>: Null Item': system-functions/null.md
-          - '<code>⎕NUNTIE</code>: Untie Native Files': system-functions/nuntie.md
+          - '<code>⎕NUNTIE</code>: Untie Native Files': system-functions/nuntie-untie.md
+          - '<code>⎕NUNTIE</code>: Flush Files to Disk': system-functions/nuntie-flush.md
           - '<code>⎕NXLATE</code>: Native File Translate': system-functions/nxlate.md
           - '<code>⎕OFF</code>: Sign Off APL': system-functions/off.md
           - '<code>⎕OPT</code>: Variant': system-functions/opt.md
