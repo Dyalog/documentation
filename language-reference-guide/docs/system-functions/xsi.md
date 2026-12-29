@@ -44,7 +44,7 @@ A name in `R` refers to its function only if the function is in a named namespac
 
 ```apl
       )RESET
-      ns←⎕NS ⍬
+      ns←()
       ⎕CS ns
       ∇ R←Where
         R←⎕XSI
