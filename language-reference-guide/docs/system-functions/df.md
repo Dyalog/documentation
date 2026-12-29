@@ -5,7 +5,7 @@ search:
 
 # <span>Display Format</span> `{R}←⎕DF Y`{{key}}
 
-This function sets the display format of the namespace in which it runs. The display format is the array that represents the namespace when it is displayed, or formatted with _format_ ([`⍕`](../primitive-functions/format.md)) or [`⎕FMT`](format-monadic.md). The namespace can also be a class, an instance, a GUI object, the root (`#`), or `⎕SE`.
+This function sets the display format of the namespace in which it runs. The display format is the array that represents the namespace when it is displayed, or formatted with [_format_ (`⍕`)](../primitive-functions/format.md) or [`⎕FMT`](format-monadic.md). The namespace can also be a class, an instance, a GUI object, the root (`#`), or `⎕SE`.
 
 <h2 class="example">Example</h2>
 
