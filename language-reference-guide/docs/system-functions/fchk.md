@@ -21,7 +21,7 @@ An empty result means that the file is not damaged:
 
 ## Left Argument
 
-`X` is optional, and specifies [variant options](#variant-options) as a character vector or a vector of character vectors. The [`⍠`](../primitive-operators/variant.md) operator is the recommended way to set these options; `X` is retained for backwards compatibility.
+`X` is optional, and specifies [variant options](#variant-options) as a character vector or a vector of character vectors. The [_variant_ (`⍠`)](../primitive-operators/variant.md) operator is the recommended way to set these options; `X` is retained for backwards compatibility.
 
 Each item of `X` sets a variant option. `'repair'` sets [`Repair`](#variant-option-repair) to `1`, `'force'` sets [`Force`](#variant-option-force) to `1`, and `'rebuild'` sets [`Task`](#variant-option-task) to `'Rebuild'`. The items are case-insensitive.
 
