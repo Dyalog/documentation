@@ -5,17 +5,41 @@ search:
 
 # <span>Load Workspace</span> `⎕LOAD Y`{{key}}
 
-`Y` must be a simple character scalar or vector containing the name of a file that contains a saved workspace. . If no file extension is given it is implied. See [WSEXT](../../windows-installation-and-configuration-guide/configuration-parameters/wsext.md).
+This function replaces the active workspace with a saved workspace.
 
-If `Y` is ill-formed or does not identify a saved workspace or the user account does not have access permission to the workspace, a `DOMAIN ERROR` is reported.
+<h2 class="example">Example</h2>
 
-Otherwise, the active workspace is replaced by the workspace identified in `Y`.  The active workspace is lost.  If the loaded workspace was saved by the `)SAVE` system command, the latent expression (`⎕LX`) is immediately executed, unless APL was invoked with the -x option.  If the loaded workspace was saved by the `⎕SAVE` system function, execution resumes from the point of exit from the `⎕SAVE` function, with the result of the `⎕SAVE` function being 0, running in the same namespace in which the `⎕SAVE` was executed.
+```apl
+      sales←120 340 560
+      )SAVE accounts
+accounts.dws ⍝ saved Tue Dec 29 10:49:29 2026
+      )CLEAR
+clear ws
+      ⎕LOAD 'accounts'
+      sales
+120 340 560
+```
 
-The workspace identification and time-stamp when saved is not displayed.
+## Right Argument
 
-If the workspace contains any GUI objects whose `Visible` property is 1, these objects will be displayed.  If the workspace contains a non-empty `⎕SM` but does not contain an SM GUI object, the form defined by `⎕SM` will be displayed in a window on the screen.
+`Y` is a character vector or scalar that contains the name of a workspace file, relative to the current working directory unless it is a full path. The name can omit the file extension; the configuration parameter [**WSEXT**](../../windows-installation-and-configuration-guide/configuration-parameters/wsext.md) gives the extensions to try.
 
-The system switches to the namespace that was the current namespace when the workspace was saved.
+If the file cannot be found or read, or is not a workspace, `⎕LOAD` signals `DOMAIN ERROR`.
+
+## Loading
+
+The saved workspace replaces the active workspace, including its state indicator, and nothing after `⎕LOAD` runs. Unlike [`)LOAD`](../system-commands/load.md), `⎕LOAD` does not display the name of the workspace and when it was saved. It sets [`⎕WSID`](wsid.md) to the name of the workspace.
+
+What happens next depends on how the workspace was saved:
+
+- If [`⎕SAVE`](save.md) saved it with a left argument of `1` (the default), execution resumes where `⎕SAVE` returned, with the result `0`, in the namespace where `⎕SAVE` ran. The state indicator is as it was when the workspace was saved.
+- Otherwise, the root namespace `#` is the current namespace, and the expression in [`⎕LX`](lx.md) runs there.
+
+!!! unix "Dyalog on Unix"
+    If the interpreter was started with the [`-x` option](../../unix-user-guide/starting-apl.md), `⎕LX` does not run.
+
+!!! windows "Dyalog on Microsoft Windows"
+    GUI objects in the workspace whose [Visible](../../object-reference/properties/visible.md) property is `1` are displayed. If the workspace has a non-empty [`⎕SM`](sm.md) but no [SM](../../object-reference/objects/sm.md) object, the form that `⎕SM` defines is displayed in a window.
 
 <!-- Hidden search keywords -->
 <div style="display: none;">
