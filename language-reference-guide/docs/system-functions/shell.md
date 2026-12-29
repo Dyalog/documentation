@@ -106,7 +106,7 @@ When an APL thread running `⎕SHELL` is terminated by [`⎕TKILL`](tkill.md) or
 
 ## Variant Options
 
-`⎕SHELL` supports ten variant options, specified using the _variant_ operator [`⍠`](../primitive-operators/variant.md), summarised in [](#variantoptionsforshell), and described in detail beneath it. There is no principal option. They control certain parts of the program execution context.
+`⎕SHELL` supports ten variant options, specified using the [_variant_ (`⍠`)](../primitive-operators/variant.md) operator, summarised in [](#variantoptionsforshell), and described in detail beneath it. There is no principal option. They control certain parts of the program execution context.
 
 Table: Variant options for `⎕SHELL` { #variantoptionsforshell }
 

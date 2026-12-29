@@ -98,7 +98,7 @@ When using the `Wildcard` variant option, matching of names is done case insensi
 
 ## Variant Options
 
-`⎕NINFO` is controlled by four variant options, specified using the _variant_ operator [`⍠`](../primitive-operators/variant.md), summarised in [](#variantoptionsforninfo), and described in detail beneath it.
+`⎕NINFO` is controlled by four variant options, specified using the [_variant_ (`⍠`)](../primitive-operators/variant.md) operator, summarised in [](#variantoptionsforninfo), and described in detail beneath it.
 
 Table: Variant options for `⎕NINFO` { #variantoptionsforninfo }
 
