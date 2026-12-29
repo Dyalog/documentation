@@ -5,51 +5,57 @@ search:
 
 # <span>State Indicator</span> `R←⎕SI`{{key}}
 
-`R` is a nested vector of vectors giving the names of the functions or operators in the execution stack.
+This is a system constant: the names of the defined functions and operators in the [state indicator](../system-commands/si.md).
 
 <h2 class="example">Example</h2>
-```apl
 
+```apl
+      ∇ Main
+        ⍝ Run a calculation that the user chooses
+        Run 'Mean 3 1 5'
+      ∇
+      ∇ Run expr
+        ⍝ Run expr and display its result
+        ⎕←⍎expr
+      ∇
+      ∇ R←Mean X
+        R←(+/X)÷count
+      ∇
+      Main
+VALUE ERROR: Undefined name: count
+Mean[1] R←(+/X)÷count
+                ∧
       )SI
-#.PLUS[2]*
-.
-#.MATDIV[4]
-#.FOO[1]*
+#.Mean[1]*
 ⍎
-
+#.Run[2]
+#.Main[2]
       ⎕SI
- PLUS  MATDIV  FOO
-
-      (⍴⎕LC)=⍴⎕SI
-1
+ Mean  Run  Main
 ```
 
-If execution stops in a callback function, `⎕DQ` will appear on the stack, and may occur more than once
+## Result
+
+`R` is a vector of character vectors with one item for each defined function or operator in the state indicator, the most recent first. Each item is a name without its namespace path; [`⎕XSI`](xsi.md) gives the full path names. The item for an unnamed dfn is empty.
+
+Other levels of the state indicator, such as the `⍎` in the example, have no item in `R`, but [`⎕STACK`](stack.md) includes them. [`⎕LC`](lc.md), `⎕XSI`, [`⎕NSI`](nsi.md), and [`⎕RSI`](rsi.md) have one item for each item of `R`.
+
+In a thread, `R` also includes the functions of the thread that started it.
+
+<h3 class="example">Example</h3>
+
+A function can find the name of the function that called it:
+
 ```apl
-      )SI
-#.ERRFN[7]*
-⎕DQ
-#.CALC
-⎕DQ
-#.MAIN
+      ∇ Log msg
+        ⎕←(2⊃⎕SI),': ',msg
+      ∇
+      ∇ Save
+        Log 'saving'
+      ∇
+      Save
+Save: saving
 ```
-
-To edit the function on the top of the stack:
-```apl
-      ⎕ED ⊃⎕SI
-```
-
-The name of the function which called this one:
-```apl
-      ⊃1↓⎕SI
-```
-
-To check if the function `∆N` is pendent:
-```apl
-     ((⊂∆N)∊1↓⎕SI)/'Warning : ',∆N,' is pendent'
-```
-
-See also [Extended State Indicator](xsi.md).
 
 <!-- Hidden search keywords -->
 <div style="display: none;">

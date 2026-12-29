@@ -5,28 +5,54 @@ search:
 
 # <span>Extended State Indicator</span> `R←⎕XSI`{{key}}
 
-`R` is a nested vector of character vectors giving the full path names of the functions or operators in the execution stack. If a function has changed space, its original (home) space is reported, rather than its current one.
+This is a system constant: the full path names of the defined functions and operators in the [state indicator](../system-commands/si.md).
 
 <h2 class="example">Example</h2>
 
-In the following, function `foo` in namespace `x` has called `goo` in namespace `y`.  Function `goo` has then changed space (`⎕CS`) to namespace `z` where it has been suspended:
 ```apl
- 
+      )NS app
+#.app
+      )CS app
+#.app
+      ∇ Start
+        ⎕CS #
+        Mean 3 1 5
+      ∇
+      )CS
+#
+      ∇ R←Mean X
+        R←(+/X)÷count
+      ∇
+      app.Start
+VALUE ERROR: Undefined name: count
+Mean[1] R←(+/X)÷count
+                ∧
       )SI
-[z] y.goo[2]*
-x.foo[1]
- 
+#.Mean[1]*
+[#] #.app.Start[2]
+      ⎕XSI
+ #.Mean  #.app.Start
 ```
 
-`⎕XSI` reports the full path name of each function:
+## Result
+
+`R` is a vector of character vectors with one item for each item of [`⎕SI`](si.md), the most recent first. Each item is the full path name of the function or operator in the namespace where it is defined, even if it has changed space with [`⎕CS`](cs.md). In the example, `Start` is running in `#`, but its full path name is `#.app.Start`. The item for an unnamed dfn is empty.
+
+A name in `R` refers to its function only if the function is in a named namespace. For a function in an unnamed namespace, the path is the default display form of the namespace, such as `#.[Namespace]`, even if a name such as `app.sub` refers to the namespace. [`⎕RSI`](rsi.md) gives references, instead of names, to the namespaces from which the functions were called.
+
+<h3 class="example">Example</h3>
+
 ```apl
-       ⎕XSI
- #.y.goo  #.x.foo
+      )RESET
+      ns←()
+      ⎕CS ns
+      ∇ R←Where
+        R←⎕XSI
+      ∇
+      ⎕CS #
+      ns.Where
+ #.[Namespace].Where
 ```
-
-This can be used for example, to edit all functions in the stack, irrespective of the current namespace by typing:    `⎕ED ⎕XSI`
-
-See also [State Indicator](si.md).
 
 <!-- Hidden search keywords -->
 <div style="display: none;">

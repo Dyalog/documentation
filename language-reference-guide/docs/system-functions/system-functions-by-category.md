@@ -315,13 +315,13 @@ These provide information about and manipulate the current call stack.
 
 |Name     |Description              |Form|
 |---------|-------------------------|-----|
-|[`⎕LC`](lc.md)    |Line Count               |Constant|
-|[`⎕NSI`](nsi.md)   |Namespace Indicator      |Constant|
-|[`⎕RSI`](rsi.md)   |Space Indicator          |Constant|
+|[`⎕LC`](lc.md)    |Line Counter             |Constant|
+|[`⎕NSI`](nsi.md)   |State Indicator Namespace Names|Constant|
+|[`⎕RSI`](rsi.md)   |State Indicator Namespace References|Constant|
 |[`⎕SI`](si.md)    |State Indicator          |Constant|
 |[`⎕SHADOW`](shadow.md)|Shadow names             |Monadic function|
-|[`⎕STACK`](stack.md) |Report Stack             |Constant|
-|[`⎕STATE`](state.md) |Return State of an object|Monadic function|
+|[`⎕STACK`](stack.md) |Execution Stack          |Constant|
+|[`⎕STATE`](state.md) |Query Name State         |Monadic function|
 |[`⎕XSI`](xsi.md)   |Extended State Indicator |Constant|
 
 ## Error Handling
