@@ -126,7 +126,7 @@ If the [header row indicator](#header-row-indicator) is `1`, `R` is instead a 2-
 
 ## Variant Options
 
-Import is controlled by the variant options summarised in [](#variantoptionsforcsv), specified using the _variant_ operator [`⍠`](../primitive-operators/variant.md). The principal option is `Invert`.
+Import is controlled by the variant options summarised in [](#variantoptionsforcsv), specified using the [_variant_ (`⍠`)](../primitive-operators/variant.md) operator. The principal option is `Invert`.
 
 Table: Variant options for importing with `⎕CSV` { #variantoptionsforcsv }
 

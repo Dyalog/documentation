@@ -102,7 +102,7 @@ Otherwise, `R` is the CSV data, as a simple character vector or as a vector of c
 
 ## Variant Options
 
-Export is controlled by the variant options summarised in [](#variantoptionsforcsv), specified using the _variant_ operator [`⍠`](../primitive-operators/variant.md).
+Export is controlled by the variant options summarised in [](#variantoptionsforcsv), specified using the [_variant_ (`⍠`)](../primitive-operators/variant.md) operator.
 
 Table: Variant options for exporting with `⎕CSV` { #variantoptionsforcsv }
 
