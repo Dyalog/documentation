@@ -52,7 +52,7 @@ Other negative numbers are for damage to other information in the file.
 
 ## Variant Options
 
-`⎕FCHK` supports three variant options, `Repair`, `Task`, and `Force`, specified using the _variant_ operator [`⍠`](../primitive-operators/variant.md), summarised in [](#variantoptionsforfchk), and described in detail beneath it. The principal option is `Repair`.
+`⎕FCHK` supports three variant options, `Repair`, `Task`, and `Force`, specified using the [_variant_ (`⍠`)](../primitive-operators/variant.md) operator, summarised in [](#variantoptionsforfchk), and described in detail beneath it. The principal option is `Repair`.
 
 Table: Variant options for `⎕FCHK` { #variantoptionsforfchk }
 

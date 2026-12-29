@@ -73,7 +73,7 @@ The new file has an empty [access matrix](../../programming-reference-guide/comp
 
 ## Variant Options
 
-`⎕FCREATE` supports five variant options, `J`, `C`, `Z`, `U`, and `S`, specified using the _variant_ operator [`⍠`](../primitive-operators/variant.md), summarised in [](#variantoptionsforfcreate), and described in detail beneath it. Each option sets one of the [properties](fprops.md) of the new file. The principal option sets `J` and `C` together.
+`⎕FCREATE` supports five variant options, `J`, `C`, `Z`, `U`, and `S`, specified using the [_variant_ (`⍠`)](../primitive-operators/variant.md) operator, summarised in [](#variantoptionsforfcreate), and described in detail beneath it. Each option sets one of the [properties](fprops.md) of the new file. The principal option sets `J` and `C` together.
 
 Table: Variant options for `⎕FCREATE` { #variantoptionsforfcreate }
 

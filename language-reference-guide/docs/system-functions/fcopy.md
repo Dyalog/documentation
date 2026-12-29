@@ -58,7 +58,7 @@ The copy is atomic. If an error occurs, such as a full disk, or a strong interru
 
 ## Variant Options
 
-`⎕FCOPY` supports five variant options, `J`, `C`, `Z`, `U`, and `S`, specified using the _variant_ operator [`⍠`](../primitive-operators/variant.md), summarised in [](#variantoptionsforfcopy), and described in detail beneath it. Each option sets one of the [properties](fprops.md) of the new file. The principal option sets `J` and `C` together.
+`⎕FCOPY` supports five variant options, `J`, `C`, `Z`, `U`, and `S`, specified using the [_variant_ (`⍠`)](../primitive-operators/variant.md) operator, summarised in [](#variantoptionsforfcopy), and described in detail beneath it. Each option sets one of the [properties](fprops.md) of the new file. The principal option sets `J` and `C` together.
 
 Table: Variant options for `⎕FCOPY` { #variantoptionsforfcopy }
 
