@@ -23,7 +23,7 @@ accounts.dws ⍝ saved Tue Dec 29 10:49:29 2026
 
 In a clear workspace, `⎕WSID` is `'CLEAR WS'`, and `)SAVE` without a name does not save the workspace. [`)LOAD`](../system-commands/load.md) and [`⎕LOAD`](load.md) set `⎕WSID` to the name of the loaded workspace, and `)SAVE` with a name sets it to that name. [`⎕SAVE`](save.md) does not change it.
 
-When `)LOAD`, `⎕LOAD`, or `)SAVE` sets the name, `⎕WSID` omits an extension that **WSEXT** lists, but `)SAVE` without a name still uses the full file name. Assigning to `⎕WSID` replaces the full file name, and keeps any extension in the assigned name. For example, after `⎕LOAD 'accounts.DWS'`, `⎕WSID` has no extension and `)SAVE` writes `accounts.DWS`, but after `⎕WSID←⎕WSID`, `)SAVE` writes `accounts.dws`.
+When `)LOAD`, `⎕LOAD`, or `)SAVE` sets the name, `⎕WSID` omits an extension that **WSEXT** lists (ignoring case on Microsoft Windows), but `)SAVE` without a name still uses the full file name. Assigning to `⎕WSID` replaces the full file name, and keeps any extension in the assigned name. For example, after `⎕LOAD 'accounts.DWS'`, `⎕WSID` has no extension and `)SAVE` writes `accounts.DWS`, but after `⎕WSID←⎕WSID`, `)SAVE` writes `accounts.dws`.
 
 ## Scope
 

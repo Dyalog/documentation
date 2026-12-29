@@ -26,7 +26,7 @@ Welcome
 
 If the interpreter was started with the [`-x` option](../../windows-installation-and-configuration-guide/apl-command-line.md#command-line), `⎕LX` does not run, either at start-up or when a workspace is loaded later in the session.
 
-At start-up, `⎕LX` does not run if the configuration parameter [**LX**](../../windows-installation-and-configuration-guide/configuration-parameters/lx.md) is set, even to an empty value. The parameter gives an expression to run instead, and does not change the value of `⎕LX`.
+At start-up, `⎕LX` does not run if the configuration parameter [**LX**](../../windows-installation-and-configuration-guide/configuration-parameters/lx.md) is set, even to an empty value. The parameter gives an expression to run instead, and does not change the value of `⎕LX`. Run-time applications and the Classic edition ignore the parameter.
 
 ## Value
 
