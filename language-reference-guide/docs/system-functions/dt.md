@@ -584,7 +584,7 @@ Validating text-formatted datetimes. 1900 was not a leap year, but 2000 was:
 
 ## Variant Options
 
-`⎕DT` has two variant options, `Language` and `Dictionary`, specified using the _variant_ operator [`⍠`](../primitive-operators/variant.md) and summarised in [](#variantoptionsfordt). They apply only when <code>X<sub>Y</sub></code> and/or <code>X<sub>R</sub></code> are formatting patterns.
+`⎕DT` has two variant options, `Language` and `Dictionary`, specified using the [_variant_ (`⍠`)](../primitive-operators/variant.md) operator and summarised in [](#variantoptionsfordt). They apply only when <code>X<sub>Y</sub></code> and/or <code>X<sub>R</sub></code> are formatting patterns.
 
 Table: Variant options for `⎕DT` { #variantoptionsfordt }
 
