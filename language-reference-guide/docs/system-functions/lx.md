@@ -5,7 +5,7 @@ search:
 
 # <span>Latent Expression</span> `⎕LX`
 
-`⎕LX` is an expression that runs when the workspace is loaded.
+This is a system variable: an expression that runs when the workspace is loaded.
 
 <h2 class="example">Example</h2>
 
@@ -24,14 +24,22 @@ Welcome
 
 `⎕LX` does not run when `⎕LOAD` loads a workspace that [`⎕SAVE`](save.md) saved with a left argument of `1`, because execution resumes where `⎕SAVE` returned instead.
 
-The interpreter does not run `⎕LX` at start-up if it is started with the [`-x` option](../../windows-installation-and-configuration-guide/apl-command-line.md#command-line), or if the configuration parameter [**LX**](../../windows-installation-and-configuration-guide/configuration-parameters/lx.md) gives an expression to run instead.
+If the interpreter was started with the [`-x` option](../../windows-installation-and-configuration-guide/apl-command-line.md#command-line), `⎕LX` does not run, either at start-up or when a workspace is loaded later in the session.
 
-!!! unix "Dyalog on Unix"
-    The `-x` option also stops `⎕LX` from running when a workspace is loaded later in the session.
+At start-up, `⎕LX` does not run if the configuration parameter [**LX**](../../windows-installation-and-configuration-guide/configuration-parameters/lx.md) is set, even to an empty value. The parameter gives an expression to run instead.
 
 ## Value
 
-`⎕LX` is a character vector or scalar. Assigning a number signals `DOMAIN ERROR`, and assigning a matrix signals `RANK ERROR`. In a clear workspace, `⎕LX` is `''`.
+`⎕LX` is a character vector or scalar. In a clear workspace, `⎕LX` is `''`.
+
+!!! Hint "Hints and Recommendations"
+    To set `⎕LX` to an expression that contains quotes without doubling them, assign it from [`⍞`](character-input-output.md) and type the expression:
+    ```apl
+          ⎕LX←⍞
+    ⎕←'Welcome'
+          ⎕LX
+    ⎕←'Welcome'
+    ```
 
 ## Scope
 

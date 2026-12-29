@@ -19,7 +19,7 @@ The location of the Dyalog executable. Usually this is the full pathname, surrou
 **[options]**
 
 |---|---|
-|-x|Disables the execution of the `⎕LX` expression and the derived expression when code is loaded from a source code file or directory. This applies only at start-up, not to workspaces or source files that are loaded subsequently. See [Latent Expression](../language-reference-guide/system-functions/lx.md) and [Load](configuration-parameters/load.md).|
+|-x|Disables the execution of the `⎕LX` expression and the derived expression when code is loaded from a source code file or directory. This applies at start-up and to every workspace that is loaded later in the session. See [Latent Expression](../language-reference-guide/system-functions/lx.md) and [Load](configuration-parameters/load.md).|
 |-a|Start in USER mode.|
 |-b|Suppress the banner in the Session.|
 |-s|Disable the Session. This option is ignored in Windows versions.|

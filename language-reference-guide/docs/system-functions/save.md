@@ -30,7 +30,7 @@ Unlike [`)SAVE`](../system-commands/save.md), `⎕SAVE` does not change [`⎕WSI
 
 |`X`|Effect|
 |---|---|
-|`1`<br><small>(default)</small>|The workspace is saved with its state indicator. When [`⎕LOAD`](load.md) loads it, execution resumes where `⎕SAVE` returned, and [`⎕LX`](lx.md) does not run. When [`)LOAD`](../system-commands/load.md) loads it, the functions in the state indicator are suspended, and `⎕LX` runs.|
+|`1`<br><small>(default)</small>|The workspace is saved with its state indicator. When [`⎕LOAD`](load.md) loads it, execution resumes where `⎕SAVE` returned, and [`⎕LX`](lx.md) does not run. When [`)LOAD`](../system-commands/load.md) loads it, or the interpreter loads it at start-up, the functions in the state indicator are suspended, and `⎕LX` runs.|
 |`0`|The workspace is saved without a state indicator, as if after [`)RESET`](../system-commands/reset.md). When it is loaded, `⎕LX` runs.|
 
 With a left argument of `1`, `⎕SAVE` signals `DOMAIN ERROR` if any thread other than thread 0 is running, or if any Editor or Debugger windows are open.
