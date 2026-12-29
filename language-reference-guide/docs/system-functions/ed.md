@@ -65,7 +65,7 @@ The user changes `Greeting` and closes its Edit window, then closes the window o
  Greeting
 ```
 
-To open Edit windows from a function without waiting for the user, run `⎕ED` in a new thread, as in `⎕ED&Y`. `⎕ED` then returns immediately, as in the Session, and the function continues while the Edit windows stay open. The thread ends at once, without a result. This applies only when `⎕ED` itself is the operand of `&`. In a function that runs in another thread, such as `{⎕ED ⍵}&Y`, `⎕ED` waits as in any other function.
+To open Edit windows from a function without waiting for the user, run `⎕ED` in a new thread, as in `⎕ED&Y`. `⎕ED` then returns immediately, as in the Session, and the function continues while the Edit windows stay open. The thread ends at once, without a result. This applies only when `⎕ED` itself is the operand of [_spawn_ (`&`)](../primitive-operators/spawn.md). In a function that runs in another thread, such as `{⎕ED ⍵}&Y`, `⎕ED` waits as in any other function.
 
 <h3 class="example">Example</h3>
 
