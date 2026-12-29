@@ -97,7 +97,7 @@ The support libraries for writing auxiliary processors (APs) and DLLs include fu
 
 Microsoft .NET contains a type named `System.Decimal`, which implements decimal floating-point numbers. However, it uses a different internal format from the format defined by IEEE 754-2008.
 
-Dyalog includes a .NET class, `Dyalog.Dec128`, that performs arithmetic on data represented in the BID format. Computations performed by the `Dyalog.Dec128` class give the same results as the same computations performed in APL. A `DCT` property sets the comparison tolerance that is used in comparisons, and by _ceiling_ and _floor_.
+Dyalog includes a .NET class, `Dyalog.Dec128`, that performs arithmetic on data represented in the BID format. Computations performed by the `Dyalog.Dec128` class give the same results as the same computations performed in APL. A `DCT` property sets the comparison tolerance that is used in comparisons, and by [_ceiling_ (`⌈`)](../../language-reference-guide/primitive-functions/ceiling.md) and [_floor_ (`⌊`)](../../language-reference-guide/primitive-functions/floor.md).
 
 The `Dyalog.Dec128` class is modelled closely on the `System.Decimal` type, and provides the same methods (Add, Ceiling, Compare, CompareTo, Divide, Equals, Finalize, Floor, FromOACurrency, GetBits, GetHashCode, GetType, GetTypeCode, MemberwiseClone, Multiply, Negate, Parse, Remainder, Round, Subtract, To*, Truncate, and TryParse) and operators (Addition, Decrement, Division, Equality, Explicit, GreaterThan, GreaterThanOrEqual, Implicit, Increment, Inequality, LessThan, LessThanOrEqual, Modulus, Multiply, Subtraction, UnaryNegation, and UnaryPlus).
 

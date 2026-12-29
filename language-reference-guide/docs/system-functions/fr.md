@@ -39,7 +39,7 @@ Any other value signals `DOMAIN ERROR`. The configuration parameter [**DEFAULT_F
 
 ## Changing the Representation
 
-Changing `⎕FR` affects only the floating-point numbers that are computed afterwards. Existing arrays keep their representation. This means that a workspace can hold numbers in both representations. A function that only rearranges an array, such as _take_ ([`↑`](../primitive-functions/take/index.md)), keeps its representation, while the result of a computation has the representation that `⎕FR` gives when it is computed, whatever the representation of its arguments:
+Changing `⎕FR` affects only the floating-point numbers that are computed afterwards. Existing arrays keep their representation. This means that a workspace can hold numbers in both representations. A function that only rearranges an array, such as [_take_ (`↑`)](../primitive-functions/take/index.md), keeps its representation, while the result of a computation has the representation that `⎕FR` gives when it is computed, whatever the representation of its arguments:
 
 ```apl
       ⎕FR←1287
