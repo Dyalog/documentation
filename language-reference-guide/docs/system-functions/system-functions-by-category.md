@@ -261,18 +261,18 @@ These create and manipulate files of any type as well as directories.
 |-----------|-------------------------------------------------------------|----|
 |[`⎕MKDIR`](mkdir.md)   |Create Directory                                           |Ambivalent function|
 |[`⎕NAPPEND`](nappend.md) |Append to File                                               |Dyadic function|
-|[`⎕NCOPY`](ncopy.md)   |Copy files and directories                                   |Dyadic function|
+|[`⎕NCOPY`](ncopy.md)   |Copy Native Files/Directories                                |Dyadic function|
 |[`⎕NCREATE`](ncreate.md) |Create a File                                                |Dyadic function|
-|[`⎕NDELETE`](ndelete.md) |Delete a File or Directory                                   |Ambivalent function|
+|[`⎕NDELETE`](ndelete.md) |Delete Native File                                           |Ambivalent function|
 |[`⎕NERASE`](nerase.md)  |Erase a File                                                 |Dyadic function|
-|[`⎕NEXISTS`](nexists.md) |Discover whether or not a file or directory exists           |Monadic function|
+|[`⎕NEXISTS`](nexists.md) |Query Native File Existence                                  |Monadic function|
 |[`⎕NGET`](nget.md)    |Read Text File                                               |Ambivalent function|
 |[`⎕NINFO`](ninfo.md)   |Query or set information about one or more files and/or directories|Ambivalent function|
 |[`⎕NLOCK`](nlock.md)   |Lock a region of a file                                      |Dyadic function|
-|[`⎕NMOVE`](nmove.md)   |Move files and directories                                   |Dyadic function|
+|[`⎕NMOVE`](nmove.md)   |Move Files/Directories                                       |Dyadic function|
 |[`⎕NNAMES`](nnames.md)  |Names of tied Files                                          |Constant|
 |[`⎕NNUMS`](nnums.md)   |Tie Numbers of tied Files                                    |Constant|
-|[`⎕NPARTS`](nparts.md)  |Split a file name into its constituent parts.                |Ambivalent function|
+|[`⎕NPARTS`](nparts.md)  |File Name Parts                                              |Ambivalent function|
 |[`⎕NPUT`](nput.md)    |Write Text File                                              |Dyadic function|
 |[`⎕NREAD`](nread.md)   |Read from File                                               |Monadic function|
 |[`⎕NRENAME`](nrename.md) |Rename a File                                                |Dyadic function|

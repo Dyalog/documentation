@@ -3,48 +3,63 @@ search:
   boost: 2
 ---
 
-# <span>Native File Exists</span> `R←⎕NEXISTS Y`{{key}}
+# <span>Query Native File Existence</span> `R←⎕NEXISTS Y`{{key}}
 
-This function reports whether or not files and directories exist.
+This function reports whether files and directories exist.
 
-`Y` is a character vector or scalar containing a single file/directory name, or a vector of character vectors containing zero or more file/directory names.
+<h2 class="example">Example</h2>
 
-If `Y` specifies a single name, the result `R` is a scalar 1 if a file or directory exists or 0 if not. If `Y` is a vector of character vectors, `R` is a vector of 1s and 0s with the same length as `Y`.
+```apl
+      ⎕NEXISTS 'sales.txt'
+0
+      'January' ⎕NPUT 'sales.txt'
+      ⎕NEXISTS 'sales.txt'
+1
+```
+
+## Right Argument
+
+`Y` is a file or directory name, as a character scalar or vector, or a vector of character vectors containing zero or more names. Each name is a relative or absolute path that follows the conventions of the operating system. An empty name does not exist.
+
+A symbolic link exists even if its target does not.
+
+## Result
+
+`R` is `1` for each name that exists, and `0` for each name that does not. If `Y` is a vector of names, `R` is a Boolean vector of the same length; otherwise, `R` is a Boolean scalar.
+
+<h3 class="example">Example</h3>
+
+Continuing the example at the start of this page:
+
+```apl
+      ⎕MKDIR 'reports'
+      ⎕NEXISTS 'sales.txt' 'reports' 'costs.txt'
+1 1 0
+```
 
 ## Variant Options
 
-`⎕NEXISTS` supports one variant option, `Wildcard`, which is the principal option.
+`⎕NEXISTS` supports one variant option, `Wildcard`, specified using the _variant_ operator [`⍠`](../primitive-operators/variant.md). The principal option is `Wildcard`.
 
 ### Variant Option: `Wildcard`
 
-The `Wildcard` variant option (a Boolean, `0` by default) determines whether the names in `Y` are matched literally or treated as patterns.
+The `Wildcard` variant option (a Boolean) specifies whether the names in `Y` are patterns. The default is `0`.
 
+|`Wildcard`|Effect|
 |---|---|
-|`0` <small>(default)</small>|The name or names in `Y` identifies a specific file name.|
-|`1`|The name or names in `Y` that specify the *base name* and *extension* (see [NParts](./nparts.md) ), can also contain the wildcard characters "?" and "*". An asterisk is a substitute for any 0 or more characters in a file name or extension; a question-mark is a substitute for any single character.|
+|`0`<br><small>(default)</small>|Each name in `Y` is a literal name|
+|`1`|Each name in `Y` is a pattern that can match zero or more files and directories|
 
-If the `Wildcard` option is `1`, `R` indicates whether one or more matches to the corresponding pattern in `Y` exist.
+In a pattern, `*` matches zero or more characters and `?` matches exactly one character. Only the base name and extension, the last two parts that [`⎕NPARTS`](nparts.md) reports, can contain these characters; the path is literal. Names are matched case sensitively, except on Microsoft Windows and macOS. The names `.` and `..` never match, but other names that begin with `.` match like any others.
 
-<h2 class="example">Example</h2>
+When `Wildcard` is `1`, each item of `R` reports whether the pattern matches at least one file or directory.
+
+<h4 class="example">Example</h4>
+
 ```apl
-
-      ⎕←⎕MKDIR'/Users/Pete/Documents/temp/t1/t2'
-1
-      ⎕NEXISTS'/Users/Pete/Documents/temp/t1/t2'
-1
-      ⎕NEXISTS'/Users/Pete/Documents/temp/t1/t2/pd'
-0
-
-      ⊢⎕MKDIR'temp1' 'temp2'
-1 1
-      ⎕NEXISTS 'temp1' 'temp2' 'temp3'
-1 1 0
-      (⎕NEXISTS⍠1) 't*'
-1
-
+      (⎕NEXISTS⍠1)'*.txt' '*.csv'
+1 0
 ```
-
-If `Y` is a symbolic link, `⎕NEXISTS` returns `1` irrespective of whether the target of the symbolic link exists.
 
 <!-- Hidden search keywords -->
 <div style="display: none;">

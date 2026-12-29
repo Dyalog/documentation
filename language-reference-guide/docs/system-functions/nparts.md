@@ -3,77 +3,80 @@ search:
   boost: 2
 ---
 
-# <span>File Name Parts</span> `R←{X} ⎕NPARTS Y`{{key}}
+# <span>File Name Parts</span> `R←{X}⎕NPARTS Y`{{key}}
 
-Splits a file or directory name into its constituent parts.
+This function splits file and directory names into their path, base name, and extension.
 
-`Y` is a character vector or scalar containing a single name, or a vector of character vectors containing zero or more names. Names must conform to the file-naming rules of the host Operating System.
+<h2 class="example">Example</h2>
 
-The file(s) need not exist; indeed this system function makes no attempt to identify or locate it/them.
-
-The optional left-argument `X` specifies whether or not the name or names specified by `Y` are *normalised* before being processed. The default value 0 means no normalisation; 1 means normalise as follows:
-
-- Pathnames are made absolute.
-- On Windows, all "\" directory separators are changed to "/".
-- The resultant name is simplified by removing extraneous directory separators etc. On Windows, this includes resolving occurrences of "." and ".."  within the name. On non-Windows platforms single "." are removed. ".." and symbolic links interact differently on Windows to other platforms; on other platforms they cannot be removed without reference to the file system itself and are left in place. 
-
-If `Y` is a scalar or vector, the result `R` is a 3-element vector of character vectors as follows:
-
-|-----|-----------|
-|`[1]`|*path*     |
-|`[2]`|*base name*|
-|`[3]`|*extension*|
-
-The *path* identifies the directory in which the file exists.
-
-The *base name* is the name of the file stripped of its path and extension, if any.
-
-The *extension* is the file extension including the leading ".".
-
-If `Y` is a vector of character vectors, `R` is a vector of 3-element character vectors and is the same length as `Y`.
-
-<h2 class="example">Examples</h2>
 ```apl
-      ⎕CMD 'CD'⍝ Current working directory
-c:\Users\Pete
-			
-      1 ⎕NPARTS 'α'
-┌→─────────────────────────┐
-│ ┌→─────────────┐ ┌→┐ ┌⊖┐ │
-│ │c:/Users/Pete/│ │α│ │ │ │
-│ └──────────────┘ └─┘ └─┘ │
-└∊─────────────────────────┘
-      1 ⎕NPARTS '\Users\Pete\Documents\dyalog.zip'
-┌→───────────────────────────────────────────┐
-│ ┌→───────────────────────┐ ┌→─────┐ ┌→───┐ │
-│ │C:/Users/Pete/Documents/│ │dyalog│ │.zip│ │
-│ └────────────────────────┘ └──────┘ └────┘ │
-└∊───────────────────────────────────────────┘
-
-      ⊃'.'⎕WG'APLVersion'
-AIX-64
-      1 ⎕NPARTS'/home/andys/./..'
-┌────────────┬──┬┐
-│/home/andys/│..││
-└────────────┴──┴┘
-
-      1 ⎕NPARTS '.' '..'
-┌────────────────┬───────┐
-│┌───┬─────────┬┐│┌───┬┬┐│
-││i:/│Documents││││i:/││││
-│└───┴─────────┴┘│└───┴┴┘│
-└────────────────┴───────┘		
-
+      ⎕NPARTS 'reports/2026/sales.csv'
+┌─────────────┬─────┬────┐
+│reports/2026/│sales│.csv│
+└─────────────┴─────┴────┘
 ```
 
-`⊃1 ⎕NPARTS ''` returns the current working directory.
+## Right Argument
+
+`Y` is a file or directory name, as a character scalar or vector, or a vector of character vectors containing zero or more names. The files and directories do not need to exist, and `⎕NPARTS` does not look for them.
+
+## Left Argument
+
+`X` is optional, and specifies whether (`1`) or not (`0`, default) to normalise each name before splitting it. Normalising a name:
+
+- makes it an absolute path, relative to the current working directory
+- removes `.` directories and repeated directory separators
+
+On Microsoft Windows, normalising also changes each `\` to `/`, and resolves `..` directories. On other platforms, it leaves `..` directories in place, because a symbolic link can make `a/b/..` refer to a directory other than `a`.
+
+<h3 class="example">Example</h3>
+
+If the current working directory is `/home/user`:
+
+```apl
+      1 ⎕NPARTS './reports//sales.csv'
+┌───────────────────┬─────┬────┐
+│/home/user/reports/│sales│.csv│
+└───────────────────┴─────┴────┘
+```
+
+`⊃1 ⎕NPARTS ''` is the current working directory, ending with a directory separator:
+
 ```apl
       ⊃1 ⎕NPARTS ''
-┌→─────────────┐
-│c:/Users/Pete/│
-└──────────────┘
-
+/home/user/
 ```
+
+## Result
+
+If `Y` is a single name, `R` is a 3-item vector of character vectors. If `Y` is a vector of names, `R` is a vector of such 3-item vectors, of the same length as `Y`.
+
+|Item|Part of the name|
+|---|---|
+|`1⊃R`|Path: everything up to and including the last directory separator, or empty if there is none|
+|`2⊃R`|Base name: the rest of the name, without the extension|
+|`3⊃R`|Extension: the part of the base name from its last `.`, or empty if there is none|
+
+A `.` at the start of the base name does not start an extension, and the names `.` and `..` have no extension. When `X` is `0`, the three parts together are the name itself.
+
+<h3 class="example">Example</h3>
+
+```apl
+      ⎕NPARTS 'archive.tar.gz' '.profile' 'reports/'
+┌──────────────────┬────────────┬────────────┐
+│┌┬───────────┬───┐│┌┬────────┬┐│┌────────┬┬┐│
+│││archive.tar│.gz││││.profile││││reports/││││
+│└┴───────────┴───┘│└┴────────┴┘│└────────┴┴┘│
+└──────────────────┴────────────┴────────────┘
+```
+
+!!! Hint "Hints and Recommendations"
+    To replace the extension of a name, keep its first two parts:
+
+    ```apl
+          ∊(2↑⎕NPARTS 'reports/sales.csv'),⊂'.bak'
+    reports/sales.bak
+    ```
 
 <!-- Hidden search keywords -->
 <div style="display: none;">

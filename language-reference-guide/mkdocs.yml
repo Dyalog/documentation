@@ -377,17 +377,17 @@ nav:
           - '<code>⎕NA</code>: Name Association': system-functions/na.md
           - '<code>⎕NAPPEND</code>: Native File Append': system-functions/nappend.md
           - '<code>⎕NC</code>: Name Classification': system-functions/nc.md
-          - '<code>⎕NCOPY</code>: Native File Copy': system-functions/ncopy.md
+          - '<code>⎕NCOPY</code>: Copy Native Files/Directories': system-functions/ncopy.md
           - '<code>⎕NCREATE</code>: Native File Create': system-functions/ncreate.md
-          - '<code>⎕NDELETE</code>: Native File Delete': system-functions/ndelete.md
+          - '<code>⎕NDELETE</code>: Delete Native File': system-functions/ndelete.md
           - '<code>⎕NERASE</code>: Native File Erase': system-functions/nerase.md
           - '<code>⎕NEW</code>: New Instance': system-functions/new.md
-          - '<code>⎕NEXISTS</code>: Native File Exists': system-functions/nexists.md
+          - '<code>⎕NEXISTS</code>: Query Native File Existence': system-functions/nexists.md
           - '<code>⎕NGET</code>: Read Text File': system-functions/nget.md
           - '<code>⎕NINFO</code>: Native File Information': system-functions/ninfo.md
           - '<code>⎕NL</code>: Name List': system-functions/nl.md
           - '<code>⎕NLOCK</code>: Native File Lock': system-functions/nlock.md
-          - '<code>⎕NMOVE</code>: Native File Move': system-functions/nmove.md
+          - '<code>⎕NMOVE</code>: Move Files/Directories': system-functions/nmove.md
           - '<code>⎕NNAMES</code>: Native File Names': system-functions/nnames.md
           - '<code>⎕NNUMS</code>: Native File Numbers': system-functions/nnums.md
           - '<code>⎕NPARTS</code>: File Name Parts': system-functions/nparts.md

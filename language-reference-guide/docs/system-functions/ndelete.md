@@ -3,79 +3,100 @@ search:
   boost: 2
 ---
 
-# <span>Native File Delete</span> `{R}←{X}⎕NDELETE Y`{{key}}
+# <span>Delete Native File</span> `{R}←{X}⎕NDELETE Y`{{key}}
 
 This function deletes files and directories.
 
-`Y` is a character vector or scalar containing a single file or directory name, or a vector of character vectors containing zero or more file or directory names. Names must conform to the naming rules of the host Operating System.
+<h2 class="example">Example</h2>
 
-The optional left argument `X` is a numeric scalar; valid values are  shown in the following table. If omitted, its default value is 0.
+```apl
+      'January' ⎕NPUT 'sales.txt'
+      ⎕NDELETE 'sales.txt'
+      ⎕NEXISTS 'sales.txt'
+0
+```
 
-|---|------------------------------------------------------------------------------------------|
-|`0` <small>(default)</small>|Each file or directory with the given name must exist.                                    |
-|`1`|If the file or directory with the given name does not exist, then no action is taken. The result `R` can be used to determine whether the file or directory was deleted or not.|
-|`2`|If a name identifies a non-empty directory it, and all its contents, are to be deleted.   |
-|`3`|Combination of 1 and 2.                                                                   |
+## Right Argument
 
-`R` is a numeric count of top-level entities deleted when processing the corresponding name in `Y`. If `Y` specifies a single name,  `R` is a scalar. If `Y` is a vector of character vectors   `R` is a vector  with the same length as `Y`.
+`Y` is a file or directory name, as a character scalar or vector, or a vector of character vectors containing zero or more names. Each name is a relative or absolute path that follows the conventions of the operating system.
+
+If a name is a symbolic link, `⎕NDELETE` deletes the link, not its target.
+
+If a file or directory cannot be deleted, for example because it is in use or the user does not have permission, `⎕NDELETE` signals `FILE ACCESS ERROR`.
+
+The names are deleted in order. If an error occurs, `⎕NDELETE` stops and signals it. The deletion is not atomic: the names before the one that failed are deleted, and there is no result to report how many.
+
+## Left Argument
+
+`X` is optional, and is a numeric scalar that specifies what to do with names that do not exist and directories that are not empty:
+
+|`X`|Effect|
+|---|---|
+|`0`<br><small>(default)</small>|Each name must exist, and each directory must be empty|
+|`1`|Names that do not exist are ignored|
+|`2`|Directories are deleted with all their contents|
+|`3`|Names that do not exist are ignored, and directories are deleted with all their contents|
+
+If `X` is `0` or `2`, a name that does not exist signals `FILE NAME ERROR`. If `X` is `0` or `1`, a directory that is not empty signals `FILE ACCESS ERROR`.
+
+<h3 class="example">Example</h3>
+
+Continuing the example at the start of this page:
+
+```apl
+      ⎕NDELETE 'sales.txt'
+FILE NAME ERROR: sales.txt: Invalid file or directory ("No such file or directory")
+      ⎕NDELETE'sales.txt'
+      ∧
+      1 ⎕NDELETE 'sales.txt'
+      ⎕MKDIR 'reports'
+      'January' ⎕NPUT 'reports/sales.txt'
+      ⎕NDELETE 'reports'
+FILE ACCESS ERROR: reports: Unable to delete directory ("Directory not empty")
+      ⎕NDELETE'reports'
+      ∧
+      2 ⎕NDELETE 'reports'
+      ⎕NEXISTS 'reports'
+0
+```
+
+## Result
+
+`R` is a [shy](../../programming-reference-guide/introduction/results.md#shy-results) count of the items deleted for each name in `Y`: `1` if the name was deleted, and `0` if it does not exist. A directory counts as `1`, whatever it contains. If `Y` is a vector of names, `R` is a vector of the same length; otherwise, `R` is a scalar.
+
+<h3 class="example">Example</h3>
+
+```apl
+      'February' ⎕NPUT 'costs.txt'
+      ⎕←1 ⎕NDELETE 'sales.txt' 'costs.txt'
+0 1
+```
 
 ## Variant Options
 
-`⎕NDELETE` supports one variant option, `Wildcard`, which is the principal option.
+`⎕NDELETE` supports one variant option, `Wildcard`, specified using the _variant_ operator [`⍠`](../primitive-operators/variant.md). The principal option is `Wildcard`.
 
 ### Variant Option: `Wildcard`
 
-The `Wildcard` variant option (a Boolean, `0` by default) determines whether the names in `Y` are matched literally or treated as patterns.
+The `Wildcard` variant option (a Boolean) specifies whether the names in `Y` are patterns. The default is `0`.
 
+|`Wildcard`|Effect|
 |---|---|
-|`0` <small>(default)</small>|The name or names in `Y` identifies a specific file name.|
-|`1`|The name or names in `Y` that specify the *base name* and *extension* (see [File Name Parts](./nparts.md)), can also contain the wildcard characters "?" and "*". An asterisk is a substitute for any 0 or more characters in a file name or extension; a question-mark is a substitute for any single character.|
+|`0`<br><small>(default)</small>|Each name in `Y` is a literal name|
+|`1`|Each name in `Y` is a pattern that can match zero or more files and directories|
 
-When `Wildcard` is `1`, element(s) of `R` can be `0` or `>1`. If `Wildcard` is `0`, elements of `R` are always `1`.
+In a pattern, `*` matches zero or more characters and `?` matches exactly one character. Only the base name and extension, the last two parts that [`⎕NPARTS`](nparts.md) reports, can contain these characters; the path is literal. Names are matched case sensitively, except on Microsoft Windows and macOS. The names `.` and `..` never match, but other names that begin with `.` match like any others.
 
-If `Y` specifies the name of a  symbolic link, `⎕NDELETE` deletes that symbolic link;   the target of the symbolic link is unaffected.
+When `Wildcard` is `1`, `⎕NDELETE` deletes every match, and the corresponding item of `R` is the number of matches. A pattern that matches nothing gives `0`, whatever `X` is.
 
-<h2 class="example">Examples</h2>
+<h4 class="example">Example</h4>
+
 ```apl
-
-      ⎕NEXISTS'/Users/Pete/Documents/temp/t1/t2'
-1
-      ⊢⎕NDELETE'/Users/Pete/Documents/temp/t1/t2'
-1
-      ⊢⎕NDELETE'/Users/Pete/Documents/temp/t1/t2'
-FILE NAME ERROR: Invalid file or directory name ("The system cannot find the file specified.")
-      ⊢⎕NDELETE'/Users/Pete/Documents/temp/t1/t2'
-     ∧
-
-```
-```apl
-
-      ⊢1 ⎕NDELETE'/Users/Pete/Documents/temp/t1/t2'
-0
-      ⊢⎕NDELETE 'temp1' 'temp2'
-1 1
-      ⊢⎕MKDIR'temp1' 'temp2'
-1 1
-       ⊢(⎕NDELETE⍠1)'t*'
+      'Log 1' ⎕NPUT 'app1.log'
+      'Log 2' ⎕NPUT 'app2.log'
+      ⎕←(⎕NDELETE⍠1)'*.log'
 2
 ```
-```apl
-      ⊢⎕MKDIR'temp1'
-1
-      ⊢'Hello World' ⎕NPUT 'temp1/hw.txt'
-13
-      ⊢⎕NDELETE 'temp1'
-FILE ACCESS ERROR: temp1: Unable to delete directory ("The directory is not empty.")
-      ⊢⎕NDELETE'temp1'
-       ∧
-      ⊢2 ⎕NDELETE 'temp1'
-1
-
-```
-
-If the file is in use or the current user is not authorised to delete it, `⎕NDELETE` will not succeed but will instead generate a `FILE ACCESS ERROR`.
-
-When multiple names are specified, they are processed in the order given. If an error occurs at any point whilst deleting files or directories, processing immediately stops and an error is signalled. The operation is not atomic; the directory contents might be partially deleted before this happens. In the event of an error, there is no result and therefore no indication of how many files were deleted before the error occurred.
 
 <!-- Hidden search keywords -->
 <div style="display: none;">
