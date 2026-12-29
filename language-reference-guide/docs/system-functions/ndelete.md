@@ -74,7 +74,7 @@ FILE ACCESS ERROR: reports: Unable to delete directory ("Directory not empty")
 
 ## Variant Options
 
-`⎕NDELETE` supports one variant option, `Wildcard`, specified using the _variant_ operator [`⍠`](../primitive-operators/variant.md). The principal option is `Wildcard`.
+`⎕NDELETE` supports one variant option, `Wildcard`, specified using the [_variant_ (`⍠`)](../primitive-operators/variant.md) operator. The principal option is `Wildcard`.
 
 ### Variant Option: `Wildcard`
 

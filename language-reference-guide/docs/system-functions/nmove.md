@@ -72,7 +72,7 @@ A move by copying and deleting:
 
 ## Variant Options
 
-`⎕NMOVE` supports four variant options, `Wildcard`, `IfExists`, `RenameOnly`, and `ProgressCallback`, specified using the _variant_ operator [`⍠`](../primitive-operators/variant.md), summarised in [](#variantoptionsfornmove), and described in detail beneath it. The principal option is `Wildcard`.
+`⎕NMOVE` supports four variant options, `Wildcard`, `IfExists`, `RenameOnly`, and `ProgressCallback`, specified using the [_variant_ (`⍠`)](../primitive-operators/variant.md) operator, summarised in [](#variantoptionsfornmove), and described in detail beneath it. The principal option is `Wildcard`.
 
 Table: Variant options for `⎕NMOVE` { #variantoptionsfornmove }
 

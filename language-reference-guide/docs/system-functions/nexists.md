@@ -39,7 +39,7 @@ Continuing the example at the start of this page:
 
 ## Variant Options
 
-`⎕NEXISTS` supports one variant option, `Wildcard`, specified using the _variant_ operator [`⍠`](../primitive-operators/variant.md). The principal option is `Wildcard`.
+`⎕NEXISTS` supports one variant option, `Wildcard`, specified using the [_variant_ (`⍠`)](../primitive-operators/variant.md) operator. The principal option is `Wildcard`.
 
 ### Variant Option: `Wildcard`
 

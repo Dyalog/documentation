@@ -64,7 +64,7 @@ Continuing the example at the start of this page:
 
 ## Variant Options
 
-`⎕NCOPY` supports four variant options, `Wildcard`, `IfExists`, `PreserveAttributes`, and `ProgressCallback`, specified using the _variant_ operator [`⍠`](../primitive-operators/variant.md), summarised in [](#variantoptionsforncopy), and described in detail beneath it. The principal option is `Wildcard`.
+`⎕NCOPY` supports four variant options, `Wildcard`, `IfExists`, `PreserveAttributes`, and `ProgressCallback`, specified using the [_variant_ (`⍠`)](../primitive-operators/variant.md) operator, summarised in [](#variantoptionsforncopy), and described in detail beneath it. The principal option is `Wildcard`.
 
 Table: Variant options for `⎕NCOPY` { #variantoptionsforncopy }
 
