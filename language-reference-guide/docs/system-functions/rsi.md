@@ -37,7 +37,7 @@ hello
 
 `R` is a vector of references with one item for each item of [`⎕SI`](si.md), the most recent first. Each item refers to the namespace that was current where the function or operator was called: in the calling function, after any change of space with [`⎕CS`](cs.md), or in the Session. This is not necessarily the namespace where the function is defined, which [`⎕XSI`](xsi.md) shows, or where it is running.
 
-[`⎕NSI`](nsi.md) gives the names of the same namespaces.
+[`⎕NSI`](nsi.md) gives the default display forms of the same namespaces, which are their full path names, except for unnamed namespaces.
 
 <!-- Hidden search keywords -->
 <div style="display: none;">

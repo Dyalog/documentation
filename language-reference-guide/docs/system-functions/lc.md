@@ -36,7 +36,9 @@ Mean[1] R←(+/X)÷count
 
 ## Result
 
-`R` is an integer vector with one item for each item of [`⎕SI`](si.md), the most recent first. Each item is the number of the line that the function or operator is running, or on which it is suspended or pendent. In a dfn or dop, the line with the opening brace is line 0, and a dfn defined on one line is therefore always on line 0. When a [stop control](stop.md) on line 0 halts a function, its line is 0.
+`R` is an integer vector with one item for each item of [`⎕SI`](si.md), [`⎕XSI`](xsi.md), [`⎕NSI`](nsi.md), and [`⎕RSI`](rsi.md), the most recent first. Each item is the number of the line that the function or operator is running, or on which it is suspended or pendent. In a dfn or dop, the line with the opening brace is line 0, and a dfn defined on one line is therefore always on line 0. When a [stop control](stop.md) on line 0 halts a function, its line is 0.
+
+[`50100⌶`](../primitive-operators/i-beam/line-count.md) gives only the first items of `R`, which is more efficient when only the most recent lines are needed.
 
 ## Resuming Execution
 
