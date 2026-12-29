@@ -40,22 +40,24 @@ If the current working directory is `/home/user`:
 └───────────────────┴─────┴────┘
 ```
 
-`⊃1 ⎕NPARTS ''` is the current working directory, ending with a directory separator:
+`⊃1 ⎕NPARTS ''` is the current working directory, with `/` separators and a separator at the end. [`⎕SYSTEM.Directories.Current`](system.md#directoriescurrent) is a clearer way to get it, in the form that the operating system uses. For example, on Microsoft Windows:
 
 ```apl
       ⊃1 ⎕NPARTS ''
-/home/user/
+C:/t/
+      ⎕SYSTEM.Directories.Current
+C:\t
 ```
 
 ## Result
 
 If `Y` is a single name, `R` is a 3-item vector of character vectors. If `Y` is a vector of names, `R` is a vector of such 3-item vectors, of the same length as `Y`.
 
-|Item|Part of the name|
-|---|---|
-|`1⊃R`|Path: everything up to and including the last directory separator, or empty if there is none|
-|`2⊃R`|Base name: the rest of the name, without the extension|
-|`3⊃R`|Extension: the part of the base name from its last `.`, or empty if there is none|
+|Item|Part|Description|
+|---|---|---|
+|`1⊃R`|Path|Everything up to and including the last directory separator, or empty if there is none|
+|`2⊃R`|Base name|The rest of the name, without the extension|
+|`3⊃R`|Extension|The part of the base name from its last `.`, or empty if there is none|
 
 The directory separator is `/`, and on Microsoft Windows also `\`. A `.` at the start of the base name does not start an extension, and the names `.` and `..` have no extension. When `X` is `0`, the three parts together are the name itself.
 
@@ -71,11 +73,13 @@ The directory separator is `/`, and on Microsoft Windows also `\`. A `.` at the 
 ```
 
 !!! Hint "Hints and Recommendations"
-    To replace the extension of a name, keep its first two parts:
+    To change parts of a name, replace them in the result with the [_at_](../primitive-operators/at.md) operator, and catenate the parts:
 
     ```apl
-          ∊(2↑⎕NPARTS 'reports/sales.csv'),⊂'.bak'
+          ∊(⊂'.bak')@3 ⎕NPARTS 'reports/sales.csv'
     reports/sales.bak
+          ∊('archive/' '.bak')@1 3 ⎕NPARTS 'reports/sales.csv'
+    archive/sales.bak
     ```
 
 <!-- Hidden search keywords -->

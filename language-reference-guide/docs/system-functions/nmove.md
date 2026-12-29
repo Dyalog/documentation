@@ -5,9 +5,7 @@ search:
 
 # <span>Move Native Files/Directories</span> `{R}←X ⎕NMOVE Y`{{key}}
 
-This function moves files and directories. [`⎕NCOPY`](ncopy.md) copies them instead.
-
-Where it can, `⎕NMOVE` renames each item, which is fast when the source and destination are on the same file system. Otherwise, it [copies the item and deletes the original](#copying-and-deleting), unless the [`RenameOnly`](#variant-option-renameonly) variant option is `1`.
+This function moves or renames files and directories. [`⎕NCOPY`](ncopy.md) copies them instead.
 
 <h2 class="example">Example</h2>
 
@@ -22,7 +20,7 @@ Where it can, `⎕NMOVE` renames each item, which is fast when the source and de
 
 `Y` is the name of a file or directory to move, as a character scalar or vector, or a vector of character vectors containing zero or more names. Each name is a relative or absolute path that follows the conventions of the operating system.
 
-Each name must exist; otherwise, `⎕NMOVE` signals `FILE ACCESS ERROR`. Moving a directory moves all its contents. If a name is a symbolic link, `⎕NMOVE` moves the link, not its target. The directories `.` and `..` cannot be moved, and a directory cannot be moved into itself.
+Each name must [exist](nexists.md); otherwise, `⎕NMOVE` signals `FILE ACCESS ERROR`. Moving a directory moves all its contents. If a name is a symbolic link, `⎕NMOVE` moves the link, not its target. The directories `.` and `..` cannot be moved, and a directory cannot be moved into itself.
 
 The names are moved in order. If an error occurs, `⎕NMOVE` stops and signals it. The items before the one that failed are moved, and there is no result to report how many.
 
@@ -61,9 +59,11 @@ Continuing the example at the start of this page:
 1 1
 ```
 
-## Copying and Deleting
+## How Items Are Moved
 
-When `⎕NMOVE` cannot rename an item, and the [`RenameOnly`](#variant-option-renameonly) variant option is `0`, it copies the item and then deletes the original. A move of this kind:
+Where it can, `⎕NMOVE` renames each item, which is fast when the source and destination are on the same file system. If an item cannot be renamed, for example because the destination is on another file system, `⎕NMOVE` copies it and then deletes the original. The [`RenameOnly`](#variant-option-renameonly) variant option can make `⎕NMOVE` signal an error instead.
+
+A move by copying and deleting:
 
 - takes longer than a rename
 - keeps the modification times of the files, but can change other attributes, such as their owner
@@ -129,7 +129,7 @@ The default is `'Error'`.
 
 ### Variant Option: `RenameOnly`
 
-The `RenameOnly` variant option (a Boolean) specifies whether `⎕NMOVE` only renames items. The default is `0`, meaning that an item that cannot be renamed is [copied and then deleted](#copying-and-deleting). If `RenameOnly` is `1`, an item that cannot be renamed, for example because the destination is on another file system, signals `FILE ACCESS ERROR`, and the item stays where it is.
+The `RenameOnly` variant option (a Boolean) specifies whether `⎕NMOVE` only renames items. The default is `0`, meaning that an item that cannot be renamed is [copied and then deleted](#how-items-are-moved). If `RenameOnly` is `1`, an item that cannot be renamed signals `FILE ACCESS ERROR`, and the item stays where it is.
 
 ### Variant Option: `ProgressCallback`
 

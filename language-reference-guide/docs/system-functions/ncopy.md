@@ -20,7 +20,7 @@ January
 
 `Y` is the name of a file or directory to copy, as a character scalar or vector, or a vector of character vectors containing zero or more names. Each name is a relative or absolute path that follows the conventions of the operating system.
 
-Each name must exist; otherwise, `⎕NCOPY` signals `FILE ACCESS ERROR`. Copying a directory copies all its contents. If a name is a symbolic link, `⎕NCOPY` copies its target, not the link. The directories `.` and `..` cannot be copied into an existing directory.
+Each name must [exist](nexists.md); otherwise, `⎕NCOPY` signals `FILE ACCESS ERROR`. Copying a directory copies all its contents. If a name is a symbolic link, `⎕NCOPY` copies its target, not the link. The directories `.` and `..` cannot be copied into an existing directory.
 
 The names are copied in order. If an error occurs, `⎕NCOPY` stops and signals it. The copy is not atomic: the items before the one that failed are copied, part of a directory can be copied, and there is no result to report how much.
 
