@@ -223,7 +223,7 @@ JAMES|     |
  25.0  25.0 025.0 25.0   25.000,0
 ```
 
-The `S` qualifier can replace the APL high minus (`¯`) with the ASCII minus sign (`-`), as can the [`M` affixture](#affixtures) `M<->`:
+The `S` qualifier can replace the APL _high minus_ (`¯`) with the ASCII minus sign (`-`), as can the [`M` affixture](#affixtures) `M<->`:
 
 ```apl
       'S<¯->F7.2' ⎕FMT 150.3 ¯50.25 0

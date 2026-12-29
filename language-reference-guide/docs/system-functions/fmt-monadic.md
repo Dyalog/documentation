@@ -20,7 +20,7 @@ This function returns the display of an array as a character matrix, resolving a
 
 ## Result
 
-`R` is a simple character matrix that appears the same as the [default display](../../programming-reference-guide/introduction/arrays/display-of-arrays.md) of `Y`. Unlike [_format_](../primitive-functions/format.md) (`⍕`), whose result's rank depends on `Y`, `⎕FMT` always returns a matrix.
+`R` is a simple character matrix that appears the same as the [default display](../../programming-reference-guide/introduction/arrays/display-of-arrays.md) of `Y`. Unlike [_format_ (`⍕`)](../primitive-functions/format.md), whose result's rank depends on `Y`, `⎕FMT` always returns a matrix.
 
 [`⎕PP`](pp.md) is an implicit argument of `⎕FMT`.
 
