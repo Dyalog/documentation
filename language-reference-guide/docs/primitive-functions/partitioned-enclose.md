@@ -15,7 +15,7 @@ Each element of `X` specifies the number of dividers to insert before the corres
 
 The length of `R` is `+/X` (after possible extension).
 
-If `⎕ML≥3`, the symbol `⊂` means [_partition_](partition.md) instead.
+If `⎕ML≥3`, the symbol `⊂` means [_partition_ (`⊆`)](partition.md) instead.
 
 <h2 class="example">Examples</h2>
 
