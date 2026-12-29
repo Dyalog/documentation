@@ -18,7 +18,7 @@ This function saves the active workspace to a file.
 
 ## Right Argument
 
-`Y` is a character vector or scalar that contains the name of the workspace file, relative to the current working directory unless it is a full path. If the name has no extension, `⎕SAVE` adds the first extension that the configuration parameter [**WSEXT**](../../windows-installation-and-configuration-guide/configuration-parameters/wsext.md) gives, which is `.dws` by default. [Workspaces](../../programming-reference-guide/introduction/workspaces.md) describes the rules for workspace names.
+`Y` is a character vector or scalar that contains the name of the workspace file, relative to the current working directory unless it is a full path. If the name has no extension, `⎕SAVE` adds the first extension that the configuration parameter [**WSEXT**](../../windows-installation-and-configuration-guide/configuration-parameters/wsext.md) gives, which is `.dws` by default. A name has an extension if the part after the last directory separator contains a period. [Workspaces](../../programming-reference-guide/introduction/workspaces.md) describes the rules for workspace names.
 
 `⎕SAVE` replaces an existing workspace file of the same name without warning. It signals `DOMAIN ERROR` if the file cannot be created, for example because the directory does not exist, or if a file of that name exists and is not a workspace or session file.
 

@@ -1,6 +1,6 @@
 # LX
 
-This parameter specifies an expression to be executed after Dyalog has started and loaded a workspace or a text file containing APL source code. Also see [ Load](load.md). This expression is run only on Dyalog start-up and overrides the workspace latent expression `⎕LX`.
+This parameter specifies an expression to be executed after Dyalog has started and loaded a workspace or a text file containing APL source code. Also see [ Load](load.md). This expression is run only on Dyalog start-up and overrides the workspace latent expression `⎕LX`. It does not change the value of `⎕LX`.
 
 The LX parameter applies only to the development version of Dyalog and is ignored in run-time applications.
 

@@ -20,7 +20,7 @@ Dyalog processes up to two kinds of configuration file (each of which may cascad
 When Dyalog starts, it derives the name of the application configuration file as follows:
 
 - The name in the configuration parameter **ConfigFile** if it is set, otherwise
-- The name of the workspace or script loaded at start-up using the **Load** parameter, with the extension replaced by `.dcfg`, if that file exists, otherwise
+- The name of the workspace or script loaded at start-up, named by the **Load** parameter or at the end of the [command line](apl-command-line.md#command-line), with the extension replaced by `.dcfg`, if that file exists, otherwise
 - Nothing.
 
 ## User Configuration File

@@ -22,7 +22,7 @@ clear ws
 
 ## Right Argument
 
-`Y` is a character vector or scalar that contains the name of a workspace file, relative to the current working directory unless it is a full path. The name can omit the file extension; the configuration parameter [**WSEXT**](../../windows-installation-and-configuration-guide/configuration-parameters/wsext.md) gives the extensions to try.
+`Y` is a character vector or scalar that contains the name of a workspace file. If the name has no directory, the configuration parameter [**WSPATH**](../../windows-installation-and-configuration-guide/configuration-parameters/wspath.md) gives the directories to search, and a relative directory is relative to the current working directory. If the name has no extension, [**WSEXT**](../../windows-installation-and-configuration-guide/configuration-parameters/wsext.md) gives the extensions to try.
 
 If the file cannot be found or read, or is not a workspace, `⎕LOAD` signals `DOMAIN ERROR`.
 
