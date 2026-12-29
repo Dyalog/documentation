@@ -3,13 +3,45 @@ search:
   boost: 2
 ---
 
-# <span>Native File Create</span> `{R}←X ⎕NCREATE Y`{{key}}
+# <span>Create Native File</span> `{R}←X ⎕NCREATE Y`{{key}}
 
-This function creates a new file. Under Windows the file is opened with mode 66 (see [Native File Tie](ntie.md)). Under non-Windows operating systems the current umask will specify the file permissions. The name of the new file is specified by the left argument `X` which must be a simple character vector or scalar containing a valid pathname for the file.
+This function creates a native file and ties it. [`⎕NTIE`](ntie.md) ties a file that exists.
 
-`Y` is 0 or a negative integer value that specifies an (unused) tie number by which the file can subsequently be referred. If `Y` is 0, the system allocates the first (closest to zero) available tie number which is returned as the result.
+<h2 class="example">Example</h2>
 
-The [shy](../../programming-reference-guide/introduction/results.md#shy-results) result of `⎕NCREATE` is the tie number of the new file.
+```apl
+      'sales.txt' ⎕NCREATE ¯1
+      'January' ⎕NAPPEND ¯1
+      ⎕NUNTIE ¯1
+      ⊃⎕NGET 'sales.txt'
+January
+```
+
+## Left Argument
+
+`X` is the name of the new file, as a character scalar or vector. The name follows the conventions of the operating system, and can be a relative or absolute path. The directory that is to contain the file must [exist](nexists.md).
+
+If the file cannot be created, for example because a file with the name exists, `FILE NAME ERROR` is signalled. The [`IfExists`](#variant-option-ifexists) variant option can make `⎕NCREATE` replace an existing file instead.
+
+The file is tied with [mode](ntie.md#mode) `66`, for reading and writing, and other ties can also read and write it.
+
+!!! unix "Dyalog on Unix"
+    The file is created with read and write permission for all users, as restricted by the umask of the process.
+
+## Right Argument
+
+`Y` is the tie number for the file, as a simple integer scalar from `¯1` to `¯2147483648`, or `0`. If `Y` is `0`, the system allocates the available tie number closest to zero. Otherwise, `Y` must not be the tie number of a tied file, or `FILE TIE ERROR` is signalled.
+
+## Result
+
+`R` is the tie number of the file, and is [shy](../../programming-reference-guide/introduction/results.md#shy-results) unless `Y` is `0`.
+
+<h3 class="example">Example</h3>
+
+```apl
+      'costs.txt' ⎕NCREATE 0
+¯1
+```
 
 ## Variant Options
 
@@ -17,60 +49,46 @@ The [shy](../../programming-reference-guide/introduction/results.md#shy-results)
 
 Table: Variant options for `⎕NCREATE` { #variantoptionsforncreate }
 
-|Variant Option|Valid Values|Default|Effect|
-|---|---|---|---|
-|[`Unique`](#variant-option-unique)|`0` or `1`|`0`|Whether the created file is given a uniquely generated name.|
-|[`IfExists`](#variant-option-ifexists)|`'Error'` or `'Replace'`|`'Error'`|What happens when the named file already exists.|
+|Variant Option|Value|Effect|
+|---|:---:|---|
+|[`Unique`](#variant-option-unique)|`0`<br><small>(default)</small>|The file has the name `X`|
+|_-  -_|`1`|The file has a unique name based on `X`|
+|[`IfExists`](#variant-option-ifexists)|`'Error'`<br><small>(default)</small>|An existing file signals `FILE NAME ERROR`|
+|_-  -_|`'Replace'`|An existing file is replaced by an empty file|
 
 ### Variant Option: `Unique`
 
-The `Unique` variant option (a Boolean) specifies whether a uniquely named file is created.
+The `Unique` variant option (a Boolean) specifies whether (`1`) or not (`0`, default) to give the file a unique name, formed by adding six random letters and digits to the base name of `X`, which is the second item of the result of [`⎕NPARTS`](nparts.md). [`⎕NNAMES`](nnames.md) reports the name that the file is given.
 
-|---|---|
-|`0` <small>(default)</small>|the file named by `X` will be created|
-|`1`|a uniquely named file will be created by extending the base name (see [File Name Parts](nparts.md) ) with random characters. If a unique name cannot be created, then an error will be signalled. The actual name of the file can be determined from `⎕NNAMES` or `⎕NINFO` .|
+<h4 class="example">Example</h4>
+
+```apl
+      'sales.txt' (⎕NCREATE⍠'Unique' 1) 0
+¯2
+      ⎕NNAMES
+costs.txt      
+salescJQ8NH.txt
+```
 
 ### Variant Option: `IfExists`
 
-The `IfExists` variant option (a character vector) specifies what happens when the named file already exists.
+The `IfExists` variant option specifies what happens if a file with the name `X` exists:
 
-|Value|Description|
+|`IfExists`|Effect|
 |---|---|
-|`'Error'` <small>(default)</small>|`⎕NCREATE` will generate a `FILE NAME ERROR` if the file already exists|
-|`Replace`         |`⎕NCREATE` will replace an existing file with an empty one of the same name.|
+|`'Error'`<br><small>(default)</small>|`FILE NAME ERROR` is signalled|
+|`'Replace'`|The file is replaced by an empty file|
 
-<h2 class="example">Examples</h2>
+A file that is tied with the name `X` is never replaced, and `FILE NAME ERROR` is signalled whatever the value of `IfExists`. `IfExists` has no effect if [`Unique`](#variant-option-unique) is `1`.
+
+<h4 class="example">Example</h4>
+
 ```apl
-      ⊢'myfile' ⎕NCREATE 0
-¯1
-      ⎕NUNTIE ¯1
-      ⊢'myfile' ⎕NCREATE 0
-FILE NAME ERROR: myfile: Unable to create file ("The file exists.")
-      ⊢'myfile'⎕NCREATE 0
-               ∧
+      ⎕NUNTIE ⎕NNUMS
+      'sales.txt' (⎕NCREATE⍠'IfExists' 'Replace') ¯1
+      ⎕NSIZE ¯1
+0
 ```
-```apl
-
-      ⊢'myfile' (⎕NCREATE⍠'IfExists' 'Replace') 0
-```
-```apl
-¯1    ⍝ Note that it uses same tie number as before
-
-```
-```apl
-
-      ⊢'myfile' (⎕NCREATE⍠('Unique' 1)) 0
-¯2
-      ⎕NNUMS,⎕NNAMES
-¯1 myfile      
-¯2 myfile52c36z
-
-```
-
-## Notes
-
-- Setting `IfExists` to `'Replace'` has no effect when `Unique` is `1`, because the file cannot already exist.
-- The `IfExists` option does not affect the operation of *slippery ties*.
 
 <!-- Hidden search keywords -->
 <div style="display: none;">

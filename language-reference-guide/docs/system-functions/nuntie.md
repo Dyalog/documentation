@@ -3,11 +3,46 @@ search:
   boost: 2
 ---
 
-# <span>Native File Untie</span> `{R}←⎕NUNTIE Y`{{key}}
+# <span>Untie Native Files</span> `{R}←⎕NUNTIE Y`{{key}}
 
-This closes one or more native files.  `Y` is a scalar or vector of negative integer tie numbers.  The files associated with elements of `Y` are closed.  Native file untie with a zero length argument (`⎕NUNTIE ⍬`) flushes all file buffers to disk - see [File Untie](funtie.md) for more explanation.
+This function unties native files, which makes their tie numbers available for other files.
 
-The [shy](../../programming-reference-guide/introduction/results.md#shy-results) result of `⎕NUNTIE` is a vector of tie numbers of the files **actually untied**.
+<h2 class="example">Example</h2>
+
+```apl
+      'sales.txt' ⎕NCREATE ¯1
+      'costs.txt' ⎕NCREATE ¯2
+      ⎕NUNTIE ¯1
+      ⎕NNUMS
+¯2
+```
+
+## Right Argument
+
+`Y` is a simple integer scalar or vector of [tie numbers](ntie.md#right-argument). An element that is not the tie number of a tied file has no effect.
+
+`⎕NUNTIE ⎕NNUMS` unties all the native files that are tied.
+
+## Result
+
+`R` is a [shy](../../programming-reference-guide/introduction/results.md#shy-results) vector of the tie numbers of the files that were untied.
+
+<h3 class="example">Example</h3>
+
+```apl
+      ⎕←⎕NUNTIE ¯2 ¯7
+¯2
+```
+
+## Flushing Files to Disk
+
+If `Y` is empty, no files are untied, but all file buffers are flushed to disk.
+
+<h3 class="example">Example</h3>
+
+```apl
+      ⎕NUNTIE ⍬
+```
 
 <!-- Hidden search keywords -->
 <div style="display: none;">
