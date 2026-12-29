@@ -34,7 +34,7 @@ The pause can end only at a [thread switch point](../../programming-reference-gu
 
 <h3 class="example">Examples</h3>
 
-Each of these threads, started with _spawn_ ([`&`](../primitive-operators/spawn.md)), pauses for a time proportional to its argument before it displays the argument. The threads, therefore, display their arguments in ascending order, while [`⎕TSYNC`](tsync.md) waits for all of them and returns their results in the order of the threads:
+Each of these threads, started with [_spawn_ (`&`)](../primitive-operators/spawn.md), pauses for a time proportional to its argument before it displays the argument. The threads, therefore, display their arguments in ascending order, while [`⎕TSYNC`](tsync.md) waits for all of them and returns their results in the order of the threads:
 
 ```apl
       ⎕←⎕TSYNC {⎕←⍵⊣⎕DL ⍵÷10}&¨3 1 2
