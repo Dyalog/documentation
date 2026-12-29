@@ -73,7 +73,7 @@ The directory separator is `/`, and on Microsoft Windows also `\`. A `.` at the 
 ```
 
 !!! Hint "Hints and Recommendations"
-    To change parts of a name, replace them in the result with the [_at_](../primitive-operators/at.md) operator, and catenate the parts:
+    To change parts of a name, replace them in the result with the [_at_ (`@`)](../primitive-operators/at.md) operator, and catenate the parts:
 
     ```apl
           ∊(⊂'.bak')@3 ⎕NPARTS 'reports/sales.csv'
