@@ -80,7 +80,7 @@ Greeting is open
 
 ## Variant Options
 
-`⎕ED` supports two variant options, `ReadOnly` and `EditName`, specified using the _variant_ operator [`⍠`](../primitive-operators/variant.md), summarised in [](#variantoptionsfored), and described in detail beneath it. There is no principal option.
+`⎕ED` supports two variant options, `ReadOnly` and `EditName`, specified using the [_variant_ (`⍠`)](../primitive-operators/variant.md) operator, summarised in [](#variantoptionsfored), and described in detail beneath it. There is no principal option.
 
 Table: Variant options for `⎕ED` { #variantoptionsfored }
 

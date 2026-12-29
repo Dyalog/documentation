@@ -147,7 +147,7 @@ A dfn or dop in `Y` does not fix if any parenthesis or bracket in it is unmatche
 
 ## Variant Options
 
-`⎕FIX` supports four variant options, `Quiet`, `FixWithErrors`, `AllowLateBinding`, and `InjectReferences`, specified using the _variant_ operator [`⍠`](../primitive-operators/variant.md), summarised in [](#variantoptionsforfix), and described in detail beneath it. There is no principal option.
+`⎕FIX` supports four variant options, `Quiet`, `FixWithErrors`, `AllowLateBinding`, and `InjectReferences`, specified using the [_variant_ (`⍠`)](../primitive-operators/variant.md) operator, summarised in [](#variantoptionsforfix), and described in detail beneath it. There is no principal option.
 
 Table: Variant options for `⎕FIX` { #variantoptionsforfix }
 
