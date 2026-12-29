@@ -302,7 +302,7 @@ These are facilities to ensure proper timing in the relationship between threads
 
 |Name     |Description         |Form|
 |---------|--------------------|-----|
-|[`⎕DL`](dl.md)      |Delay execution            |Function|
+|[`⎕DL`](dl.md)      |Delay                      |Monadic function|
 |[`⎕TALLOC`](talloc.md)|Allocate Token Range|Ambivalent function|
 |[`⎕TGET`](tget.md)  |Get Tokens          |Ambivalent function|
 |[`⎕TPOOL`](tpool.md) |Token Pool          |Monadic function|

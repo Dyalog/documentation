@@ -33,7 +33,7 @@ search:
 |[`⎕DCT`](../dct.md)|Decimal Comp Tolerance      |Variable|
 |[`⎕DF`](../df.md)       |Display Format |Monadic function|
 |[`⎕DIV`](../div.md)|Division Method             |Variable|
-|[`⎕DL`](../dl.md)      |Delay execution            |Function|
+|[`⎕DL`](../dl.md)      |Delay                      |Monadic function|
 |[`⎕DM`](../dm.md)       |Diagnostic Message    |Constant|
 |[`⎕DMX`](../dmx.md)      |Extended Diagnostic Message                     |Reference|
 |[`⎕DQ`](../dq.md)    |Await and process events   |Monadic function|
