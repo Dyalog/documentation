@@ -47,7 +47,7 @@ Mean[1] R←(+/X)÷count
 |---|---|
 |`' '`|A defined function or operator|
 |`'*'`|The Session|
-|`'⍎'`|_Execute_ ([`⍎`](../primitive-functions/execute.md)) or [`85⌶`](../primitive-operators/i-beam/execute-expression.md)|
+|`'⍎'`|[_Execute_ (`⍎`)](../primitive-functions/execute.md) or [`85⌶`](../primitive-operators/i-beam/execute-expression.md)|
 |`'⎕'`|[Evaluated input](evaluated-input-output.md)|
 |`'⎕DQ'`|A callback function that [`⎕DQ`](dq.md) runs|
 |`'&'`|The start of the current thread; the rows after it are those of the thread that started it|
