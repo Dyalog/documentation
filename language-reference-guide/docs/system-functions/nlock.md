@@ -44,7 +44,7 @@ If a lock cannot be acquired within the timeout, the request is abandoned and [`
 ```
 
 !!! Hint "Hints and Recommendations"
-    `TIMEOUT` is error number `1006`. A trap for error number `0` does not catch it.
+    A request without a timeout can wait indefinitely, and an interrupt does not free it. Give a timeout, and trap `TIMEOUT` with its error number, `1006`; a trap for error number `0` does not catch it.
 
 ## Right Argument
 
@@ -83,13 +83,13 @@ A region can extend beyond the end of the file, which lets a process lock the by
 
 Locking or unlocking a region takes the same time whatever its size. [`⎕NUNTIE`](nuntie-untie.md) removes all the locks on a file.
 
-`⎕NLOCK` passes on the locking of the file system without standardising it, and file servers implement locks in different ways. If the operating system has insufficient resources for a lock, `LIMIT ERROR` is signalled. A strong interrupt frees a request that is waiting for a lock.
+`⎕NLOCK` passes on the locking of the file system without standardising it, and file servers implement locks in different ways. If the operating system has insufficient resources for a lock, `LIMIT ERROR` is signalled.
 
 !!! unix "Dyalog on Unix"
     Locks are advisory: a lock stops other processes from acquiring conflicting locks, but not from reading or writing the region. A read lock needs a tie with read access and a write lock needs a tie with write access (see [mode](ntie.md#mode)); otherwise, `DOMAIN ERROR` is signalled. Unlocking bytes that are not locked has no effect. If the operating system detects that a request would cause a deadlock, `DOMAIN ERROR` is signalled.
 
 !!! windows "Dyalog on Microsoft Windows"
-    Locks are mandatory: other processes cannot write to a locked region, or read from a write-locked one. Unlocking a region that contains bytes that are not locked signals `DOMAIN ERROR`. To free a waiting request, generate a [strong interrupt](../../windows-ui-guide/session-manager.md#interrupts) from the Dyalog icon in the system tray.
+    Locks are mandatory: other processes cannot write to a locked region, or read from a write-locked one. Unlocking a region that contains bytes that are not locked signals `DOMAIN ERROR`.
 
 <!-- Hidden search keywords -->
 <div style="display: none;">
