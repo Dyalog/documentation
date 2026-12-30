@@ -26,7 +26,7 @@ A write lock is exclusive and a read lock is shared: each byte of a file is unlo
 |Item|Content|
 |----|-------|
 |`⊃X`|The type of request|
-|`X[2]` (optional)|The timeout, in whole seconds; the default is to wait indefinitely|
+|`2⊃X` (optional)|The timeout, in whole seconds; the default is to wait indefinitely|
 
 |Type|Request|
 |----|-------|
@@ -53,8 +53,8 @@ If a lock cannot be acquired within the timeout, the request is abandoned and [`
 |Item|Content|
 |----|-------|
 |`⊃Y`|The [tie number](ntie.md#right-argument) of the file|
-|`Y[2]` (optional)|The position of the first byte of the region, counting from `0`; the default is `0`|
-|`Y[3]` (optional)|The number of bytes in the region; the default is the largest possible size of a file|
+|`2⊃Y` (optional)|The position of the first byte of the region, counting from `0`; the default is `0`|
+|`3⊃Y` (optional)|The number of bytes in the region; the default is the largest possible size of a file|
 
 A region can extend beyond the end of the file, which lets a process lock the bytes that it is about to append.
 
@@ -86,7 +86,7 @@ Locking or unlocking a region takes the same time whatever its size. [`⎕NUNTIE
 `⎕NLOCK` passes on the locking of the file system without standardising it, and file servers implement locks in different ways. If the operating system has insufficient resources for a lock, `LIMIT ERROR` is signalled.
 
 !!! unix "Dyalog on Unix"
-    Locks are advisory: a lock stops other processes from acquiring conflicting locks, but not from reading or writing the region. A read lock needs a tie with read access and a write lock needs a tie with write access (see [mode](ntie.md#mode)); otherwise, `DOMAIN ERROR` is signalled. Unlocking bytes that are not locked has no effect. If the operating system detects that a request would cause a deadlock, `DOMAIN ERROR` is signalled.
+    Locks are advisory: a lock stops other processes from acquiring conflicting locks, but not from reading or writing the region. A read lock needs a tie [with read access](ntie.md#mode) and a write lock needs a tie with write access; otherwise, `DOMAIN ERROR` is signalled. Unlocking bytes that are not locked has no effect. If the operating system detects that a request would cause a deadlock, `DOMAIN ERROR` is signalled.
 
 !!! windows "Dyalog on Microsoft Windows"
     Locks are mandatory: other processes cannot write to a locked region, or read from a write-locked one, and an attempt to do so signals `FILE ACCESS ERROR`. Either type of lock works with a tie of any access. Unlocking a region that contains bytes that are not locked signals `DOMAIN ERROR`.

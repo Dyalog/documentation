@@ -16,6 +16,9 @@ This function writes data at the end of a tied native file. [`⎕NREPLACE`](nrep
 January
 ```
 
+!!! Hint "Hints and Recommendations"
+    [`⎕NPUT`](nput.md) writes text files more simply, including line endings and character encodings.
+
 ## Left Argument
 
 `X` is the data to write, as a simple array whose items are either all characters or all numbers. The items of `,X` are written in order, each converted with the conversion code of the [right argument](#right-argument). If an item cannot be represented with the conversion code, `DOMAIN ERROR` is signalled, and nothing is written.
@@ -32,9 +35,6 @@ DOMAIN ERROR: Left argument array could not be converted to the requested type
 ταβέρνα
 ```
 
-!!! Hint "Hints and Recommendations"
-    [`⎕NPUT`](nput.md) writes text files more simply, including line endings and character encodings.
-
 ## Right Argument
 
 `Y` is a simple integer scalar or vector:
@@ -42,11 +42,11 @@ DOMAIN ERROR: Left argument array could not be converted to the requested type
 |Item|Content|
 |----|-------|
 |`⊃Y`|The [tie number](ntie.md#right-argument) of the file|
-|`Y[2]` (optional)|The [conversion code](nread.md#conversion-codes)|
+|`2⊃Y` (optional)|The [conversion code](nread.md#conversion-codes)|
 
 If the conversion code is omitted, characters are written with code `80`, and numbers with their internal type, which [`⎕DR`](dr.md) reports. Code `80` represents only the characters whose code points are less than `256`; code `160` or `320` writes the others. Booleans are written eight to a byte, with the last byte padded with zeros. Conversion code `82` writes each character as the byte that the [translate vector](nxlate.md) of the file maps it onto.
 
-The file must be tied with write access (see [mode](ntie.md#mode)); otherwise, `FILE ACCESS ERROR` is signalled.
+The file must be tied [with write access](ntie.md#mode); otherwise, `FILE ACCESS ERROR` is signalled.
 
 <h3 class="example">Example</h3>
 

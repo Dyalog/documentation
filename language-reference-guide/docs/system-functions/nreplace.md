@@ -35,7 +35,7 @@ Data that reaches beyond the end of the file extends it. If the position is beyo
 
 If the conversion code is omitted, characters are written with code `80`, and numbers with their internal type, which [`⎕DR`](dr.md) reports. Code `80` represents only the characters whose code points are less than `256`; code `160` or `320` writes the others. Booleans are written eight to a byte, with the last byte padded with zeros. Conversion code `82` writes each character as the byte that the [translate vector](nxlate.md) of the file maps it onto.
 
-The file must be tied with write access (see [mode](ntie.md#mode)); otherwise, `FILE ACCESS ERROR` is signalled.
+The file must be tied [with write access](ntie.md#mode); otherwise, `FILE ACCESS ERROR` is signalled.
 
 ## Result
 

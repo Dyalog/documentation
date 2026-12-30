@@ -23,7 +23,7 @@ Jan
 
 ## Right Argument
 
-`Y` is the [tie number](ntie.md#right-argument) of the file, as a simple integer scalar. The file must be tied with write access (see [mode](ntie.md#mode)); otherwise, `FILE ACCESS ERROR` is signalled.
+`Y` is the [tie number](ntie.md#right-argument) of the file, as a simple integer scalar. The file must be tied [with write access](ntie.md#mode); otherwise, `FILE ACCESS ERROR` is signalled.
 
 ## Result
 
