@@ -31,7 +31,7 @@ JANuary
 |`Y[2]`|The position of the first byte to write, counting from `0`, or `¯1` for the current position of the file, which [`⎕NINFO`](ninfo.md) reports as property `8`|
 |`Y[3]` (optional)|The [conversion code](nread.md#conversion-codes)|
 
-Data that reaches beyond the end of the file extends it. If the position is beyond the end of the file, the content of the gap is not defined.
+Data that reaches beyond the end of the file extends it. If the position is beyond the end of the file, the gap between the end of the file and the data is filled with zero bytes.
 
 If the conversion code is omitted, characters are written with code `80`, and numbers with their internal type, which [`⎕DR`](dr.md) reports. Code `80` represents only the characters whose code points are less than `256`; code `160` or `320` writes the others. Booleans are written eight to a byte, with the last byte padded with zeros. Conversion code `82` writes each character as the byte that the [translate vector](nxlate.md) of the file maps it onto.
 

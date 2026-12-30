@@ -19,7 +19,7 @@ Jan
 
 ## Left Argument
 
-`X` is the new size of the file in bytes, as a simple integer scalar that is not negative. If `X` is less than the size of the file, the file is truncated. If `X` is greater, the file is extended, and the content of the added bytes is not defined.
+`X` is the new size of the file in bytes, as a simple integer scalar that is not negative. If `X` is less than the size of the file, the file is truncated. If `X` is greater, the file is extended with zero bytes.
 
 ## Right Argument
 
