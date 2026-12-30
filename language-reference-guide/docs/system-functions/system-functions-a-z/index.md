@@ -73,7 +73,8 @@ search:
 |[`⎕FSTAC`](../fstac.md)   |Set File Access matrix     |Dyadic function|
 |[`⎕FSTIE`](../fstie.md)   |Share-Tie Component File   |Dyadic function|
 |[`⎕FTIE`](../ftie.md)    |Exclusive-Tie Component File|Dyadic function|
-|[`⎕FUNTIE`](../funtie.md)  |Untie Component Files      |Monadic function|
+|[`⎕FUNTIE`](../funtie-untie.md)|Untie Component Files      |Monadic function|
+|[`⎕FUNTIE`](../funtie-flush.md)|Flush Files to Disk        |Monadic function|
 |[`⎕FX`](../fx.md)     |Fix definition          |Monadic function|
 |[`⎕INSTANCES`](../instances.md)|Instances|Monadic function|
 |[`⎕IO`](../io.md) |Index Origin                 |Variable|
