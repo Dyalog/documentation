@@ -5,7 +5,7 @@ search:
 
 # <span>Read Component</span> `R←⎕FREAD Y`{{key}}
 
-This function reads the arrays in one or more components of a component file. `⎕FREAD` requires [access code](../../programming-reference-guide/component-files/component-files.md#permission-code) 1.
+This function reads the arrays in one or more components of a component file. [`⎕FAPPEND`](fappend.md) and [`⎕FREPLACE`](freplace.md) write arrays to it. `⎕FREAD` requires [access code](../../programming-reference-guide/component-files/component-files.md#permission-code) 1.
 
 <h2 class="example">Example</h2>
 
