@@ -359,7 +359,8 @@ nav:
           - '<code>⎕FSTAC</code>: Set Component File Access Matrix': system-functions/fstac.md
           - '<code>⎕FSTIE</code>: Share-Tie Component File': system-functions/fstie.md
           - '<code>⎕FTIE</code>: Exclusive-Tie Component File': system-functions/ftie.md
-          - '<code>⎕FUNTIE</code>: Untie Component Files': system-functions/funtie.md
+          - '<code>⎕FUNTIE</code>: Untie Component Files': system-functions/funtie-untie.md
+          - '<code>⎕FUNTIE</code>: Flush Files to Disk': system-functions/funtie-flush.md
           - '<code>⎕FX</code>: Fix Definition': system-functions/fx.md
           - '<code>⎕INSTANCES</code>: Instances': system-functions/instances.md
           - '<code>⎕IO</code>: Index Origin': system-functions/io.md

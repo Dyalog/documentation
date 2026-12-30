@@ -249,7 +249,8 @@ These create, control, and manipulate component files.
 |[`⎕FSTAC`](fstac.md)   |Set Component File Access Matrix|Dyadic function|
 |[`⎕FSTIE`](fstie.md)   |Share-Tie Component File   |Dyadic function|
 |[`⎕FTIE`](ftie.md)    |Exclusive-Tie Component File|Dyadic function|
-|[`⎕FUNTIE`](funtie.md)  |Untie Component Files      |Monadic function|
+|[`⎕FUNTIE`](funtie-untie.md)|Untie Component Files      |Monadic function|
+|[`⎕FUNTIE`](funtie-flush.md)|Flush Files to Disk        |Monadic function|
 |[`⎕XT`](query-external-variable.md)   |Query External variable[†](#archaic-and-deprecated)|Monadic function|
 |[`⎕XT`](set-external-variable.md)   |Associate External variable[†](#archaic-and-deprecated)|Dyadic function|
 
