@@ -24,7 +24,7 @@ This function unties native files, which makes their tie numbers available for o
 Untying a file does not make the operating system write its updates to disk.
 
 !!! Hint "Hints and Recommendations"
-    `⎕NUNTIE ⎕NNUMS` unties all the native files that are tied. If none are tied, [`⎕NNUMS`](nnums.md) is empty, and this flushes files to disk instead.
+    `⎕NUNTIE ⎕NNUMS,0` unties all the native files that are tied. The `0` has no effect, but keeps the argument from being empty when no native files are tied, as an empty [`⎕NNUMS`](nnums.md) on its own would flush files to disk instead.
 
 ## Result
 

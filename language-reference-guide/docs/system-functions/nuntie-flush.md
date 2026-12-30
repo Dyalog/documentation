@@ -3,7 +3,7 @@ search:
   boost: 2
 ---
 
-# <span>Flush Files to Disk</span> `⎕NUNTIE ⍬`{{key}}
+# <span>Flush Files to Disk</span> `{R}←⎕NUNTIE ⍬`{{key}}
 
 This function asks the operating system to write the updates to all tied files to disk, both native files and component files. No files are untied. [`⎕FUNTIE ⍬`](funtie.md) does the same.
 
@@ -22,6 +22,10 @@ The native file functions pass each update to the operating system at once, but 
 ## Right Argument
 
 The argument is an empty vector.
+
+## Result
+
+`R` is an empty numeric vector, and is [shy](../../programming-reference-guide/introduction/results.md#shy-results).
 <!-- Hidden search keywords -->
 <div style="display: none;">
   ⎕NUNTIE NUNTIE
