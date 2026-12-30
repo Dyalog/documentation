@@ -3,62 +3,52 @@ search:
   boost: 2
 ---
 
-# <span>Native File Replace</span> `{R}←X ⎕NREPLACE Y`{{key}}
+# <span>Replace Native File Data</span> `{R}←X ⎕NREPLACE Y`{{key}}
 
-`⎕NREPLACE` is used to write data to a native file, replacing data which is already there.
-
-`X` must be a simple homogeneous APL array containing the data to be written.
-
-`Y` is a 2- or 3-element integer vector whose elements are as follows:
-
-|-----|----------|
-|`[1]`|negative tie number,|
-|`[2]`|start byte, counting from 0, at which the data is to be written; the value `¯1` causes the data to be written from the current position in the file (initially, 0).|
-|`[3]`|conversion code (optional).|
-
-See [Native File Read](nread.md) for a list of valid conversion codes.
-
-The [shy](../../programming-reference-guide/introduction/results.md#shy-results) result is the location of the internal file pointer which will be pointing to the end of the newly written data. Used, for example, in:
-```apl
-
-      ⍝ Replace sequentially from indx.
-      {⍺ ⎕NREPLACE tie ⍵}/vec,indx 
-```
-
-`8 ⎕NINFO ⊃Y` can be used to report the current position of the file pointer.
-
-## Unicode Edition
-
-Unless you specify the data type in `Y[3]`, a character array will by default be written using type 80.
-
-If the data will not fit into the specified character width (bytes) `⎕NREPLACE` will fail with a `DOMAIN ERROR`.
-
-As a consequence of these two rules, you must specify the data type (either 160 or 320) in order to write Unicode characters whose code-point is in the range 256-65535 and >65535 respectively.
+This function writes data at a given position in a tied native file, replacing the data that is already there. [`⎕NAPPEND`](nappend.md) writes data at the end of the file.
 
 <h2 class="example">Example</h2>
+
 ```apl
-
-      n←'test'⎕NTIE 0 ⍝ See "Example"
-
-      ⎕NREAD n 80 3 0
-abc
-      ⎕NREAD n 160 7
-ταβέρνα
-
-      ⎕←'εστιατόριο'⎕NREPLACE n 3
-DOMAIN ERROR
-      ⎕←'εστιατόριο'⎕NREPLACE n 3
-     ∧
-
-      ⎕←'εστιατόριο'⎕NREPLACE n 3 160
-23
-      ⎕NREAD n 80 3 0
-abc
-      ⎕NREAD n 160 10
-εστιατόριο
+      'sales.txt' ⎕NCREATE ¯1
+      'January' ⎕NAPPEND ¯1
+      'JAN' ⎕NREPLACE ¯1 0
+      ⎕NREAD ¯1 80 ¯1 0
+JANuary
 ```
 
-For compatibility with old files, you may specify that the data be converted to type 82 on output. The conversion (to `⎕AV` indices) will be determined by the local value of `⎕AVU`.
+## Left Argument
+
+`X` is the data to write, as a simple array whose items are either all characters or all numbers. The items of `,X` are written in order, each converted with the conversion code of the [right argument](#right-argument). If an item cannot be represented with the conversion code, `DOMAIN ERROR` is signalled, and nothing is written.
+
+## Right Argument
+
+`Y` is a simple integer vector of two or three items:
+
+|Item|Content|
+|----|-------|
+|`⊃Y`|The [tie number](ntie.md#right-argument) of the file|
+|`2⊃Y`|The position of the first byte to write, counting from `0`, or `¯1` for the current position of the file, which [`⎕NINFO`](ninfo.md) reports as property `8`|
+|`3⊃Y` (optional)|The [conversion code](nread.md#conversion-codes)|
+
+Data that reaches beyond the end of the file extends it. If the position is beyond the end of the file, the content of the gap is not defined.
+
+If the conversion code is omitted, characters are written with code `80`, and numbers with their internal type, which [`⎕DR`](dr.md) reports. Code `80` represents only the characters whose code points are less than `256`; code `160` or `320` writes the others. Booleans are written eight to a byte, with the last byte padded with zeros. Conversion code `82` writes each character as the byte that the [translate vector](nxlate.md) of the file maps it onto.
+
+The file must be tied with write access (see [mode](ntie.md#mode)); otherwise, `FILE ACCESS ERROR` is signalled.
+
+## Result
+
+`R` is the new current position of the file, just after the data written, and is [shy](../../programming-reference-guide/introduction/results.md#shy-results).
+
+<h3 class="example">Example</h3>
+
+```apl
+      ⎕←'UARY' ⎕NREPLACE ¯1 3
+7
+      ⎕NREAD ¯1 80 ¯1 0
+JANUARY
+```
 
 <!-- Hidden search keywords -->
 <div style="display: none;">

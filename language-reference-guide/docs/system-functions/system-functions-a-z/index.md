@@ -90,7 +90,7 @@ search:
 |[`⎕MONITOR`](../query-monitor.md)|Monitor query|Monadic function|
 |[`⎕MONITOR`](../set-monitor.md)|Monitor set    |Dyadic function|
 |[`⎕NA`](../na.md)   |Declare a DLL function                                  |Ambivalent function|
-|[`⎕NAPPEND`](../nappend.md) |Append to File                                               |Dyadic function|
+|[`⎕NAPPEND`](../nappend.md) |Append to Native File                                        |Dyadic function|
 |[`⎕NC`](../nc.md)    |Name Classification      |Monadic function|
 |[`⎕NCOPY`](../ncopy.md)   |Copy files and directories                                   |Dyadic function|
 |[`⎕NCREATE`](../ncreate.md) |Create Native File                                           |Dyadic function|
@@ -101,7 +101,7 @@ search:
 |[`⎕NGET`](../nget.md)    |Read Text File                                               |Ambivalent function|
 |[`⎕NINFO`](../ninfo.md)   |Query or set information about one or more files and/or directories|Ambivalent function|
 |[`⎕NL`](../nl.md)    |Name List                |Monadic function|
-|[`⎕NLOCK`](../nlock.md)   |Lock a region of a file                                      |Dyadic function|
+|[`⎕NLOCK`](../nlock.md)   |Lock Native File                                             |Dyadic function|
 |[`⎕NMOVE`](../nmove.md)   |Move files and directories                                   |Dyadic function|
 |[`⎕NNAMES`](../nnames.md)  |Tied Native File Names                                       |Constant|
 |[`⎕NNUMS`](../nnums.md)   |Native File Tie Numbers                                      |Constant|
@@ -109,13 +109,13 @@ search:
 |[`⎕NPUT`](../nput.md)    |Write Text File                                              |Dyadic function|
 |[`⎕NQ`](../nq.md)    |Place an event on the Queue|Ambivalent function|
 |[`⎕NR`](../nr.md)     |Nested Representation   |Monadic function|
-|[`⎕NREAD`](../nread.md)   |Read from File                                               |Monadic function|
+|[`⎕NREAD`](../nread.md)   |Read from Native File                                        |Monadic function|
 |[`⎕NRENAME`](../nrename.md) |Rename Native File                                           |Dyadic function|
-|[`⎕NREPLACE`](../nreplace.md)|Replace data on File                                         |Dyadic function|
-|[`⎕NRESIZE`](../nresize.md) |File Resize                                                  |Dyadic function|
+|[`⎕NREPLACE`](../nreplace.md)|Replace Native File Data                                     |Dyadic function|
+|[`⎕NRESIZE`](../nresize.md) |Resize Native File                                           |Dyadic function|
 |[`⎕NS`](../ns.md)       |Namespace      |Ambivalent function|
 |[`⎕NSI`](../nsi.md)   |Namespace Indicator      |Constant|
-|[`⎕NSIZE`](../nsize.md)   |File Size                                                    |Monadic function|
+|[`⎕NSIZE`](../nsize.md)   |Native File Size                                             |Monadic function|
 |[`⎕NTIE`](../ntie.md)    |Tie Native File                                              |Dyadic function|
 |[`⎕NULL`](../null.md)|Null Item                       |Variable|
 |[`⎕NUNTIE`](../nuntie-untie.md)|Untie Native Files                                           |Monadic function|

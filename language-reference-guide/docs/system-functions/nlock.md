@@ -3,72 +3,93 @@ search:
   boost: 2
 ---
 
-# <span>Native File Lock</span> `{R}←X ⎕NLOCK Y`{{key}}
+# <span>Lock Native File</span> `{R}←X ⎕NLOCK Y`{{key}}
 
-This function assists the controlled update of shared native files by locking a range of bytes.
+This function locks or unlocks a region of a tied native file, which lets processes that share the file coordinate their updates.
 
-Locking enables controlled update of native files by co-operating users. A process requesting a lock on a region of a file will be *blocked* until that region becomes available. A *write-lock* is exclusive, whereas a *read-lock* is shared. In other words, any byte in a file may be in one of only three states:
+A write lock is exclusive and a read lock is shared: each byte of a file is unlocked, write-locked by one process, or read-locked by any number of processes. A request for a lock that conflicts with a lock that another process holds waits until the region is available.
 
-- Unlocked
-- Write-locked by exactly one process.
-- Read-locked by any number of processes.
+<h2 class="example">Example</h2>
 
-`Y` must be a simple integer scalar or vector containing 1, 2 or 3 items namely:
-
-1. Tie number
-2. Offset (from 0) of first byte of region. Defaults to 0
-3. Number of bytes to lock. Defaults to maximum possible file size
-
-`X` must be a simple integer scalar or vector containing 1 or 2 items, namely:
-
-1. Type: 0: Unlock, 1:Read lock, 2:Write lock.
-2. Timeout: Number of seconds to wait for lock before generating a `TIMEOUT` error. Defaults to indefinite wait.
-
-The [shy](../../programming-reference-guide/introduction/results.md#shy-results) result `R` is `Y`. To unlock the file, this value should subsequently be supplied in the right argument to `0 ⎕NLOCK`.
-
-<h2 class="example">Examples</h2>
 ```apl
-    2 ⎕NLOCK ¯1        ⍝ write-lock whole file
-    0 ⎕NLOCK ¯1        ⍝ unlock whole file.
-    1 ⎕NLOCK ¯1        ⍝ read (share) lock whole file.
-    2 ⎕NLOCK¨⎕NNUMS    ⍝ write-lock all files.
-    0 ⎕NLOCK¨⎕NNUMS    ⍝ unlock all files.
- 
-    1 ⎕NLOCK ¯1 12 1   ⍝ read-lock byte 12.
-    1 ⎕NLOCK ¯1 0 10   ⍝ read-lock first 10 bytes.
-    2 ⎕NLOCK ¯1 20     ⍝ write-lock from byte 20 onwards.
-    2 ⎕NLOCK ¯1 10 2   ⍝ write-lock 2 bytes from byte 10
-    0 ⎕NLOCK ¯1 12 1   ⍝ remove lock from byte 12.
+      'sales.txt' ⎕NCREATE ¯1
+      'January' ⎕NAPPEND ¯1
+      2 ⎕NLOCK ¯1
+      'JAN' ⎕NREPLACE ¯1 0
+      0 ⎕NLOCK ¯1
 ```
 
-To lock the region immediately beyond the end of the file prior extending it:
+## Left Argument
+
+`X` is a simple integer scalar or vector:
+
+|Item|Content|
+|----|-------|
+|`⊃X`|The type of request|
+|`2⊃X` (optional)|The timeout, in whole seconds; the default is to wait indefinitely|
+
+|Type|Request|
+|----|-------|
+|`0`|Unlock the region|
+|`1`|Read-lock (share) the region|
+|`2`|Write-lock (exclusive) the region|
+
+If a lock cannot be acquired within the timeout, the request is abandoned and [`TIMEOUT`](../../programming-reference-guide/error-messages/timeout.md) is signalled. A timeout of `0` signals `TIMEOUT` at once if the region is not available.
+
+<h3 class="example">Example</h3>
+
 ```apl
-   ⎕←region←2 ⎕NLOCK ¯1, ⎕NSIZE ¯1 ⍝ write-lock from EOF.
-¯1 1000   
-   ... ⎕NAPPEND ¯1                 ⍝ append bytes to file
-   ... ⎕NAPPEND ¯1                 ⍝ append bytes to file
- 
-   0 ⎕NLOCK region                 ⍝ release lock.
+      2 10 ⎕NLOCK ¯1        ⍝ write-lock, waiting at most 10 seconds
+      1 ⎕NLOCK ¯1           ⍝ read-lock
 ```
 
-The left argument may have a second optional item that specifies a *timeout* value. If a lock has not been acquired within this number of seconds, the acquisition is abandoned and a `TIMEOUT` error reported.
+!!! Hint "Hints and Recommendations"
+    `TIMEOUT` is error number `1006`. A trap for error number `0` does not catch it.
+
+## Right Argument
+
+`Y` is a simple integer scalar or vector:
+
+|Item|Content|
+|----|-------|
+|`⊃Y`|The [tie number](ntie.md#right-argument) of the file|
+|`2⊃Y` (optional)|The position of the first byte of the region, counting from `0`; the default is `0`|
+|`3⊃Y` (optional)|The number of bytes in the region; the default is the largest possible size of a file|
+
+A region can extend beyond the end of the file, which lets a process lock the bytes that it is about to append.
+
+<h3 class="example">Example</h3>
+
 ```apl
-    2 10 ⎕NLOCK ¯1      ⍝ wait up to 10 seconds for lock.
+      0 ⎕NLOCK ¯1
+      2 ⎕NLOCK ¯1 2 3       ⍝ write-lock bytes 2, 3, and 4
+      0 ⎕NLOCK ¯1 2 3
 ```
 
-## Notes
+## Result
 
-- There is no *per-byte* cost associated with region locking. It takes the same time to lock/unlock a region, irrespective of that region's size.
-- Different file servers implement locks in slightly different ways. For example on some systems, locks are *advisory*. This means that a write lock on a region precludes other locks intersecting that region, but doesn't stop reads or writes across the region. On the other hand, *mandatory* locks block both other locks *and* read/write operations. `⎕NLOCK` will just pass the server's functionality along to the APL programmer without trying to standardise it across different systems.
-- All locks on a file will be removed by `⎕NUNTIE`.
-- Blocked locking requests can be freed by a strong interrupt. Under Windows, this operation is performed from the Dyalog APL pop-up menu in the system tray.
+`R` is `Y`, and is [shy](../../programming-reference-guide/introduction/results.md#shy-results). It can be the right argument of a later `0 ⎕NLOCK` that unlocks the region.
 
-### Errors
+<h3 class="example">Example</h3>
 
-- In this release, an attempt to unlock a region that contains bytes that have not been locked results in a `DOMAIN ERROR`.
-- A `LIMIT ERROR` results if the operating system lock daemon has insufficient resources to honour the locking request.
-- Some systems support only write locks. In this case an attempt to set a read lock will generate a `DOMAIN ERROR`, and it may be appropriate for the APL programmer to trap the error and apply a write lock.
-- No attempt will be made to detect deadlock. Some servers do this and if such a condition is detected, a `DEADLOCK` error (1008) will be reported.
+```apl
+      ⎕←region←2 ⎕NLOCK ¯1,⎕NSIZE ¯1
+¯1 7
+      'February' ⎕NAPPEND ¯1
+      0 ⎕NLOCK region
+```
+
+## Locks and Files
+
+Locking or unlocking a region takes the same time whatever its size. [`⎕NUNTIE`](nuntie-untie.md) removes all the locks on a file.
+
+`⎕NLOCK` passes on the locking of the file system without standardising it, and file servers implement locks in different ways. If the operating system has insufficient resources for a lock, `LIMIT ERROR` is signalled. A strong interrupt frees a request that is waiting for a lock.
+
+!!! unix "Dyalog on Unix"
+    Locks are advisory: a lock stops other processes from acquiring conflicting locks, but not from reading or writing the region. A read lock needs a tie with read access and a write lock needs a tie with write access (see [mode](ntie.md#mode)); otherwise, `DOMAIN ERROR` is signalled. Unlocking bytes that are not locked has no effect. If the operating system detects that a request would cause a deadlock, `DOMAIN ERROR` is signalled.
+
+!!! windows "Dyalog on Microsoft Windows"
+    Locks are mandatory: a lock also stops other processes from reading or writing the region. Unlocking a region that contains bytes that are not locked signals `DOMAIN ERROR`. To free a waiting request, choose **Strong Interrupt** from the Dyalog icon in the notification area.
 
 <!-- Hidden search keywords -->
 <div style="display: none;">

@@ -3,46 +3,72 @@ search:
   boost: 2
 ---
 
-# <span>Native File Append</span> `{R}←X ⎕NAPPEND Y`{{key}}
+# <span>Append to Native File</span> `{R}←X ⎕NAPPEND Y`{{key}}
 
-This function appends the ravel of its left argument `X` to the end of the designated native file.  `X` must be a simple homogeneous APL array.  `Y` is a 1- or 2-element integer vector.  `Y[1]` is a negative integer that specifies the tie number of a native file.  The optional second element `Y[2]` specifies the data type to which the array `X` is to be converted before it is written to the file.
-
-The [shy](../../programming-reference-guide/introduction/results.md#shy-results) result is the location of the internal file pointer which will be pointing to the end of the newly written data.
-
-`8 ⎕NINFO ⊃Y` can be used to report the current position of the file pointer.
-
-## Unicode Edition
-
-Unless you specify the data type in `Y[2`], a character array will by default be written using type 80.
-
-If the data will not fit into the specified character width (bytes) `⎕NAPPEND` will fail with a `DOMAIN ERROR`.
-
-As a consequence of these two rules, you must specify the data type (either 160 or 320) in order to write Unicode characters whose code-point are in the range 256-65535 and >65535 respectively.
+This function writes data at the end of a tied native file. [`⎕NREPLACE`](nreplace.md) writes data at a given position.
 
 <h2 class="example">Example</h2>
+
 ```apl
+      'sales.txt' ⎕NCREATE ¯1
+      'January' ⎕NAPPEND ¯1
+      ⎕NREAD ¯1 80 ¯1 0
+January
+```
 
-			
-      n←'test'⎕NCREATE 0
-      'abc' ⎕NAPPEND n
+## Left Argument
 
-      'ταβέρνα'⎕NAPPEND n
-DOMAIN ERROR
-      'ταβέρνα'⎕NAPPEND n
-     ∧
+`X` is the data to write, as a simple array whose items are either all characters or all numbers. The items of `,X` are written in order, each converted with the conversion code of the [right argument](#right-argument). If an item cannot be represented with the conversion code, `DOMAIN ERROR` is signalled, and nothing is written.
 
-      'ταβέρνα'⎕NAPPEND n 160
+<h3 class="example">Example</h3>
 
-      ⎕NREAD n 80 3 0
-abc
-      ⎕NREAD n 160 7
+```apl
+      'ταβέρνα' ⎕NAPPEND ¯1
+DOMAIN ERROR: Left argument array could not be converted to the requested type
+      'ταβέρνα'⎕NAPPEND ¯1
+               ∧
+      'ταβέρνα' ⎕NAPPEND ¯1 160
+      ⎕NREAD ¯1 160 7 7
 ταβέρνα
 ```
 
-To write 2 or more lines, you must insert appropriate end-of-line codes.
+!!! Hint "Hints and Recommendations"
+    [`⎕NPUT`](nput.md) writes text files more simply, including line endings and character encodings.
+
+## Right Argument
+
+`Y` is a simple integer scalar or vector:
+
+|Item|Content|
+|----|-------|
+|`⊃Y`|The [tie number](ntie.md#right-argument) of the file|
+|`2⊃Y` (optional)|The [conversion code](nread.md#conversion-codes)|
+
+If the conversion code is omitted, characters are written with code `80`, and numbers with their internal type, which [`⎕DR`](dr.md) reports. Code `80` represents only the characters whose code points are less than `256`; code `160` or `320` writes the others. Booleans are written eight to a byte, with the last byte padded with zeros. Conversion code `82` writes each character as the byte that the [translate vector](nxlate.md) of the file maps it onto.
+
+The file must be tied with write access (see [mode](ntie.md#mode)); otherwise, `FILE ACCESS ERROR` is signalled.
+
+<h3 class="example">Example</h3>
+
 ```apl
-      ('hello',(⎕UCS 13 10),'world')⎕NAPPEND ¯1 ⍝ Windows
-      ('hello',(⎕UCS 10),'world')⎕NAPPEND ¯1    ⍝ Other
+      'numbers.bin' ⎕NCREATE ¯2
+      1 2 3 ⎕NAPPEND ¯2
+      1000 ⎕NAPPEND ¯2
+      ⎕NSIZE ¯2
+5
+      ⎕NREAD ¯2 83 ¯1 0
+1 2 3 ¯24 3
+```
+
+## Result
+
+`R` is the new current position of the file, just after the data written, and is [shy](../../programming-reference-guide/introduction/results.md#shy-results).
+
+<h3 class="example">Example</h3>
+
+```apl
+      ⎕←'February' ⎕NAPPEND ¯1
+29
 ```
 
 <!-- Hidden search keywords -->

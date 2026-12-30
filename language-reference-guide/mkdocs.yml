@@ -375,7 +375,7 @@ nav:
           - '<code>⎕MONITOR</code>: Set Monitor': system-functions/set-monitor.md
           - '<code>⎕MONITOR</code>: Query Monitor': system-functions/query-monitor.md
           - '<code>⎕NA</code>: Name Association': system-functions/na.md
-          - '<code>⎕NAPPEND</code>: Native File Append': system-functions/nappend.md
+          - '<code>⎕NAPPEND</code>: Append to Native File': system-functions/nappend.md
           - '<code>⎕NC</code>: Name Classification': system-functions/nc.md
           - '<code>⎕NCOPY</code>: Native File Copy': system-functions/ncopy.md
           - '<code>⎕NCREATE</code>: Create Native File': system-functions/ncreate.md
@@ -386,7 +386,7 @@ nav:
           - '<code>⎕NGET</code>: Read Text File': system-functions/nget.md
           - '<code>⎕NINFO</code>: Native File Information': system-functions/ninfo.md
           - '<code>⎕NL</code>: Name List': system-functions/nl.md
-          - '<code>⎕NLOCK</code>: Native File Lock': system-functions/nlock.md
+          - '<code>⎕NLOCK</code>: Lock Native File': system-functions/nlock.md
           - '<code>⎕NMOVE</code>: Native File Move': system-functions/nmove.md
           - '<code>⎕NNAMES</code>: Tied Native File Names': system-functions/nnames.md
           - '<code>⎕NNUMS</code>: Native File Tie Numbers': system-functions/nnums.md
@@ -394,10 +394,10 @@ nav:
           - '<code>⎕NPUT</code>: Write Text File': system-functions/nput.md
           - '<code>⎕NQ</code>: Enqueue Event': system-functions/nq.md
           - '<code>⎕NR</code>: Nested Representation': system-functions/nr.md
-          - '<code>⎕NREAD</code>: Native File Read': system-functions/nread.md
+          - '<code>⎕NREAD</code>: Read from Native File': system-functions/nread.md
           - '<code>⎕NRENAME</code>: Rename Native File': system-functions/nrename.md
-          - '<code>⎕NREPLACE</code>: Native File Replace': system-functions/nreplace.md
-          - '<code>⎕NRESIZE</code>: Native File Resize': system-functions/nresize.md
+          - '<code>⎕NREPLACE</code>: Replace Native File Data': system-functions/nreplace.md
+          - '<code>⎕NRESIZE</code>: Resize Native File': system-functions/nresize.md
           - '<code>⎕NS</code>: Namespace': system-functions/ns.md
           - '<code>⎕NSI</code>: Namespace Indicator': system-functions/nsi.md
           - '<code>⎕NSIZE</code>: Native File Size': system-functions/nsize.md
