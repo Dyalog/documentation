@@ -37,7 +37,7 @@ If a file is tied with the name `X`, `⎕NTIE` re-ties it instead of tying it ag
 |Element|Content|
 |-------|-------|
 |`⊃Y`|The tie number, from `¯1` to `¯2147483648`, or `0`|
-|`2⊃Y` (optional)|The [mode](#mode)|
+|`Y[2]` (optional)|The [mode](#mode)|
 
 If `⊃Y` is `0`, the system allocates the available tie number closest to zero. Otherwise, `⊃Y` must not be the tie number of another tied file, or `FILE TIE ERROR` is signalled.
 
@@ -62,7 +62,7 @@ The second code is the access that the tie allows later ties of the file to have
 
 If the mode has no second code, later ties are allowed no access, as with `16`. A mode that is not such a sum signals `DOMAIN ERROR`.
 
-If `2⊃Y` is omitted, the file is tied with mode `66` (read and write, allowing later ties to read and write) if that is possible, and otherwise with mode `64` (read only, allowing later ties to read and write).
+If `Y[2]` is omitted, the file is tied with mode `66` (read and write, allowing later ties to read and write) if that is possible, and otherwise with mode `64` (read only, allowing later ties to read and write).
 
 If the file cannot be tied with the mode, for example because the user does not have write permission for it, or because another tie does not allow the access, `FILE ACCESS ERROR` is signalled. Reading from or writing to a file without the access to do so also signals `FILE ACCESS ERROR`.
 
