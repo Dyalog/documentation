@@ -26,7 +26,7 @@ A write lock is exclusive and a read lock is shared: each byte of a file is unlo
 |Item|Content|
 |----|-------|
 |`⊃X`|The type of request|
-|`2⊃X` (optional)|The timeout, in whole seconds; the default is to wait indefinitely|
+|`X[2]` (optional)|The timeout, in whole seconds; the default is to wait indefinitely|
 
 |Type|Request|
 |----|-------|
@@ -53,8 +53,8 @@ If a lock cannot be acquired within the timeout, the request is abandoned and [`
 |Item|Content|
 |----|-------|
 |`⊃Y`|The [tie number](ntie.md#right-argument) of the file|
-|`2⊃Y` (optional)|The position of the first byte of the region, counting from `0`; the default is `0`|
-|`3⊃Y` (optional)|The number of bytes in the region; the default is the largest possible size of a file|
+|`Y[2]` (optional)|The position of the first byte of the region, counting from `0`; the default is `0`|
+|`Y[3]` (optional)|The number of bytes in the region; the default is the largest possible size of a file|
 
 A region can extend beyond the end of the file, which lets a process lock the bytes that it is about to append.
 

@@ -42,7 +42,7 @@ DOMAIN ERROR: Left argument array could not be converted to the requested type
 |Item|Content|
 |----|-------|
 |`⊃Y`|The [tie number](ntie.md#right-argument) of the file|
-|`2⊃Y` (optional)|The [conversion code](nread.md#conversion-codes)|
+|`Y[2]` (optional)|The [conversion code](nread.md#conversion-codes)|
 
 If the conversion code is omitted, characters are written with code `80`, and numbers with their internal type, which [`⎕DR`](dr.md) reports. Code `80` represents only the characters whose code points are less than `256`; code `160` or `320` writes the others. Booleans are written eight to a byte, with the last byte padded with zeros. Conversion code `82` writes each character as the byte that the [translate vector](nxlate.md) of the file maps it onto.
 

@@ -27,9 +27,9 @@ JANuary
 
 |Item|Content|
 |----|-------|
-|`⊃Y`|The [tie number](ntie.md#right-argument) of the file|
-|`2⊃Y`|The position of the first byte to write, counting from `0`, or `¯1` for the current position of the file, which [`⎕NINFO`](ninfo.md) reports as property `8`|
-|`3⊃Y` (optional)|The [conversion code](nread.md#conversion-codes)|
+|`Y[1]`|The [tie number](ntie.md#right-argument) of the file|
+|`Y[2]`|The position of the first byte to write, counting from `0`, or `¯1` for the current position of the file, which [`⎕NINFO`](ninfo.md) reports as property `8`|
+|`Y[3]` (optional)|The [conversion code](nread.md#conversion-codes)|
 
 Data that reaches beyond the end of the file extends it. If the position is beyond the end of the file, the content of the gap is not defined.
 
