@@ -89,7 +89,7 @@ Locking or unlocking a region takes the same time whatever its size. [`⎕NUNTIE
     Locks are advisory: a lock stops other processes from acquiring conflicting locks, but not from reading or writing the region. A read lock needs a tie with read access and a write lock needs a tie with write access (see [mode](ntie.md#mode)); otherwise, `DOMAIN ERROR` is signalled. Unlocking bytes that are not locked has no effect. If the operating system detects that a request would cause a deadlock, `DOMAIN ERROR` is signalled.
 
 !!! windows "Dyalog on Microsoft Windows"
-    Locks are mandatory: other processes cannot write to a locked region, or read from a write-locked one. Unlocking a region that contains bytes that are not locked signals `DOMAIN ERROR`.
+    Locks are mandatory: other processes cannot write to a locked region, or read from a write-locked one, and an attempt to do so signals `FILE ACCESS ERROR`. Either type of lock works with a tie of any access. Unlocking a region that contains bytes that are not locked signals `DOMAIN ERROR`.
 
 <!-- Hidden search keywords -->
 <div style="display: none;">
