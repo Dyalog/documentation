@@ -5,7 +5,7 @@ search:
 
 # <span>Native File Size</span> `R←⎕NSIZE Y`{{key}}
 
-This function reports the size of a tied native file. [`⎕NINFO`](ninfo.md) also reports the sizes of files that are not tied.
+This function reports the size of a tied native file, and [`⎕NRESIZE`](nresize.md) changes it. [`⎕NINFO`](ninfo.md) also reports the sizes of files that are not tied.
 
 <h2 class="example">Example</h2>
 

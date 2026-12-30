@@ -44,7 +44,7 @@ If a lock cannot be acquired within the timeout, the request is abandoned and [`
 ```
 
 !!! Hint "Hints and Recommendations"
-    A request without a timeout can wait indefinitely, and an interrupt does not free it. Give a timeout, and trap `TIMEOUT` with its error number, `1006`; a trap for error number `0` does not catch it.
+    A request without a timeout can wait indefinitely, and an interrupt does not free it. Give a timeout, and trap `TIMEOUT` with its error number, `1006`. A trap for error number `0` (any error from `1` to `999`) does not catch it, but one for `1000` (any error from `1001` to `1008`) does.
 
 ## Right Argument
 

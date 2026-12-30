@@ -5,7 +5,7 @@ search:
 
 # <span>Resize Native File</span> `{R}←X ⎕NRESIZE Y`{{key}}
 
-This function changes the size of a tied native file.
+This function changes the size of a tied native file, which [`⎕NSIZE`](nsize.md) reports.
 
 <h2 class="example">Example</h2>
 
