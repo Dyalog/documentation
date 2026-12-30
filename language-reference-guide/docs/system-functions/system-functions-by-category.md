@@ -260,27 +260,28 @@ These create and manipulate files of any type as well as directories.
 |Name       |Description                                                  |Form|
 |-----------|-------------------------------------------------------------|----|
 |[`⎕MKDIR`](mkdir.md)   |Create Directory                                           |Ambivalent function|
-|[`⎕NAPPEND`](nappend.md) |Append to File                                               |Dyadic function|
+|[`⎕NAPPEND`](nappend.md) |Append to Native File                                        |Dyadic function|
 |[`⎕NCOPY`](ncopy.md)   |Copy files and directories                                   |Dyadic function|
-|[`⎕NCREATE`](ncreate.md) |Create a File                                                |Dyadic function|
+|[`⎕NCREATE`](ncreate.md) |Create Native File                                           |Dyadic function|
 |[`⎕NDELETE`](ndelete.md) |Delete a File or Directory                                   |Ambivalent function|
-|[`⎕NERASE`](nerase.md)  |Erase a File                                                 |Dyadic function|
+|[`⎕NERASE`](nerase.md)  |Erase Native File                                            |Dyadic function|
 |[`⎕NEXISTS`](nexists.md) |Discover whether or not a file or directory exists           |Monadic function|
 |[`⎕NGET`](nget.md)    |Read Text File                                               |Ambivalent function|
 |[`⎕NINFO`](ninfo.md)   |Query or set information about one or more files and/or directories|Ambivalent function|
-|[`⎕NLOCK`](nlock.md)   |Lock a region of a file                                      |Dyadic function|
+|[`⎕NLOCK`](nlock.md)   |Lock Native File                                             |Dyadic function|
 |[`⎕NMOVE`](nmove.md)   |Move files and directories                                   |Dyadic function|
-|[`⎕NNAMES`](nnames.md)  |Names of tied Files                                          |Constant|
-|[`⎕NNUMS`](nnums.md)   |Tie Numbers of tied Files                                    |Constant|
+|[`⎕NNAMES`](nnames.md)  |Tied Native File Names                                       |Constant|
+|[`⎕NNUMS`](nnums.md)   |Native File Tie Numbers                                      |Constant|
 |[`⎕NPARTS`](nparts.md)  |Split a file name into its constituent parts.                |Ambivalent function|
 |[`⎕NPUT`](nput.md)    |Write Text File                                              |Dyadic function|
-|[`⎕NREAD`](nread.md)   |Read from File                                               |Monadic function|
-|[`⎕NRENAME`](nrename.md) |Rename a File                                                |Dyadic function|
-|[`⎕NREPLACE`](nreplace.md)|Replace data on File                                         |Dyadic function|
-|[`⎕NRESIZE`](nresize.md) |File Resize                                                  |Dyadic function|
-|[`⎕NSIZE`](nsize.md)   |File Size                                                    |Monadic function|
-|[`⎕NTIE`](ntie.md)    |Tie a File exclusively                                       |Dyadic function|
-|[`⎕NUNTIE`](nuntie.md)  |Untie Files                                                  |Monadic function|
+|[`⎕NREAD`](nread.md)   |Read from Native File                                        |Monadic function|
+|[`⎕NRENAME`](nrename.md) |Rename Native File                                           |Dyadic function|
+|[`⎕NREPLACE`](nreplace.md)|Replace Native File Data                                     |Dyadic function|
+|[`⎕NRESIZE`](nresize.md) |Resize Native File                                           |Dyadic function|
+|[`⎕NSIZE`](nsize.md)   |Native File Size                                             |Monadic function|
+|[`⎕NTIE`](ntie.md)    |Tie Native File                                              |Dyadic function|
+|[`⎕NUNTIE`](nuntie-untie.md)|Untie Native Files                                           |Monadic function|
+|[`⎕NUNTIE`](nuntie-flush.md)|Flush Files to Disk                                          |Monadic function|
 
 ## Threads
 

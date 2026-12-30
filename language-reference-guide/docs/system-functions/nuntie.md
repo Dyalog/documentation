@@ -1,15 +1,22 @@
 ---
 search:
-  boost: 2
+  exclude: true
 ---
 
-# <span>Native File Untie</span> `{R}←⎕NUNTIE Y`{{key}}
+# <span>Untie/Flush Native Files</span> `⎕NUNTIE`
 
-This closes one or more native files.  `Y` is a scalar or vector of negative integer tie numbers.  The files associated with elements of `Y` are closed.  Native file untie with a zero length argument (`⎕NUNTIE ⍬`) flushes all file buffers to disk - see [File Untie](funtie.md) for more explanation.
+## Untie Native Files
 
-The [shy](../../programming-reference-guide/introduction/results.md#shy-results) result of `⎕NUNTIE` is a vector of tie numbers of the files **actually untied**.
+[`⎕NUNTIE Y`](nuntie-untie.md), where `Y` is a scalar or non-empty vector of tie numbers, unties native files:
 
-<!-- Hidden search keywords -->
-<div style="display: none;">
-  ⎕NUNTIE NUNTIE
-</div>
+```apl
+      ⎕NUNTIE ¯1
+```
+
+## Flush Files to Disk
+
+[`⎕NUNTIE ⍬`](nuntie-flush.md) asks the operating system to write the updates to all tied files to disk:
+
+```apl
+      ⎕NUNTIE ⍬
+```
