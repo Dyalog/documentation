@@ -18,9 +18,12 @@ sales2026.txt
 
 ## Left Argument
 
-`X` is the new name of the file, as a character scalar or vector. The name follows the conventions of the operating system, and can be a relative or absolute path, including one in another directory on the same file system. The directory must [exist](nexists.md).
+`X` is the new name of the file, as a character scalar or vector. The name follows the conventions of the operating system, and can be a relative or absolute path, including one in another directory. The directory must [exist](nexists.md).
 
-If a file is tied with the new name, `DOMAIN ERROR` is signalled. If the file cannot be renamed, for example because a file or directory with the new name exists, or the new name is on another file system, `FILE NAME ERROR` is signalled and the file keeps its name.
+If a file is tied with the new name, `DOMAIN ERROR` is signalled. If the file cannot be renamed, for example because a file or directory with the new name exists, `FILE NAME ERROR` is signalled and the file keeps its name.
+
+!!! unix "Dyalog on Unix"
+    The new name must be on the same file system as the file. A new name on another file system signals `FILE NAME ERROR`.
 
 <h3 class="example">Example</h3>
 
