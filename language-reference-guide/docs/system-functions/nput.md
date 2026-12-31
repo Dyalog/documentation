@@ -16,11 +16,11 @@ This function writes character data to a text file, in a given encoding and with
 
 ## Left Argument
 
-`X` is the content to write, or a vector of one to three items:
+`X` is the content to write, on its own or as the first of up to three items:
 
 |Item|Content|
 |----|-------|
-|`1⊃X`|The content to write|
+|`⊃⊆X`|The content to write|
 |`2⊃X` (optional)|The [file encoding](#file-encodings), or `''` for the default, which is `'UTF-8-NOBOM'`|
 |`3⊃X` (optional)|The line separator, or `⍬` for the default, which is `13 10` under Microsoft Windows and `10` on other platforms|
 
@@ -28,9 +28,19 @@ The content is one of these arrays:
 
 - a simple character vector or scalar, whose line separators are treated as the [`NEOL`](#variant-option-neol) variant option specifies
 - a vector of character vectors, each of which is a line
-- a character matrix, each row of which is a line, with its trailing blanks removed
+- a character matrix, each row of which is a line
 
 Any other content signals `DOMAIN ERROR`.
+
+`⎕NPUT` removes the trailing blanks from each row of a matrix: columns at the right that are blank in every row are not written, and a row of blanks is written as an empty line. A simple vector and the items of a vector of lines keep their trailing blanks.
+
+<h3 class="example">Example</h3>
+
+```apl
+      (3 6⍴'Jan   Feb         ') ⎕NPUT 'short.txt'
+      ≢¨⊃⎕NGET 'short.txt' 1
+3 3 0
+```
 
 When `X` is a vector of character vectors, its items are the content, the file encoding, and the line separator, not lines. To write a vector of lines, enclose it.
 
@@ -46,8 +56,9 @@ DOMAIN ERROR: Invalid file encoding type
 
 The line separator is one of the [newline characters](nget.md#Line_Separators): `13`, `10`, `13 10`, or `133`. Any other value signals `DOMAIN ERROR`. `⎕NPUT` writes the line separator at the end of each line of a vector of lines or a matrix, and at the end of a simple vector that does not already end with a line separator, so that a file that is not empty ends with a line separator, as each line of a POSIX text file does. The [`NEOL`](#variant-option-neol) variant option can omit it from the end of a simple vector.
 
-!!! Hint "Hints and Recommendations"
-    The result of [`⎕NGET`](nget.md) is a suitable left argument for `⎕NPUT`. Changing its content and writing it back keeps the encoding and the line separator of the file.
+An item of a vector of lines, or a row of a matrix, can itself contain line separators. `NEOL` specifies whether they are replaced, and `⎕NPUT` still writes the line separator at the end of the item; an item that ends with a line separator is therefore followed by an empty line.
+
+The result of [`⎕NGET`](nget.md) is a suitable left argument for `⎕NPUT`. Changing its content and writing it back keeps the encoding and the line separator of the file.
 
 <h3 class="example">Example</h3>
 
@@ -60,14 +71,17 @@ The line separator is one of the [newline characters](nget.md#Line_Separators): 
   January  February   UTF-16LE-BOM  13 10 
 ```
 
+!!! Warning "Warning"
+    Writing the result of `⎕NGET` back with `⎕NPUT` does not always reproduce the file. Every line separator is written as the first newline character of the file, so a file that mixes line separators (for example, carriage return and line feed in some lines and line feed alone in others) is written with one kind only, and so are vertical tabs, form feeds, and the Unicode line and paragraph separators. A file that does not end with a line separator gains one, and a matrix loses the trailing blanks of its rows.
+
 ## Right Argument
 
-`Y` is the name of the file, as a character vector, or a vector of two items:
+`Y` is the name of the file as a character vector, on its own or as the first of two items:
 
 |Item|Content|
 |----|-------|
-|`1⊃Y`|The name of the file|
-|`2⊃Y`|What `⎕NPUT` does if the file exists|
+|`⊃⊆Y`|The name of the file|
+|`2⊃Y` (optional)|What `⎕NPUT` does if the file exists|
 
 If the file does not exist, `⎕NPUT` creates it. If the file exists, `2⊃Y` specifies what happens:
 
@@ -123,20 +137,19 @@ With `NEOL` set to `1`, a carriage return followed by a line feed is written as 
 <h4 class="example">Example</h4>
 
 ```apl
-      CR LF←⎕UCS 13 10
+      (CR LF)←⎕UCS 13 10
       text←'a',LF,'b',CR,'c',CR,LF,'d'
-      Bytes←{t←⍵ ⎕NTIE 0 ⋄ b←⎕NREAD t 83 ¯1 0 ⋄ b⊣⎕NUNTIE t}
       (text 'UTF-8' (13 10)) ⎕NPUT 'neol.txt'
-      Bytes 'neol.txt'
+      83 ¯1 ⎕MAP 'neol.txt'
 97 13 10 98 13 99 13 10 100 13 10
       (text 'UTF-8' (13 10))(⎕NPUT⍠'NEOL' 0)'neol.txt' 1
-      Bytes 'neol.txt'
+      83 ¯1 ⎕MAP 'neol.txt'
 97 10 98 13 99 13 10 100 13 10
       (text 'UTF-8' (13 10))(⎕NPUT⍠'NEOL' 2)'neol.txt' 1
-      Bytes 'neol.txt'
+      83 ¯1 ⎕MAP 'neol.txt'
 97 13 10 98 13 10 99 13 10 100 13 10
       (text 'UTF-8' (13 10))(⎕NPUT⍠'NEOL' ¯1)'neol.txt' 1
-      Bytes 'neol.txt'
+      83 ¯1 ⎕MAP 'neol.txt'
 97 10 98 13 99 13 10 100
 ```
 

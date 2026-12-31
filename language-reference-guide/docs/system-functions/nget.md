@@ -17,12 +17,12 @@ This function reads a text file, and reports the encoding and the line separator
 
 ## Right Argument
 
-`Y` is the name of the file, as a character vector, or a vector of two items:
+`Y` is the name of the file as a character vector, on its own or as the first of two items:
 
 |Item|Content|
 |----|-------|
-|`1⊃Y`|The name of the file|
-|`2⊃Y`|The form of the content in the [result](#result)|
+|`⊃⊆Y`|The name of the file|
+|`2⊃Y` (optional)|The form of the content in the [result](#result)|
 
 The form of the content is one of these values:
 
@@ -31,6 +31,8 @@ The form of the content is one of these values:
 |`0`<br><small>(default)</small>|A simple character vector, with a line feed at the end of each line|
 |`1`|A vector of character vectors, one for each line, without line separators|
 |`2`|A character matrix, one row for each line, without line separators, padded with blanks|
+
+Lines keep their trailing blanks. A matrix has as many columns as the longest line has characters, trailing blanks included, and shorter lines are padded with blanks.
 
 If the file does not exist, `FILE NAME ERROR` is signalled.
 
@@ -70,6 +72,9 @@ TRANSLATION ERROR: Unable to decode the file
 |`3⊃R`|The first of the [newline characters](#line-separators) in the file, as a numeric vector, or `⍬` if the file has none|
 
 `R` is a suitable left argument for [`⎕NPUT`](nput.md), which writes text in the encoding and with the line separator that `R` specifies.
+
+!!! Warning "Warning"
+    Writing the result of `⎕NGET` back with `⎕NPUT` does not always reproduce the file. Every line separator is written as `3⊃R`, so a file that mixes line separators (for example, carriage return and line feed in some lines and line feed alone in others) is written with one kind only, and so are vertical tabs, form feeds, and the Unicode line and paragraph separators. A file that does not end with a line separator gains one, and a matrix loses the trailing blanks of its rows.
 
 <h3 class="example">Example</h3>
 
