@@ -37,7 +37,9 @@ Any other content signals `DOMAIN ERROR`.
 <h3 class="example">Example</h3>
 
 ```apl
-      (3 6⍴'Jan   Feb         ') ⎕NPUT 'short.txt'
+      ['Jan   '
+       'Feb   '
+       '      '] ⎕NPUT 'short.txt'
       ≢¨⊃⎕NGET 'short.txt' 1
 3 3 0
 ```
@@ -54,7 +56,7 @@ DOMAIN ERROR: Invalid file encoding type
       (⊂'January' 'February') ⎕NPUT 'two.txt'
 ```
 
-The line separator is one of the [newline characters](nget.md#Line_Separators): `13`, `10`, `13 10`, or `133`. Any other value signals `DOMAIN ERROR`. `⎕NPUT` writes the line separator at the end of each line of a vector of lines or a matrix, and at the end of a simple vector that does not already end with a line separator, so that a file that is not empty ends with a line separator, as each line of a POSIX text file does. The [`NEOL`](#variant-option-neol) variant option can omit it from the end of a simple vector.
+The line separator is one of the [newline characters](nget.md#Line_Separators): `13`, `10`, `13 10`, or `133`. Any other value signals `DOMAIN ERROR`. `⎕NPUT` writes the line separator at the end of each line of a vector of lines or a matrix, and at the end of a simple vector that does not already end with a line separator, so that a file that is not empty ends with a line separator, as each line of a POSIX text file does. The [`NEOL`](#variant-option-neol) variant option can omit it after the last line.
 
 An item of a vector of lines, or a row of a matrix, can itself contain line separators. `NEOL` specifies whether they are replaced, and `⎕NPUT` still writes the line separator at the end of the item; an item that ends with a line separator is therefore followed by an empty line.
 
@@ -123,7 +125,7 @@ Table: Variant options for `⎕NPUT` { #variantoptionsfornput }
 
 |Variant Option|Value|Effect|
 |---|:---:|---|
-|[`NEOL`](#variant-option-neol)|`¯1`|Line separators in the content are written as they are, and none is added at the end of a simple vector|
+|[`NEOL`](#variant-option-neol)|`¯1`|Line separators in the content are written as they are, and none is added after the last line|
 ||`0`|Line separators in the content are written as they are|
 ||`1`<br><small>(default)</small>|Each line feed that does not follow a carriage return is replaced by the line separator|
 |_-  -_|`2`|Each line separator in the content is replaced by the line separator|
@@ -132,7 +134,7 @@ Table: Variant options for `⎕NPUT` { #variantoptionsfornput }
 
 The `NEOL` variant option specifies how `⎕NPUT` treats the line separators within the content: in a simple vector, in each item of a vector of lines, and in each row of a matrix. Its value is `¯1`, `0`, `1`, or `2`. The default is `1`.
 
-With `NEOL` set to `1`, a carriage return followed by a line feed is written as it is. With `NEOL` set to `2`, every [line separator](nget.md#Line_Separators) is replaced, including vertical tabs, form feeds, and the Unicode line and paragraph separators. With `NEOL` set to `¯1`, a simple vector is written as it is, without a line separator at the end; the lines of a vector of lines or a matrix still end with one.
+With `NEOL` set to `1`, a carriage return followed by a line feed is written as it is. With `NEOL` set to `2`, every [line separator](nget.md#Line_Separators) is replaced, including vertical tabs, form feeds, and the Unicode line and paragraph separators. With `NEOL` set to `¯1`, no line separator is written after the last line, whatever the form of the content.
 
 <h4 class="example">Example</h4>
 
