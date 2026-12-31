@@ -5,93 +5,140 @@ search:
 
 # <span>Write Text File</span> `{R}←X ⎕NPUT Y`{{key}}
 
-This function writes character data to a text file. See also [Read Text File](nget.md).
+This function writes character data to a text file, in a given encoding and with a given line separator. [`⎕NGET`](nget.md) reads text files.
 
-`Y` is either a simple character vector or scalar containing the name of the file to be written, or a 2-item vector whose first item is the file name and whose second is an integer scalar specifying `flags` for the operation.
+<h2 class="example">Example</h2>
 
-If `flags` is 0 (the default value if omitted) the file will not be overwritten if it already exists and `⎕NPUT` will signal an error. If `flags` is 1 the file will be overwritten. If flags is 2 the file will be appended to. That is:
-
-|flags|file does not exist        |file exists                       |
-|-----|---------------------------|----------------------------------|
-|`0`  |data is written to new file|error signalled, file is unchanged|
-|`1`  |data is written to new file|file is overwritten               |
-|`2`  |data is written to new file|data is appended to file          |
-
-The left-argument `X` is comprised of 1, 2 or 3 items which identify `(content) (encoding) (newline)` respectively.
-
-`content` is either a vector of character vectors, each of which represents a line in the file to be written, a simple character vector, or a character matrix. If it is a matrix, then trailing spaces will be stripped from each row.
-
-If specified, `encoding` is the [file encoding](#file-encodings) to write the file in. If omitted, it is `'UTF-8-NOBOM'`.
-
-If a non-empty file is appended to:
-
-- No BOM will be written, even if encoding specifies it.
-- No check is made that the existing file content is text in the same encoding format.
-
-If specified, `newline` is numeric and is either  `⍬` or a scalar or vector  from the  column labelled *Value* in the **newline characters** section of the table of [line separators](nget.md#Line_Separators). Any other value causes `DOMAIN ERROR`. If `newline` is omitted it defaults to `(13 10)` on Windows and `10` on other platforms.
-
-In all cases, `newline` is appended to each vector in a vector of vectors, and to a simple vector that does not already end with a line separator, so that a non-empty file always ends with a line separator, as each line of a POSIX text file does.
-
-If content contains anything other than a character vector or scalar (or these, nested), then a `DOMAIN ERROR` is signalled.
-
-If both `encoding` and `newline` are omitted `X` specifies only `content` and can be a simple character vector, a character matrix, or a vector of character vectors.
-
-The [shy](../../programming-reference-guide/introduction/results.md#shy-results) result `R` is the number of bytes written to the file.
-
-<h2 class="example">Examples</h2>
 ```apl
-      txt←'mene' 'mene' 'tekel' 'upharsin'
+      ⎕←(⊂'January' 'February' 'March') ⎕NPUT 'months.txt'
+23
+```
 
-      ⎕←(⊂txt) ⎕NPUT 'writing.txt'
-25
-      ⊢(⊂'adding' '3' 'lines')⎕NPUT'writing.txt' 2
-18
+## Left Argument
 
-      LF←⎕UCS 10
+`X` is the content to write, or a vector of one to three items:
 
-      t←'adding',LF,'3',LF,'lines',LF
-      ⊢t ⎕NPUT'writing.txt' 2
-18                                         
+|Item|Content|
+|----|-------|
+|`1⊃X`|The content to write|
+|`2⊃X` (optional)|The [file encoding](#file-encodings), or `''` for the default, which is `'UTF-8-NOBOM'`|
+|`3⊃X` (optional)|The line separator, or `⍬` for the default, which is `13 10` under Microsoft Windows and `10` on other platforms|
+
+The content is one of these arrays:
+
+- a simple character vector or scalar, whose line separators are treated as the [`NEOL`](#variant-option-neol) variant option specifies
+- a vector of character vectors, each of which is a line
+- a character matrix, each row of which is a line, with its trailing blanks removed
+
+Any other content signals `DOMAIN ERROR`.
+
+When `X` is a vector of character vectors, its items are the content, the file encoding, and the line separator, not lines. To write a vector of lines, enclose it.
+
+<h3 class="example">Example</h3>
+
+```apl
+      'January' 'February' ⎕NPUT 'two.txt'
+DOMAIN ERROR: Invalid file encoding type
+      'January' 'February'⎕NPUT'two.txt'
+                          ∧
+      (⊂'January' 'February') ⎕NPUT 'two.txt'
+```
+
+The line separator is one of the [newline characters](nget.md#Line_Separators): `13`, `10`, `13 10`, or `133`. Any other value signals `DOMAIN ERROR`. `⎕NPUT` writes the line separator at the end of each line of a vector of lines or a matrix, and at the end of a simple vector that does not already end with a line separator, so that a file that is not empty ends with a line separator, as each line of a POSIX text file does. The [`NEOL`](#variant-option-neol) variant option can omit it from the end of a simple vector.
+
+!!! Hint "Hints and Recommendations"
+    The result of [`⎕NGET`](nget.md) is a suitable left argument for `⎕NPUT`. Changing its content and writing it back keeps the encoding and the line separator of the file.
+
+<h3 class="example">Example</h3>
+
+```apl
+      ('January' 'UTF-16LE' (13 10)) ⎕NPUT 'dos.txt'
+      text←⎕NGET 'dos.txt'
+      (⊃text),←'February'
+      text ⎕NPUT 'dos.txt' 1
+      ⎕NGET 'dos.txt' 1
+  January  February   UTF-16LE-BOM  13 10 
+```
+
+## Right Argument
+
+`Y` is the name of the file, as a character vector, or a vector of two items:
+
+|Item|Content|
+|----|-------|
+|`1⊃Y`|The name of the file|
+|`2⊃Y`|What `⎕NPUT` does if the file exists|
+
+If the file does not exist, `⎕NPUT` creates it. If the file exists, `2⊃Y` specifies what happens:
+
+|Value|Effect|
+|-----|------|
+|`0`<br><small>(default)</small>|`FILE NAME ERROR` is signalled, and the file is unchanged|
+|`1`|The content replaces the file|
+|`2`|The content is appended to the file|
+
+Appending to a file that is not empty writes no BOM, whatever the file encoding, and does not check that the file uses the same encoding.
+
+<h3 class="example">Example</h3>
+
+```apl
+      (⊂'April' 'May') ⎕NPUT 'months.txt' 2
+      ⊃⎕NGET 'months.txt' 1
+ January  February  March  April  May 
+```
+
+!!! Warning "Warning"
+    If two or more processes write to the same file with `⎕NPUT`, the outcome is not defined. In particular, appending is not guaranteed to be atomic: the text that each process appends can be incomplete or interleaved with the text of another.
+
+## Result
+
+`R` is the number of bytes written, including any BOM, and is [shy](../../programming-reference-guide/introduction/results.md#shy-results).
+
+<h3 class="example">Example</h3>
+
+```apl
+      ⎕←('hi' 'UTF-8-BOM') ⎕NPUT 'bom.txt'
+6
 ```
 
 ## Variant Options
 
-`⎕NPUT` supports one variant option, `NEOL`.
+`⎕NPUT` supports one variant option, `NEOL`, specified using the [_variant_ (`⍠`)](../primitive-operators/variant.md) operator, summarised in [](#variantoptionsfornput), and described in detail beneath it. There is no principal option.
+
+Table: Variant options for `⎕NPUT` { #variantoptionsfornput }
+
+|Variant Option|Value|Effect|
+|---|:---:|---|
+|[`NEOL`](#variant-option-neol)|`¯1`|Line separators in the content are written as they are, and none is added at the end of a simple vector|
+||`0`|Line separators in the content are written as they are|
+||`1`<br><small>(default)</small>|Each line feed that does not follow a carriage return is replaced by the line separator|
+|_-  -_|`2`|Each line separator in the content is replaced by the line separator|
 
 ### Variant Option: `NEOL`
 
-The `NEOL` variant option specifies how embedded line separators are treated. The default is `1`.
+The `NEOL` variant option specifies how `⎕NPUT` treats the line separators within the content: in a simple vector, in each item of a vector of lines, and in each row of a matrix. Its value is `¯1`, `0`, `1`, or `2`. The default is `1`.
 
-|----|-------------------------------------------------------------------------------------------------------------|
-|`0` |embedded line separator characters are preserved as is, and a `newline` is added to the last line if required|
-|`1` <small>(default)</small>|every embedded LF is replaced by `newline`                                                                   |
-|`2` |every embedded line separator character is replaced by `newline`                                             |
-|`¯1`|same as `0` except that a `newline` is not added to the last line                                              |
+With `NEOL` set to `1`, a carriage return followed by a line feed is written as it is. With `NEOL` set to `2`, every [line separator](nget.md#Line_Separators) is replaced, including vertical tabs, form feeds, and the Unicode line and paragraph separators. With `NEOL` set to `¯1`, a simple vector is written as it is, without a line separator at the end; the lines of a vector of lines or a matrix still end with one.
 
-<h4 class="example">Examples</h4>
+<h4 class="example">Example</h4>
 
 ```apl
-      LF CR←⎕UCS 10 13
-      t←'adding',LF,'3',CR,'lines',CR,LF
-                  
-      ⊢t ⎕NPUT'writing.txt' 2                             
-17
-      ⊢t(⎕NPUT⍠'NEOL' 0)'writing.txt' 2                   
-16
-      ⊢t(⎕NPUT⍠'NEOL' 2)'writing.txt' 2                   
-18
+      CR LF←⎕UCS 13 10
+      text←'a',LF,'b',CR,'c',CR,LF,'d'
+      Bytes←{t←⍵ ⎕NTIE 0 ⋄ b←⎕NREAD t 83 ¯1 0 ⋄ b⊣⎕NUNTIE t}
+      (text 'UTF-8' (13 10)) ⎕NPUT 'neol.txt'
+      Bytes 'neol.txt'
+97 13 10 98 13 99 13 10 100 13 10
+      (text 'UTF-8' (13 10))(⎕NPUT⍠'NEOL' 0)'neol.txt' 1
+      Bytes 'neol.txt'
+97 10 98 13 99 13 10 100 13 10
+      (text 'UTF-8' (13 10))(⎕NPUT⍠'NEOL' 2)'neol.txt' 1
+      Bytes 'neol.txt'
+97 13 10 98 13 10 99 13 10 100 13 10
+      (text 'UTF-8' (13 10))(⎕NPUT⍠'NEOL' ¯1)'neol.txt' 1
+      Bytes 'neol.txt'
+97 10 98 13 99 13 10 100
 ```
-
-`t` contains three lines each with different line endings: LF, CR and CRLF.
-
-In the first example (`NEOL` is by default `1`), only the LF is normalised, so the written file contains lines ending with CRLF, CR, and CRLF.
-
-In the second example, none of the line endings are normalised so the written file contains lines ending with LF, CR and CRLF.
-
-In the third example, all of the line endings are normalised so the written file contains lines ending with CRLF, CRLF and CRLF.
-
-!!! Warning "Warning"
-    If two or more APL processes separately write to a file using `⎕NPUT`, the behaviour is undefined. In particular, if multiple APL processes use `⎕NPUT` with flags set to `2` (append), it is not guaranteed that each `⎕NPUT` operation will be atomic and all the text written to the file will be complete and/or contiguous.
 
 ## File Encodings
 
