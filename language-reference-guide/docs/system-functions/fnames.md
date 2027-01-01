@@ -3,31 +3,38 @@ search:
   boost: 2
 ---
 
-# <span>File Names</span> `R←⎕FNAMES`{{key}}
+# <span>Tied Component File Names</span> `R←⎕FNAMES`{{key}}
 
-The result is a character matrix containing the names of all tied files, with one file name per row.  The number of columns is that required by the longest file name.
+This function reports the names of the tied component files. `⎕FNAMES` is not subject to access control.
 
-A file name is returned precisely as it was specified when the file was tied, except that the directory delimiter `\` is replaced by `/`.  If no files are tied, the result is a character matrix with 0 rows and 0 columns.  The rows of the result are in the order in which the files were tied.
+<h2 class="example">Example</h2>
 
-<h2 class="example">Examples</h2>
 ```apl
-      '/usr/pete/SALESFILE' ⎕FSTIE 16
- 
-      '..\budget\COSTFILE' ⎕FSTIE 2
- 
-      'PROFIT' ⎕FCREATE 5
- 
-       ⎕FNAMES
-/usr/pete/SALESFILE
-../budget/COSTFILE
-PROFIT
- 
-      ⍴⎕FNAMES
-3 19
+      'sales' ⎕FCREATE 16
+      'costs.dcf' ⎕FCREATE 2
+      'expenses' ⎕FCREATE 5
+      ⎕FNAMES
+sales
+costs.dcf
+expenses
+```
+
+## Result
+
+`R` is a character matrix with a row for each tied file. Each row is the name of the file as it was given when the file was tied or [renamed](frename.md), padded with blanks to the length of the longest name. Under Microsoft Windows, each `/` in a name is replaced by `\`.
+
+The rows are in the same order as the tie numbers in the result of [`⎕FNUMS`](fnums.md). If no files are tied, `R` has 0 rows and 0 columns.
+
+<h3 class="example">Example</h3>
+
+```apl
       ⎕FNUMS,⎕FNAMES
-16 /usr/pete/SALESFILE
- 2 ../budget/COSTFILE
- 5 PROFIT
+16 sales
+ 2 costs.dcf
+ 5 expenses
+      ⎕FUNTIE ⎕FNUMS
+      ⍴⎕FNAMES
+0 0
 ```
 
 <!-- Hidden search keywords -->
