@@ -3,36 +3,48 @@ search:
   boost: 2
 ---
 
-# <span>File Replace Component</span> `{R}←X ⎕FREPLACE Y`{{key}}
+# <span>Replace Component</span> `{R}←X ⎕FREPLACE Y`{{key}}
 
-## Access code 16
-
-`Y` must be a simple 2 or 3 element integer vector containing the file tie number, the component number, and an optional passnumber.  If the passnumber is omitted it is assumed to be zero.  The component number specified must lie within the file's component number limits.
-
-`X` is any array (including, for example, the `⎕OR` of a namespace), and overwrites the value of the specified component.  The component information (see [File Read Component Information](frdci.md)) is also updated.
-
-The [shy](../../programming-reference-guide/introduction/results.md#shy-results) result of `⎕FREPLACE` is the file index (component number of replaced record).
+This function replaces the array in a component of a component file. `⎕FREPLACE` requires [access code](../../programming-reference-guide/component-files/component-files.md#permission-code) 16.
 
 <h2 class="example">Example</h2>
+
 ```apl
-      SALES←⎕FREAD 1 241
- 
-      (SALES×1.1) ⎕FREPLACE 1 241
+      'sales' ⎕FCREATE 1
+      'Jan' 'Feb' 'Mar' ⎕FAPPEND¨1
+      'February' ⎕FREPLACE 1 2
+      ⎕FREAD 1 2
+February
 ```
 
-Define a function to replace (index, value) pairs in a component file JMS.DCF:
-```apl
-Frep←{
-    tie←⍺ ⎕FTIE 0
-    _←{⍵ ⎕FREPLACE tie ⍺}/¨⍵
-    ⎕FUNTIE tie
-} 
- 
-      'jms'Frep(3 'abc')(29 'xxx')(7 'yyy')
-```
+## Left Argument
+
+`X` is the new array for the component, as for the left argument of [`⎕FAPPEND`](fappend.md#left-argument), and need not have the size or type of the array that it replaces.
+
+## Right Argument
+
+`Y` is a simple integer vector:
+
+|Element|Content|
+|-------|-------|
+|`Y[1]`|The [tie number](../../programming-reference-guide/component-files/component-files.md#tie-numbers) of the file|
+|`Y[2]`|The component number|
+|`Y[3]` (optional)|The [passnumber](../../programming-reference-guide/component-files/component-files.md#file-access-control); the default is `0`|
+
+If the file has no component with the number `Y[2]`, `FILE INDEX ERROR` is signalled.
+
+If the file is tied for reading only, `FILE ACCESS ERROR` is signalled, as the [`Mode`](ftie.md#variant-option-mode) variant option of [`⎕FTIE`](ftie.md) describes. If the new array would make the file larger than its [maximum size](fresize.md), `FILE FULL` is signalled.
+
+## Result
+
+`R` is the component number, and is [shy](../../programming-reference-guide/introduction/results.md#shy-results).
+
+## Component Information
+
+`⎕FREPLACE` updates the [component information](frdci.md), which then gives the size of the new array, and the user number and time of the replacement.
 
 !!! Info "Information"
-    Component files that have both journalling and checksum properties set to `0` have been deprecated, and component files with this combination of properties are read-only. Dyalog Ltd recommends using `⎕FPROPS` to convert any such files to have different properties. For information on how to identify component files that have both journalling and checksum properties set to `0` in your existing codebase, see the [Release Notes](../../release-notes/announcements/deprecated-functionality.md).
+    Component files that have both journaling and checksum properties set to `0` have been deprecated, and component files with this combination of properties are read-only. Dyalog Ltd recommends using [`⎕FPROPS`](fprops.md) to convert any such files to have different properties. [Deprecated Functionality](../../release-notes/announcements/deprecated-functionality.md#identifying-deprecated-files) in the Release Notes explains how to identify such files.
 
 <!-- Hidden search keywords -->
 <div style="display: none;">
